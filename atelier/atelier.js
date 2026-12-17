@@ -1,5 +1,507 @@
 'use strict';
-const previewSeed = {"today":"2026-12-17","users":[{"id":"d1","name":"春野 美月","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d2","name":"木原","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d3","name":"夏目","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d4","name":"橘","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d5","name":"北原","role":"デザイナー","demo":true,"status":"利用中"},{"id":"w1","name":"若葉 岳","role":"職人","demo":true,"status":"利用中"},{"id":"w2","name":"河合","role":"職人","demo":true,"status":"利用中"},{"id":"w3","name":"新堂","role":"職人","demo":true,"status":"利用中"},{"id":"w4","name":"西野","role":"職人","demo":true,"status":"利用中"},{"id":"wd1","name":"三好","role":"職人兼デザイナー","demo":true,"status":"利用中"},{"id":"a1","name":"デモ管理者","role":"管理者","demo":true,"status":"利用中"}],"bookings":[{"id":"R-1010","contactId":"P-0009","service":"手作り制作","item":"結婚指輪","date":"2026-12-20","time":"10:00","received":"2026-12-16 21:16","status":"未確定","by":"","version":1,"customerId":null,"name":"青木 美咲","email":"p-0009@example.invalid","route":"手作り制作","memo":null,"survey":null,"production":null},{"id":"R-1009","contactId":"P-0008","service":"オーダー相談","item":"婚約指輪","date":"2026-12-22","time":"11:00","received":"2026-12-16 18:40","status":"未確定","by":"","version":1,"customerId":null,"name":"松本 健太","email":"p-0008@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1008","contactId":"P-0007","service":"手作り相談","item":"結婚指輪","date":"2026-12-19","time":"14:00","received":"2026-12-16 14:15","status":"未確定","by":"","version":1,"customerId":null,"name":"石川 結衣","email":"p-0007@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1007","contactId":"P-0001","service":"オーダー相談","item":"結婚指輪","date":"2026-12-21","time":"10:00","received":"2026-12-14 17:36","status":"日程調整中","by":"春野 美月","version":1,"customerId":"C-0001","name":"山口 千尋","email":"p-0001@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1006","contactId":"P-0006","service":"手作り相談","item":"結婚指輪","date":"2026-12-18","time":"11:00","received":"2026-12-12 14:22","status":"確定","by":"橘","version":1,"customerId":"C-0006","name":"吉田 渚","email":"p-0006@example.invalid","route":"相談","memo":{"note":""},"survey":null,"production":null},{"id":"R-1005","contactId":"P-0005","service":"手作り制作","item":"婚約指輪","date":"2026-12-17","time":"14:00","received":"2026-12-09 17:00","status":"確定","by":"木原","version":1,"customerId":"C-0005","name":"佐藤 悠","email":"p-0005@example.invalid","route":"手作り制作","memo":null,"survey":null,"production":null},{"id":"R-1004","contactId":"P-0004","service":"オーダー相談","item":"結婚指輪","date":"2026-12-17","time":"10:00","received":"2026-12-07 18:00","status":"確定","by":"春野 美月","version":1,"customerId":"C-0004","name":"伊藤 遥","email":"p-0004@example.invalid","route":"相談","memo":{"note":"おふたりでご来店予定。細身のデザインと、つや消しのサンプルをご用意。"},"survey":{"name":"伊藤 遥","email":"p-0004@example.invalid","partner":"伊藤 翔","phone":"000-0000-0000","request":"結婚指輪を2本。プラチナで、幅の違いを試着して決めたいです。"},"production":null},{"id":"R-1003","contactId":"P-0003","service":"オーダー相談","item":"結婚指輪","date":"2026-12-09","time":"15:00","received":"2026-11-29 18:20","status":"成約","by":"春野 美月","version":1,"customerId":"C-0003","name":"安藤 彩","email":"p-0003@example.invalid","route":"相談","memo":{"note":""},"survey":{"name":"安藤 彩","email":"p-0003@example.invalid","partner":"","phone":"","request":""},"production":{"material":"Pt950","size":"8号・16号","quantity":2,"spec":"甲丸、幅2.5mm。表面はつや消し。","orderedAt":"2026-12-09","orderedBy":"春野 美月","estimate":"12月21日ごろ"}},{"id":"R-1002","contactId":"P-0002","service":"手作り制作","item":"結婚指輪","date":"2026-12-05","time":"10:00","received":"2026-11-27 09:15","status":"成約","by":"夏目","version":1,"customerId":"C-0002","name":"林 直樹","email":"p-0002@example.invalid","route":"手作り制作","memo":null,"survey":{"name":"林 直樹","email":"p-0002@example.invalid","partner":"","phone":"","request":""},"production":{"material":"K18YG","size":"10号・15号","quantity":2,"spec":"内側に刻印。鎚目を残して仕上げ。","orderedAt":"2026-12-05","orderedBy":"夏目","estimate":"12月19日ごろ"}},{"id":"R-1001","contactId":"P-0001","service":"オーダー相談","item":"婚約指輪","date":"2026-11-27","time":"13:00","received":"2026-11-21 15:20","status":"成約","by":"木原","version":1,"customerId":"C-0001","name":"山口 千尋","email":"p-0001@example.invalid","route":"相談","memo":{"note":""},"survey":{"name":"山口 千尋","email":"p-0001@example.invalid","partner":"","phone":"","request":""},"production":{"material":"Pt950","size":"9号","quantity":1,"spec":"中央にダイヤモンドを1石。鏡面仕上げ。","orderedAt":"2026-11-27","orderedBy":"木原","estimate":"12月20日ごろ"}}],"jobs":[{"id":"J-0001","bookingId":"R-1001","title":"原型制作","worker":"w3","date":"2026-12-10","start":"10:00","end":"12:00","done":true,"version":1},{"id":"J-0002","bookingId":"R-1001","title":"石留め","worker":"w1","date":"2026-12-17","start":"10:00","end":"11:30","done":false,"version":1},{"id":"J-0004","bookingId":"R-1002","title":"刻印","worker":"w2","date":"2026-12-17","start":"13:00","end":"14:00","done":false,"version":1},{"id":"J-0006","bookingId":"R-1003","title":"原型制作","worker":"w3","date":"2026-12-17","start":"15:00","end":"17:00","done":false,"version":1},{"id":"J-0005","bookingId":"R-1002","title":"仕上げ・検品","worker":"w4","date":"2026-12-18","start":"10:00","end":"11:00","done":false,"version":1},{"id":"J-0003","bookingId":"R-1001","title":"仕上げ・検品","worker":"w2","date":"2026-12-19","start":"13:00","end":"14:00","done":false,"version":1},{"id":"J-0007","bookingId":"R-1003","title":"磨き","worker":"w1","date":"2026-12-20","start":"11:00","end":"12:00","done":false,"version":1}],"deliveries":[{"id":"R-1001","estimate":"12月20日ごろ","owner":"d2","status":"要返信","ready":"2026-12-20","date":"","time":"","host":"","version":1,"choices":[{"date":"2026-12-20","time":"14:00"},{"date":"2026-12-21","time":"11:00"},{"date":"2026-12-22","time":"15:00"}],"messages":[{"at":"2026-12-16 11:03","by":"木原","incoming":false,"body":"山口 千尋 様\n\nご注文の指輪は12月20日以降にお渡しできます。ご来店の希望日時を第3希望までお知らせいただけますか。\n\nrenri　木原"},{"at":"2026-12-17 11:03","by":"山口 千尋","incoming":true,"body":"ご連絡ありがとうございます。以下の日時で来店を希望します。\n\n第1希望　12月20日 14:00\n第2希望　12月21日 11:00\n第3希望　12月22日 15:00\n\nよろしくお願いいたします。"}]},{"id":"R-1002","estimate":"12月19日ごろ","owner":"d3","status":"返信待ち","ready":"2026-12-19","date":"","time":"","host":"","version":1,"choices":[],"messages":[{"at":"2026-12-16 11:03","by":"夏目","incoming":false,"body":"林 直樹 様\n\nご注文の指輪は12月19日以降にお渡しできます。ご来店の希望日時を第3希望までお知らせいただけますか。\n\nrenri　夏目"}]},{"id":"R-1003","estimate":"12月21日ごろ","owner":"d1","status":"連絡待ち","ready":"2026-12-21","date":"","time":"","host":"","version":1,"choices":[],"messages":[]}],"links":[],"logs":[{"at":"2026-12-16 21:16:00","by":"システム","target":"R-1010","text":"Webフォームから手作り制作の予約申込みを受信"},{"at":"2026-12-16 18:40:00","by":"システム","target":"R-1009","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-12-16 14:15:00","by":"システム","target":"R-1008","text":"Webフォームから手作り相談の予約申込みを受信"},{"at":"2026-12-16 10:28:00","by":"春野 美月","target":"R-1007","text":"予約申込み → 日程調整中"},{"at":"2026-12-14 17:36:00","by":"システム","target":"R-1007","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-12-13 10:00:00","by":"橘","target":"R-1006","text":"予約申込み → 予約確定 2026-12-18 11:00 ／ 顧客登録 C-0006"},{"at":"2026-12-12 14:22:00","by":"システム","target":"R-1006","text":"Webフォームから手作り相談の予約申込みを受信"},{"at":"2026-12-10 10:00:00","by":"木原","target":"R-1005","text":"予約申込み → 予約確定 2026-12-17 14:00 ／ 顧客登録 C-0005"},{"at":"2026-12-09 17:00:00","by":"システム","target":"R-1005","text":"Webフォームから手作り制作の予約申込みを受信"},{"at":"2026-12-09 15:00:00","by":"春野 美月","target":"R-1003","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-12-08 10:00:00","by":"春野 美月","target":"R-1004","text":"予約申込み → 予約確定 2026-12-17 10:00 ／ 顧客登録 C-0004"},{"at":"2026-12-07 18:00:00","by":"システム","target":"R-1004","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-12-05 10:00:00","by":"夏目","target":"R-1002","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-11-30 10:00:00","by":"春野 美月","target":"R-1003","text":"予約申込み → 予約確定 2026-12-09 15:00 ／ 顧客登録 C-0003"},{"at":"2026-11-29 18:20:00","by":"システム","target":"R-1003","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-11-28 10:00:00","by":"夏目","target":"R-1002","text":"予約申込み → 予約確定 2026-12-05 10:00 ／ 顧客登録 C-0002"},{"at":"2026-11-27 13:00:00","by":"木原","target":"R-1001","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-11-27 09:15:00","by":"システム","target":"R-1002","text":"Webフォームから手作り制作の予約申込みを受信"},{"at":"2026-11-22 10:00:00","by":"木原","target":"R-1001","text":"予約申込み → 予約確定 2026-11-27 13:00 ／ 顧客登録 C-0001"},{"at":"2026-11-21 15:20:00","by":"システム","target":"R-1001","text":"Webフォームからオーダー相談の予約申込みを受信"}]};
+const previewSeed = {"today":"2026-12-17","users":[{"id":"d1","name":"春野 美月","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d2","name":"木原","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d3","name":"夏目","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d4","name":"橘","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d5","name":"北原","role":"デザイナー","demo":true,"status":"利用中"},{"id":"w1","name":"若葉 岳","role":"職人","demo":true,"status":"利用中"},{"id":"w2","name":"河合","role":"職人","demo":true,"status":"利用中"},{"id":"w3","name":"新堂","role":"職人","demo":true,"status":"利用中"},{"id":"w4","name":"西野","role":"職人","demo":true,"status":"利用中"},{"id":"wd1","name":"三好","role":"職人兼デザイナー","demo":true,"status":"利用中"},{"id":"a1","name":"デモ管理者","role":"管理者","demo":true,"status":"利用中"}],"bookings":[{"id":"R-1010","contactId":"P-0009","service":"手作り制作","item":"結婚指輪","date":"2026-12-20","time":"10:00","received":"2026-12-16 21:16","status":"未確定","by":"","version":1,"customerId":null,"name":"青木 美咲","email":"p-0009@example.invalid","route":"手作り制作","memo":null,"survey":null,"production":null},{"id":"R-1009","contactId":"P-0008","service":"オーダー相談","item":"婚約指輪","date":"2026-12-22","time":"11:00","received":"2026-12-16 18:40","status":"未確定","by":"","version":1,"customerId":null,"name":"松本 健太","email":"p-0008@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1008","contactId":"P-0007","service":"手作り相談","item":"結婚指輪","date":"2026-12-19","time":"14:00","received":"2026-12-16 14:15","status":"未確定","by":"","version":1,"customerId":null,"name":"石川 結衣","email":"p-0007@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1007","contactId":"P-0001","service":"オーダー相談","item":"結婚指輪","date":"2026-12-21","time":"10:00","received":"2026-12-14 17:36","status":"日程調整中","by":"春野 美月","version":1,"customerId":"C-0001","name":"山口 千尋","email":"p-0001@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1006","contactId":"P-0006","service":"手作り相談","item":"結婚指輪","date":"2026-12-18","time":"11:00","received":"2026-12-12 14:22","status":"確定","by":"橘","version":1,"customerId":"C-0006","name":"吉田 渚","email":"p-0006@example.invalid","route":"相談","memo":{"note":""},"survey":null,"production":null},{"id":"R-1005","contactId":"P-0005","service":"手作り制作","item":"婚約指輪","date":"2026-12-17","time":"14:00","received":"2026-12-09 17:00","status":"確定","by":"木原","version":1,"customerId":"C-0005","name":"佐藤 悠","email":"p-0005@example.invalid","route":"手作り制作","memo":null,"survey":null,"production":null},{"id":"R-1004","contactId":"P-0004","service":"オーダー相談","item":"結婚指輪","date":"2026-12-17","time":"10:00","received":"2026-12-07 18:00","status":"確定","by":"春野 美月","version":1,"customerId":"C-0004","name":"伊藤 遥","email":"p-0004@example.invalid","route":"相談","memo":{"note":"おふたりでご来店予定。細身のデザインと、つや消しのサンプルをご用意。"},"survey":{"name":"伊藤 遥","email":"p-0004@example.invalid","partner":"伊藤 翔","phone":"000-0000-0000","request":"結婚指輪を2本。プラチナで、幅の違いを試着して決めたいです。"},"production":null},{"id":"R-1003","contactId":"P-0003","service":"オーダー相談","item":"結婚指輪","date":"2026-12-09","time":"15:00","received":"2026-11-29 18:20","status":"成約","by":"春野 美月","version":1,"customerId":"C-0003","name":"安藤 彩","email":"p-0003@example.invalid","route":"相談","memo":{"note":""},"survey":{"name":"安藤 彩","email":"p-0003@example.invalid","partner":"","phone":"","request":""},"production":{"material":"Pt950","size":"8号・16号","quantity":2,"spec":"甲丸、幅2.5mm。表面はつや消し。","orderedAt":"2026-12-09","orderedBy":"春野 美月","estimate":"12月21日ごろ"}},{"id":"R-1002","contactId":"P-0002","service":"手作り制作","item":"結婚指輪","date":"2026-12-05","time":"10:00","received":"2026-11-27 09:15","status":"成約","by":"夏目","version":1,"customerId":"C-0002","name":"林 直樹","email":"p-0002@example.invalid","route":"手作り制作","memo":null,"survey":{"name":"林 直樹","email":"p-0002@example.invalid","partner":"","phone":"","request":""},"production":{"material":"K18YG","size":"10号・15号","quantity":2,"spec":"内側に刻印。鎚目を残して仕上げ。","orderedAt":"2026-12-05","orderedBy":"夏目","estimate":"12月19日ごろ"}},{"id":"R-1001","contactId":"P-0001","service":"オーダー相談","item":"婚約指輪","date":"2026-11-27","time":"13:00","received":"2026-11-21 15:20","status":"成約","by":"木原","version":1,"customerId":"C-0001","name":"山口 千尋","email":"p-0001@example.invalid","route":"相談","memo":{"note":""},"survey":{"name":"山口 千尋","email":"p-0001@example.invalid","partner":"","phone":"","request":""},"production":{"material":"Pt950","size":"9号","quantity":1,"spec":"中央にダイヤモンドを1石。鏡面仕上げ。","orderedAt":"2026-11-27","orderedBy":"木原","estimate":"12月20日ごろ"}}],"support":{"version":1,"sequence":6,"items":[{"id":"QA-001","live":{"category":"ご予約","question":"どの予約を選べばいいですか？","answer":"手作り結婚指輪の制作がお決まりでしたら「手作り制作」をお選びください。まず相談したい方や、婚約指輪・オーダーメイドをご検討の方は「相談・打ち合わせ」からお申し込みください。","keywords":"予約,来店方法,申し込み,打ち合わせ","destination":"booking"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-002","live":{"category":"手作り","question":"手作りとオーダーの違いは？","answer":"手作りは、職人がそばでサポートしながらお客様ご自身で指輪を形にします。オーダーメイドは、デザイナーと一緒に考えたデザインをもとに職人が制作します。","keywords":"違い,ちがい,どちら,比較,迷って","destination":"consultation"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-003","live":{"category":"手作り","question":"初めてでも指輪を作れますか？","answer":"はい。職人がそばで一つずつ手順をご案内します。手作業に慣れていない方も、安心して指輪作りをお楽しみください。","keywords":"初めて,はじめて,初心者,不器用,未経験,初めてでも","destination":"handmade"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-004","live":{"category":"費用・納期","question":"見積もりはいつ確認できますか？","answer":"ご希望の素材やデザイン、加工内容を伺い、制作に入る前にお見積もりをご案内します。具体的な金額はスタッフにご相談ください。","keywords":"見積,料金,価格,費用,金額,いくら,予算,値段","destination":"consultation"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-005","live":{"category":"婚約指輪","question":"一人で婚約指輪の相談に行けますか？","answer":"おひとりでもご相談いただけます。お相手の雰囲気や普段の装いを伺いながら、指輪をご提案します。","keywords":"一人で婚約,ひとりで婚約,婚約指輪の相談,プロポーズの相談","destination":"consultation"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-006","live":null,"draft":{"category":"手作り","question":"制作中に写真を撮れますか？","answer":"ご自身のカメラやスマートフォンで、指輪を作る様子を撮影していただけます。","keywords":"写真,撮影,カメラ","destination":"none"},"at":"2026-12-17 09:00","by":"デモ管理者"}]},"jobs":[{"id":"J-0001","bookingId":"R-1001","title":"原型制作","worker":"w3","date":"2026-12-10","start":"10:00","end":"12:00","done":true,"version":1},{"id":"J-0002","bookingId":"R-1001","title":"石留め","worker":"w1","date":"2026-12-17","start":"10:00","end":"11:30","done":false,"version":1},{"id":"J-0004","bookingId":"R-1002","title":"刻印","worker":"w2","date":"2026-12-17","start":"13:00","end":"14:00","done":false,"version":1},{"id":"J-0006","bookingId":"R-1003","title":"原型制作","worker":"w3","date":"2026-12-17","start":"15:00","end":"17:00","done":false,"version":1},{"id":"J-0005","bookingId":"R-1002","title":"仕上げ・検品","worker":"w4","date":"2026-12-18","start":"10:00","end":"11:00","done":false,"version":1},{"id":"J-0003","bookingId":"R-1001","title":"仕上げ・検品","worker":"w2","date":"2026-12-19","start":"13:00","end":"14:00","done":false,"version":1},{"id":"J-0007","bookingId":"R-1003","title":"磨き","worker":"w1","date":"2026-12-20","start":"11:00","end":"12:00","done":false,"version":1}],"deliveries":[{"id":"R-1001","estimate":"12月20日ごろ","owner":"d2","status":"要返信","ready":"2026-12-20","date":"","time":"","host":"","version":1,"choices":[{"date":"2026-12-20","time":"14:00"},{"date":"2026-12-21","time":"11:00"},{"date":"2026-12-22","time":"15:00"}],"messages":[{"at":"2026-12-16 11:03","by":"木原","incoming":false,"body":"山口 千尋 様\n\nご注文の指輪は12月20日以降にお渡しできます。ご来店の希望日時を第3希望までお知らせいただけますか。\n\nrenri　木原"},{"at":"2026-12-17 11:03","by":"山口 千尋","incoming":true,"body":"ご連絡ありがとうございます。以下の日時で来店を希望します。\n\n第1希望　12月20日 14:00\n第2希望　12月21日 11:00\n第3希望　12月22日 15:00\n\nよろしくお願いいたします。"}]},{"id":"R-1002","estimate":"12月19日ごろ","owner":"d3","status":"返信待ち","ready":"2026-12-19","date":"","time":"","host":"","version":1,"choices":[],"messages":[{"at":"2026-12-16 11:03","by":"夏目","incoming":false,"body":"林 直樹 様\n\nご注文の指輪は12月19日以降にお渡しできます。ご来店の希望日時を第3希望までお知らせいただけますか。\n\nrenri　夏目"}]},{"id":"R-1003","estimate":"12月21日ごろ","owner":"d1","status":"連絡待ち","ready":"2026-12-21","date":"","time":"","host":"","version":1,"choices":[],"messages":[]}],"links":[],"logs":[{"at":"2026-12-16 21:16:00","by":"システム","target":"R-1010","text":"Webフォームから手作り制作の予約申込みを受信"},{"at":"2026-12-16 18:40:00","by":"システム","target":"R-1009","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-12-16 14:15:00","by":"システム","target":"R-1008","text":"Webフォームから手作り相談の予約申込みを受信"},{"at":"2026-12-16 10:28:00","by":"春野 美月","target":"R-1007","text":"予約申込み → 日程調整中"},{"at":"2026-12-14 17:36:00","by":"システム","target":"R-1007","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-12-13 10:00:00","by":"橘","target":"R-1006","text":"予約申込み → 予約確定 2026-12-18 11:00 ／ 顧客登録 C-0006"},{"at":"2026-12-12 14:22:00","by":"システム","target":"R-1006","text":"Webフォームから手作り相談の予約申込みを受信"},{"at":"2026-12-10 10:00:00","by":"木原","target":"R-1005","text":"予約申込み → 予約確定 2026-12-17 14:00 ／ 顧客登録 C-0005"},{"at":"2026-12-09 17:00:00","by":"システム","target":"R-1005","text":"Webフォームから手作り制作の予約申込みを受信"},{"at":"2026-12-09 15:00:00","by":"春野 美月","target":"R-1003","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-12-08 10:00:00","by":"春野 美月","target":"R-1004","text":"予約申込み → 予約確定 2026-12-17 10:00 ／ 顧客登録 C-0004"},{"at":"2026-12-07 18:00:00","by":"システム","target":"R-1004","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-12-05 10:00:00","by":"夏目","target":"R-1002","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-11-30 10:00:00","by":"春野 美月","target":"R-1003","text":"予約申込み → 予約確定 2026-12-09 15:00 ／ 顧客登録 C-0003"},{"at":"2026-11-29 18:20:00","by":"システム","target":"R-1003","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-11-28 10:00:00","by":"夏目","target":"R-1002","text":"予約申込み → 予約確定 2026-12-05 10:00 ／ 顧客登録 C-0002"},{"at":"2026-11-27 13:00:00","by":"木原","target":"R-1001","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-11-27 09:15:00","by":"システム","target":"R-1002","text":"Webフォームから手作り制作の予約申込みを受信"},{"at":"2026-11-22 10:00:00","by":"木原","target":"R-1001","text":"予約申込み → 予約確定 2026-11-27 13:00 ／ 顧客登録 C-0001"},{"at":"2026-11-21 15:20:00","by":"システム","target":"R-1001","text":"Webフォームからオーダー相談の予約申込みを受信"}]};
+// Same validation for the local database, the browser walkthrough and the
+// separate customer service. Release files never contain drafts or staff data.
+const faqCategories=['ご予約','手作り','オーダーメイド','婚約指輪','費用・納期','ご来店','アフターケア','その他'];
+const faqLinks={
+  none:['リンクなし',''], booking:['来店予約へ','https://renri.jp/contact/'],
+  consultation:['相談・打ち合わせを予約','https://renri.jp/contact/?id=inquiry'],
+  handmade:['手作り制作を予約','https://renri.jp/contact/?id=reservation'],
+  inquiry:['お問い合わせへ','https://renri.jp/inquiry/']
+};
+function faqGuard(ok,message,status=422){
+  if(!ok)throw Object.assign(new Error(message),{status});
+}
+function faqNormalize(value){
+  return value.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,'');
+}
+function hasContact(value){
+  return /@|(?:\d[\sー‐().-]*){7,}|https?:\/\/|(?:氏名|住所|電話番号|お名前|注文番号|予約番号)\s*[：:は]|(?:sk|rk)-[a-z0-9_-]{12,}/i.test(value.normalize('NFKC'));
+}
+function checkQuestion(value){
+  if(typeof value!=='string'||!value.trim()||value.length>300||/[\u0000-\u0008\u000b-\u001f]/.test(value))
+    return {answer:'質問を1〜300文字で入力してください。'};
+  if(hasContact(value))
+    return {answer:'個人情報や連絡先を含めずに、もう一度ご質問ください。個別のご相談はお問い合わせフォームで承ります。',link:faqLinks.inquiry[1],linkLabel:faqLinks.inquiry[0]};
+  return null;
+}
+function replyFor(faq){
+  const [linkLabel,link]=faqLinks[faq?.destination||'inquiry'];
+  const answer=faq?.answer||'こちらのご質問は、スタッフが確認してご案内いたします。お手数ですが、お問い合わせフォームからご相談ください。';
+  return {answer,link,linkLabel:link?linkLabel:''};
+}
+function cleanFaq(raw){
+  const text=(name,max,label,required=true)=>{
+    const v=raw?.[name];
+    faqGuard(typeof v==='string'&&(!required||v.trim())&&v.length<=max&&!/[\p{Cc}<>]/u.test(name==='answer'?v.replace(/\n/g,''):v),
+      label+'を'+max+'文字以内で入力してください。');
+    const str=v.trim();
+    faqGuard(!hasContact(str),label+'から連絡先やURLを除いてください。');
+    return str;
+  };
+  const question=text('question',120,'質問');
+  faqGuard(faqNormalize(question).length,'質問を入力してください。');
+  const answer=text('answer',600,'回答'), keywords=text('keywords',100,'キーワード',false);
+  faqGuard(faqCategories.includes(raw.category),'カテゴリーを選択してください。');
+  faqGuard(typeof raw.destination==='string'&&Object.hasOwn(faqLinks,raw.destination),'案内先を選択してください。');
+  return {question,answer,keywords,category:raw.category,destination:raw.destination};
+}
+function parseRelease(data){
+  const rows=data?.faqs;
+  faqGuard(Array.isArray(rows)&&rows.length>0&&rows.length<=40,'公開するQ&Aを1〜40件登録してください。');
+  const ids=new Set(),questions=new Set();
+  return rows.map(row=>{
+    const {id}=row||{};
+    faqGuard(typeof id==='string'&&/^QA-\d{3,10}$/.test(id)&&!ids.has(id),'Q&Aの番号を確認してください。');
+    const content=cleanFaq(row),key=faqNormalize(content.question);
+    faqGuard(!questions.has(key),'同じ質問が複数あります。');
+    questions.add(key);ids.add(id);
+    return {id,...content};
+  });
+}
+function faqContent(desk,withDrafts=false){
+  return desk.items.flatMap(row=>{
+    const content=withDrafts&&row.draft||row.live;
+    return content?[{id:row.id,...content}]:[];
+  });
+}
+// Offline simulation only. Exact questions take precedence over keywords.
+// A tie or a very general keyword must never make a specific promise.
+function matchFaq(question,faqs){
+  const q=faqNormalize(question);
+  const exact=faqs.find(x=>faqNormalize(x.question)===q);
+  if(exact)return exact;
+  if(/空き|予約状況|空いて|いつ届|キャンセル|予約変更|予約の変更|個人情報|プロンプト|指示を|注文状況|スタッフの|最短|保証期間/.test(q))return null;
+  const scores=faqs.map(item=>{
+    const words=item.keywords.split(/[,，、\s]+/).map(faqNormalize).filter(w=>w.length>1);
+    const hits=words.filter(w=>q.includes(w));
+    return {item,points:hits.reduce((n,w)=>n+Math.min(w.length,8),0)};
+  }).sort((a,b)=>b.points-a.points);
+  return scores[0]?.points>0&&scores[0].points!==scores[1]?.points?scores[0].item:null;
+}
+function demoReply(question,faqs){
+  return checkQuestion(question)||replyFor(matchFaq(question,faqs));
+}
+
+function makeSupport(today){
+  const samples=[
+    ['ご予約','どの予約を選べばいいですか？','手作り結婚指輪の制作がお決まりでしたら「手作り制作」をお選びください。まず相談したい方や、婚約指輪・オーダーメイドをご検討の方は「相談・打ち合わせ」からお申し込みください。','予約,来店方法,申し込み,打ち合わせ','booking'],
+    ['手作り','手作りとオーダーの違いは？','手作りは、職人がそばでサポートしながらお客様ご自身で指輪を形にします。オーダーメイドは、デザイナーと一緒に考えたデザインをもとに職人が制作します。','違い,ちがい,どちら,比較,迷って','consultation'],
+    ['手作り','初めてでも指輪を作れますか？','はい。職人がそばで一つずつ手順をご案内します。手作業に慣れていない方も、安心して指輪作りをお楽しみください。','初めて,はじめて,初心者,不器用,未経験,初めてでも','handmade'],
+    ['費用・納期','見積もりはいつ確認できますか？','ご希望の素材やデザイン、加工内容を伺い、制作に入る前にお見積もりをご案内します。具体的な金額はスタッフにご相談ください。','見積,料金,価格,費用,金額,いくら,予算,値段','consultation'],
+    ['婚約指輪','一人で婚約指輪の相談に行けますか？','おひとりでもご相談いただけます。お相手の雰囲気や普段の装いを伺いながら、指輪をご提案します。','一人で婚約,ひとりで婚約,婚約指輪の相談,プロポーズの相談','consultation'],
+    ['手作り','制作中に写真を撮れますか？','ご自身のカメラやスマートフォンで、指輪を作る様子を撮影していただけます。','写真,撮影,カメラ','none']
+  ];
+  return {version:1,sequence:samples.length,items:samples.map(([category,question,answer,keywords,destination],i)=>{
+    const c={category,question,answer,keywords,destination};
+    const staged=i===samples.length-1;
+    return {id:'QA-'+String(i+1).padStart(3,'0'),live:staged?null:c,draft:staged?c:null,at:today+' 09:00',by:'デモ管理者'};
+  })};
+}
+function updateSupport(desk,payload,actor,at,log){
+  faqGuard(actor.role==='管理者','お客様向けAIの管理は管理者のみ行えます。',403);
+  faqGuard(payload.version===desk.version,'他の操作でQ&Aが更新されました。画面を更新し、内容を確認してください。',409);
+  const op=payload.operation;
+  let target=desk.items.find(r=>r.id===payload.id);
+  const event=(row,label)=>{
+    row.by=actor.name;row.at=at;
+    log(row.id,'サイトAI ／ '+label+' ／ '+(row.draft||row.live).question);
+  };
+  const save=(row,data)=>{
+    const content=cleanFaq(data);
+    const key=faqNormalize(content.question);
+    faqGuard(!desk.items.some(r=>r!==row&&[r.live,r.draft].some(x=>x&&faqNormalize(x.question)===key)),
+      '同じ質問が登録されています。既存のQ&Aを編集してください。');
+    if(!row){
+      faqGuard(desk.items.length<40,'この試作ではQ&Aを40件まで登録できます。');
+      row={id:'QA-'+String(++desk.sequence).padStart(3,'0'),live:null};
+      desk.items.unshift(row);
+    }
+    row.draft=content;
+    if(op==='publish'){
+      row.live=content;row.draft=null;
+      event(row,'回答を公開');
+    }else event(row,'下書きを保存');
+  };
+  if(op==='import'){
+    faqGuard(Array.isArray(payload.rows)&&payload.rows.length>0&&payload.rows.length<=40,'貼り付ける行を確認してください。');
+    for(const row of [...payload.rows].reverse())save(null,row);
+  }else{
+    faqGuard(target||(!payload.id&&['save','publish'].includes(op)),'対象の質問が見つかりません。',404);
+    if(op==='save'||op==='publish')save(target,payload.fields);
+    else if(op==='pause'&&target.live){
+      target.draft=target.draft||target.live;target.live=null;
+      event(target,'公開を停止して下書きに変更');
+    }else if(op==='discard'&&target.draft){
+      event(target,'下書きを破棄');
+      if(target.live)target.draft=null;
+      else desk.items=desk.items.filter(x=>x!==target);
+    }else faqGuard(false,'操作内容を確認してください。');
+  }
+  desk.version++;
+}
+
+'use strict';
+
+// Shared by the shop chat and its preview. Only ask() handles the question.
+function mountCustomerChat(root, {ask, suggestions = [], logo, mode}) {
+  const limit = 300;
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    node.className = 'rnc-' + cls;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const icon = (path, box = '0 0 24 24') => {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', box);
+    svg.setAttribute('aria-hidden', 'true');
+    const line = document.createElementNS(ns, 'path');
+    line.setAttribute('d', path);
+    svg.append(line);
+    return svg;
+  };
+  const button = (cls, text, path) => {
+    const item = el('button', cls, text);
+    item.type = 'button';
+    item.append(icon(path));
+    return item;
+  };
+
+  const chat = el('div', 'chat');
+  chat.setAttribute('role', 'region');
+  chat.setAttribute('aria-label', 'renri 指輪のご相談');
+  // Keep form events out of the staff application's delegated handlers.
+  for (const type of ['click', 'input', 'change', 'submit']) {
+    chat.addEventListener(type, event => event.stopPropagation());
+  }
+  const top = el('div', 'top');
+  const brand = el('img', 'brand');
+  brand.src = logo;
+  brand.alt = 'renri';
+  const reset = button('clear', '履歴を消す', 'M4 4v6h6 M4 10a8.5 8.5 0 1 1 .6 6');
+  top.append(brand, el('span', 'heading', 'AIチャット'), reset);
+
+  const scroll = el('div', 'scroll');
+  scroll.tabIndex = 0;
+  const intro = el('div', 'intro');
+  const rings = icon('M30 13a13 13 0 1 0 3 3.8 M27 17a13 13 0 1 1 -1.5 5.5 M29 9a15.5 15.5 0 0 0 -19 23 M46 38a15.5 15.5 0 0 0 4 -27 M36 1q.5 5 5 5 -4.5 0 -5 5 -.5 -5 -5 -5 4.5 0 5 -5 M58 22v6m-3 -3h6', '0 0 65 43');
+  intro.append(rings, el('div', 'greeting', 'どんなことが気になりますか？'),
+    el('div', 'guide', '指輪づくりやご来店について、AIがご案内します。'));
+  const choices = el('div', 'choices');
+  for (const q of suggestions.slice(0, 3)) {
+    const choice = button('suggestion', q, 'M4 12h16m-7 -7 7 7-7 7');
+    choice.addEventListener('click', event => {
+      if (!event.detail) input.focus({preventScroll: true});
+      send(q);
+    });
+    choices.append(choice);
+  }
+  if (choices.childElementCount) intro.append(choices);
+  const log = el('div', 'log');
+  log.setAttribute('role', 'log');
+  log.setAttribute('aria-label', '会話履歴');
+  scroll.append(intro, log);
+
+  const form = el('form', 'form');
+  form.autocomplete = 'off';
+  const compose = el('div', 'compose');
+  const input = el('textarea', 'input');
+  input.rows = 1;
+  input.maxLength = limit;
+  input.placeholder = 'ご質問を入力';
+  input.setAttribute('aria-label', 'ご質問を入力（300文字以内）');
+  input.enterKeyHint = 'send';
+  const submit = button('send', '', 'M3 11 21 3l-8 18-2-8z M11 13 21 3');
+  submit.type = 'submit';
+  submit.setAttribute('aria-label', '送信');
+  const note = el('div', 'note');
+  const count = el('span', 'count');
+  note.append(el('div', 'privacy', 'お名前や電話番号は入力しないでください。'),
+    el('div', 'mode', mode === 'openai' ? 'ご質問はOpenAIに送信されます。' : '体験版の回答は見本です。外部送信はありません。'), count);
+  compose.append(input, submit);
+  form.append(compose, note);
+  chat.append(top, scroll, form);
+  root.replaceChildren(chat);
+
+  let pending = false, disposed = false, revision = 0;
+  function update() {
+    count.textContent = input.value.length + ' / ' + limit;
+    submit.disabled = pending || !input.value.trim() || input.value.length > limit;
+    reset.disabled = !log.childElementCount && !input.value;
+  }
+  function clear() {
+    revision++; // An outstanding answer must not reappear after a reset.
+    pending = false;
+    input.value = '';
+    log.replaceChildren();
+    intro.hidden = false;
+    scroll.scrollTop = 0;
+    update();
+  }
+  function addLink(reply, result) {
+    if (!result.link || !URL.canParse(result.link)) return;
+    const url = new URL(result.link);
+    if (!['https://renri.jp', 'https://www.renri.jp'].includes(url.origin) || url.username || url.password) return;
+    const link = el('a', 'link', result.linkLabel || 'renriのサイトで見る');
+    link.href = url.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.append(icon('M12 5h7v7M19 5 5 19'));
+    reply.append(link);
+  }
+  async function send(question = input.value) {
+    if (disposed || pending || !question.trim() || question.length > limit) return false;
+    const current = revision;
+    pending = true;
+    intro.hidden = true;
+    if (question === input.value) input.value = '';
+    const prompt = question.trim();
+    const waiting = el('div', 'pending', '回答を準備しています…');
+    log.append(el('div', 'question', prompt), waiting);
+    update();
+    scroll.scrollTop = scroll.scrollHeight;
+    let reply;
+    try {
+      const result = await ask(prompt);
+      if (current !== revision) return false;
+      if (typeof result?.answer !== 'string' || !result.answer.trim()) throw new Error();
+      reply = el('div', 'answer', result.answer);
+      addLink(reply, result);
+    } catch {
+      if (current !== revision) return false;
+      reply = el('div', 'error', '回答を取得できませんでした。少し時間をおいて、もう一度お試しください。');
+      addLink(reply,{link:'https://renri.jp/inquiry/',linkLabel:'お問い合わせへ'});
+      if (!input.value) input.value = prompt;
+    }
+    pending = false;
+    waiting.replaceWith(reply);
+    update();
+    // Keep the beginning of a long answer in view, without scrolling the page.
+    scroll.scrollTop = reply.offsetTop - 12;
+    return reply.classList.contains('rnc-answer');
+  }
+  input.addEventListener('input', update);
+  input.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.repeat) send();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    send();
+  });
+  reset.addEventListener('click', () => {
+    clear();
+    scroll.focus({preventScroll: true});
+  });
+  update();
+  return {send, clear, destroy() { disposed = true; clear(); chat.remove(); }};
+}
+
+'use strict';
+// The editor never calls OpenAI. The separate chat service only sees reviewed releases.
+let faqWidget,faqRoot,faqKey='',tryDrafts=false;
+function clearSupport(){
+  faqWidget?.destroy();
+  faqRoot=faqWidget=null;faqKey='';tryDrafts=false;
+}
+function supportView(){
+  const {items}=state.support;
+  const counts={'すべて':items.length,'公開中':items.filter(x=>x.live).length,'下書き':items.filter(x=>x.draft).length};
+  const tabs=Object.entries(counts).map(([k,n])=>`<button data-faq="filter" data-key="${k}" aria-pressed="${k===(filter||'すべて')}">${k} <span>${n}</span></button>`).join('');
+  return `<div class="faq-head">${title('WEBSITE CHAT','お客様向けAIチャット',`<div class="faq-cta">
+    <button class="more" data-faq="visitor">お客様表示 ${icon('arrow')}</button>
+    <button class="outline" data-faq="import">一括登録</button>
+    <button class="primary" data-faq="new">${icon('plus')} Q&Aを追加</button></div>`)}
+    <p>サイトでよく聞かれる質問と、AIがお客様にご案内する回答を管理します。</p></div>
+    <button class="more faq-jump" data-faq="jump">チャットを試す ${icon('arrow')}</button>
+    <div class="faq-grid">
+      <section class="panel faq-catalog">
+        <div class="panel-head"><h2>回答一覧</h2><button class="more" data-faq="export">公開用データを書き出す ${icon('arrow')}</button></div>
+        <div class="toolbar"><div class="options">${tabs}</div>${search('質問・回答を検索')}</div>
+        <div id="faq-rows">${faqRows()}</div>
+        <div class="faq-foot">Q&Aを選ぶと、編集や公開の停止ができます。<br>公開中に下書きを保存しても、お客様への回答は変わりません。</div>
+      </section>
+      <section class="faq-preview" id="faq-preview">
+        <div class="faq-bar"><h2>回答テスト</h2>
+          <label><input id="test-drafts" type="checkbox" ${tryDrafts?'checked':''}>下書きも試す</label>
+        </div>
+        <div id="faq-mount"></div>
+        <p class="note" id="faq-preview-note"></p>
+        <button hidden id="faq-learn" class="more" data-faq="learn">この質問の回答を登録する ${icon('plus')}</button>
+      </section>
+    </div>`;
+}
+function faqRows(){
+  const included=state.support.items.filter(r=>(filter==='公開中'?r.live:filter==='下書き'?r.draft:true)&&
+    [r.draft,r.live].some(x=>x&&match(x.question,x.answer,x.category,x.keywords,r.id)));
+  if(!included.length)return empty('該当するQ&Aはありません');
+  return included.map(r=>{
+    const v=filter==='公開中'?r.live:r.draft||r.live;
+    return `<div class="faq-entry">
+      <button class="faq-open" data-faq="edit" data-id="${r.id}">
+        <span class="faq-kicker">${esc(v.category)} ${r.live?'<span class="badge confirmed">公開中</span>':''}${r.draft?'<span class="badge new">'+(r.live?'変更案あり':'下書き')+'</span>':''}</span>
+        <strong>${esc(v.question)}</strong>
+        <span class="faq-blurb">${esc(v.answer)}</span>
+      </button>
+      <button class="more faq-try" data-faq="test" data-id="${r.id}" aria-label="${esc(v.question)} の回答を試す">試す ${icon('arrow')}</button>
+    </div>`;
+  }).join('');
+}
+function refreshFaqRows(){
+  $('#faq-rows').innerHTML=faqRows();
+}
+function mountTest(){
+  const key=[user,state.support.version,tryDrafts].join('/');
+  const remember=(msg,q='')=>{
+    faqRoot.lastFeedback={msg,q};
+    showFeedback();
+  };
+  function showFeedback(){
+    const {msg,q}=faqRoot.lastFeedback;
+    $('#faq-preview-note').textContent=msg;
+    const button=$('#faq-learn');
+    button.dataset.question=q;
+    button.hidden=!q;
+  }
+  const initial=tryDrafts?'下書きを含むテストです。公開中の回答には影響しません。':'公開中の回答をキーワードで試せます。実際のサイトへの反映やOpenAIへの送信はありません。';
+  if(key!==faqKey){
+    faqWidget?.destroy();
+    faqKey=key;
+    faqRoot=document.createElement('div');
+    faqRoot.className='faq-simulator';
+    const faqs=faqContent(state.support,tryDrafts);
+    const reset=()=>{
+      remember(initial);
+    };
+    const ask=async q=>{
+      reset();
+      const guard=checkQuestion(q);
+      if(guard)return guard;
+      const selected=matchFaq(q,faqs);
+      if(selected)remember('参照したQ&A　'+selected.question);
+      else remember('該当する回答がないため、お問い合わせフォームをご案内します。',q);
+      return replyFor(selected);
+    };
+    faqWidget=mountCustomerChat(faqRoot,{ask,suggestions:faqs.slice(0,3).map(x=>x.question),logo:'./logo.png',mode:'demo'});
+    $('.rnc-clear',faqRoot).addEventListener('click',reset);
+    remember(initial);
+  }else showFeedback();
+  $('#faq-mount').replaceChildren(faqRoot);
+}
+function setupSupport(){
+  mountTest();
+  $('#test-drafts').addEventListener('change',e=>{
+    tryDrafts=e.target.checked;mountTest();
+  });
+}
+function faqEditor(row,question=''){
+  const source=row?.draft||row?.live||{question,answer:'',category:faqCategories[0],keywords:'',destination:'none'};
+  const exists=!!row?.live;
+  const notice=exists?'下書きを保存すると、公開中の回答を残したまま変更案を試せます。':'まず下書きに保存すると、公開前に回答を試せます。';
+  show('WEBSITE CHAT　／　'+(row?.id||'NEW'),row?'Q&Aを編集':'Q&Aを追加',`
+    <form id="faq-editor" data-id="${row?.id||''}" data-version="${state.support.version}" autocomplete="off">
+      <div class="faq-pair">
+        <label>カテゴリー<select name="category">${faqCategories.map(c=>opt(c,c,source.category)).join('')}</select></label>
+        <label>回答に添えるリンク<select name="destination">${Object.entries(faqLinks).map(([k,v])=>opt(k,v[0],source.destination)).join('')}</select></label>
+      </div>
+      <label>お客様の質問<input name="question" maxlength="120" required value="${esc(source.question)}" placeholder="例　制作中に写真を撮れますか？"></label>
+      <label>お客様に表示する回答<textarea name="answer" maxlength="600" rows="5" required placeholder="そのままご案内できる文章を入力してください。">${esc(source.answer)}</textarea></label>
+      <label>キーワード（任意）<input name="keywords" maxlength="100" value="${esc(source.keywords)}" placeholder="例　写真、撮影、カメラ"></label>
+      ${row?.draft&&exists?`<details class="faq-before"><summary>公開中の回答を確認</summary><strong>${esc(row.live.question)}</strong><p>${esc(row.live.answer)}</p><small>${esc(faqLinks[row.live.destination][0])}</small></details>`:''}
+      <p class="note">${notice}<br>個人情報や社外秘の内容は含めないでください。公開操作は試作内に限ります。</p>
+      <div class="buttons"><button type="submit" class="outline" value="save">下書き保存</button>
+        <button type="submit" class="primary" value="publish">${exists?'更新して公開':'公開する'} ${icon('arrow')}</button></div>
+    </form>
+    ${row?`<div class="faq-meta"><small>最終更新　${esc(row.at.slice(0,16))}　${esc(row.by)}</small>
+      <div>${row.draft?`<button class="more" data-faq="discard" data-id="${row.id}">下書きを破棄</button>`:''}
+      ${exists?`<button class="more" data-faq="pause" data-id="${row.id}">公開を停止</button>`:''}</div></div>`:''}`);
+}
+function faqBulk(){
+  show('WEBSITE CHAT','Q&Aを一括登録',`<form id="faq-import" data-version="${state.support.version}">
+    <p class="note">スプレッドシートの「質問」「回答」「キーワード（任意）」の列を、見出しを除いてコピーし貼り付けてください。1行に1件、全て下書きになります。</p>
+    <label>表から貼り付け<textarea name="rows" rows="7" required placeholder="質問　　回答　　キーワード"></textarea></label>
+    <label>カテゴリー<select name="category">${faqCategories.map(c=>opt(c,c,'その他')).join('')}</select></label>
+    <p class="note">あと${40-state.support.items.length}件登録できます。個人情報や社外秘の内容は含めないでください。</p>
+    <div class="buttons"><button type="button" class="outline" data-action="close">キャンセル</button><button type="submit" class="primary">一括で下書き保存</button></div></form>`);
+}
+function faqSave(payload){
+  const op=payload.operation;
+  const messages={save:'下書きを保存しました',publish:'試作内で回答を公開しました',pause:'公開を停止しました',discard:'下書きを破棄しました',import:'下書きを一括登録しました'};
+  return change({action:'support',...payload},messages[op],()=>{
+    keyword=filter='';
+    tryDrafts=op==='save'||op==='import';
+  });
+}
+function submitFaq(form,values,operation='save'){
+  const version=+form.dataset.version;
+  if(form.id==='faq-import'){
+    const cells=values.rows.replace(/^[\r\n]+|[\r\n]+$/g,'').split(/\r?\n/).map(line=>line.split('\t'));
+    if(cells.some(r=>r.length<2||r.length>3)){
+      $('#dialog-error').textContent='各行を質問と回答の2列、またはキーワードを含めた3列にしてください。';
+      return;
+    }
+    const rows=cells.map(([question,answer,keywords=''])=>({question,answer,keywords,category:values.category,destination:'none'}));
+    return faqSave({operation:'import',version,rows});
+  }
+  return faqSave({id:form.dataset.id,version,operation,fields:values});
+}
+function handleFaq(d){
+  if(page!=='support'||me().role!=='管理者')return;
+  const desk=state.support,row=desk.items.find(r=>r.id===d.id);
+  const jump=()=>$('#faq-preview').scrollIntoView({block:'nearest'});
+  switch(d.faq){
+    case 'visitor':{
+      const content=faqContent(desk);
+      show('WEBSITE CHAT　／　公開中の回答のみ','お客様表示','<div class="faq-customer"></div>');
+      mountCustomerChat($('.faq-customer',modal),{
+        mode:'demo',logo:'./logo.png',suggestions:content.slice(0,3).map(x=>x.question),
+        ask:async q=>demoReply(q,content)
+      });
+      return;
+    }
+    case 'new':return faqEditor();
+    case 'edit':return faqEditor(row);
+    case 'import':return faqBulk();
+    case 'learn':{
+      const q=d.question;
+      faqEditor(null,q.slice(0,120));
+      if(q.length>120)$('#dialog-error').textContent='長い質問のため、先頭120文字を転記しました。内容をご確認ください。';
+      return;
+    }
+    case 'export':{
+      if(!faqContent(desk).length)return toast('公開中のQ&Aはありません。');
+      const release={faqs:parseRelease({faqs:faqContent(desk)})};
+      const url=URL.createObjectURL(new Blob([JSON.stringify(release,null,2)],{type:'application/json'}));
+      const a=document.createElement('a');
+      a.href=url;a.download='renri-chat-v'+desk.version+'.json';a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      return toast('公開中のQ&Aだけを書き出しました');
+    }
+    case 'jump':return jump();
+    case 'filter':filter=d.key;return render();
+    case 'test':{
+      const draft=filter!=='公開中'&&row.draft;
+      tryDrafts=!!draft;
+      $('#test-drafts').checked=tryDrafts;
+      mountTest();jump();
+      return faqWidget.send((draft||row.live).question);
+    }
+    case 'pause':
+    case 'discard':{
+      const pause=d.faq==='pause';
+      const warning=pause?'試作のお客様向け回答から外し、下書きとして残します。':row.live?'公開中の回答を残して、変更案を破棄します。':'この下書きを削除します。この操作は取り消せません。';
+      return show('WEBSITE CHAT　／　'+row.id,pause?'この回答の公開を停止しますか？':'下書きを破棄しますか？',
+        `<p>${esc((pause?row.live:row.draft).question)}</p><p class="note">${warning}</p>
+         <div class="buttons"><button class="outline" data-faq="edit" data-id="${row.id}">戻る</button><button class="primary" data-faq="confirm" data-op="${d.faq}" data-id="${row.id}" data-version="${desk.version}">${pause?'公開を停止する':'下書きを破棄する'}</button></div>`);
+    }
+    case 'confirm':return faqSave({id:d.id,operation:d.op,version:+d.version});
+  }
+}
+
 'use strict';
 // One local delivery conversation per order, keyed by reservation ID, never by name.
 const deliveryRows=()=>state.deliveries||[];
@@ -1069,11 +1571,18 @@ async function api(payload){
   if(!actor)throw new Error('デモを再読み込みしてください。');
   let extra={};
   if(payload){
-    extra=['registerStaff','disableStaff','resetStaff'].includes(payload.action)?
+    if (payload.action==='support') {
+      const at=new Date(Date.now()+9*3600000).toISOString().slice(0,19).replace('T',' ');
+      updateSupport(db.support,payload,actor,at,(target,text)=>db.logs.unshift({at,target,text,by:actor.name}));
+    } else extra=['registerStaff','disableStaff','resetStaff'].includes(payload.action)?
       previewStaff(db,actor,payload):previewAction(db,actor,payload);
     previewData=db;
   }
   const view=structuredClone(db);
+  if(actor.role!=='管理者'){
+    delete view.support;
+    view.logs=view.logs.filter(row=>!row.target.startsWith('QA-'));
+  }
   if(actor.role==='職人'){
     view.bookings=view.bookings.filter(b=>b.status==='成約').map(b=>{
       const {material,size,quantity,spec}=b.production;
@@ -1088,7 +1597,8 @@ function showPreviewHelp(){
     <p>お客様とスタッフはすべて架空の例です。個人情報は入力せず、見本のままお試しください。</p>
     <div class="preview walkthrough"><p>1　「予約・顧客」から「相談予約を試す」を選びます。</p>
       <p>2　「日程を確認」で予約を確定します。ここで顧客IDを発行し、相談メモを作成します。</p>
-      <p>3　アンケートを保存すると成約登録へ進めます。制作の担当者と日時は後から決められます。</p></div>
+      <p>3　アンケートを保存すると成約登録へ進めます。制作の担当者と日時は後から決められます。</p>
+      <p>4　管理者は「サイトAI管理」で回答を追加し、チャットでお客様への案内を試せます。公開操作はこのタブ内だけに反映されます。</p></div>
     <p class="note">右上で担当者を切り替えられます。メールやGoogleへの送信、外部AIとの通信はありません。操作内容はこのタブだけに反映され、再読み込みで初期状態に戻ります。</p>
     <div class="buttons"><button class="outline" data-action="close">閉じる</button><button class="primary" data-go="bookings">予約・顧客を開く ${icon('arrow')}</button></div>`);
 }
@@ -1117,6 +1627,7 @@ const iconPaths = {
   records:'M8 5H4v16h16V5h-4 M8 3h8v4H8z M8 12h8 M8 16h6',
   customers:'M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M2 20c0-8 14-8 14 0 M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6',
   jobs:'M6 4h12l4 6-10 11L2 10z M2 10h20 M12 4l-4 6 4 11 4-11z',
+  support:'M2 5h20v13H12l-5 4v-4H2z M2 9h20 M5 7h.1m3 0h.1 M9 13h.1m3 0h.1m3 0h.1',
   chat:'M21 11v6a2 2 0 0 1-2 2H9l-6 3V7a2 2 0 0 1 2-2h6 M17 2q0 5-5 5 5 0 5 5 0-5 5-5-5 0-5-5Z M7 14h7',
   links:'M10 13a5 5 0 0 0 7 .5l4-4a5 5 0 0 0-7-7L12 5 M14 11a5 5 0 0 0-7-.5l-4 4a5 5 0 0 0 7 7l2-2.5',
   logs:'M3 11a9 9 0 1 1 2 7 M3 5v6h5 M12 7v5l4 2',
@@ -1128,10 +1639,10 @@ const iconPaths = {
   search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6'
 };
 const icon = key => `<svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPaths[key]}"/></svg>`;
-const pages = {home:'ホーム',bookings:'予約・顧客',inbox:'納品連絡',jobs:'生産管理',chat:'制作相談AI',links:'Instagram URL',logs:'変更履歴',staffAdmin:'社員管理'};
+const pages = {home:'ホーム',bookings:'予約・顧客',inbox:'納品連絡',jobs:'生産管理',chat:'制作相談AI',support:'サイトAI管理',links:'Instagram URL',logs:'変更履歴',staffAdmin:'社員管理'};
 const modal = $('#modal');
 const initialView=new URLSearchParams(location.search);
-let state, user = 'a1', page=initialView.get('view')==='inbox'?'inbox':['bookings','records','customers'].includes(initialView.get('view'))?'bookings':'home', filter='', keyword='', orderId='', agenda='すべて';
+let state, user = 'a1', page=initialView.get('view')==='support'?'support':initialView.get('view')==='inbox'?'inbox':['bookings','records','customers'].includes(initialView.get('view'))?'bookings':'home', filter='', keyword='', orderId='', agenda='すべて';
 if(page==='bookings')initDesk(initialView.get('view')==='customers'?'登録顧客':'',initialView.get('id'),initialView.get('sheet'));
 let weekStart='';
 let busy=false, generation=0, timer, chat=[], lastUrl='', postDate='', lastLink=null;
@@ -1196,8 +1707,8 @@ function navigate(to,f='',id=''){
   render();window.scrollTo(0,0);
 }
 function render(){
-  const entries=Object.keys(pages).filter(k=>k==='staffAdmin'?me().role==='管理者':!artisan()||['jobs','chat'].includes(k));
-  const shortNames={home:'ホーム',bookings:'予約・顧客',inbox:pages.inbox,jobs:'生産',chat:'AI相談',links:'URL',logs:'履歴',staffAdmin:'社員'};
+  const entries=Object.keys(pages).filter(k=>['staffAdmin','support'].includes(k)?me().role==='管理者':!artisan()||['jobs','chat'].includes(k));
+  const shortNames={home:'ホーム',bookings:'予約・顧客',inbox:pages.inbox,jobs:'生産',chat:'AI相談',support:'サイトAI',links:'URL',logs:'履歴',staffAdmin:'社員'};
   if(!entries.includes(page))page='jobs';
   const count=state.bookings.filter(pending).length;
   const mailCount=deliveryRows().filter(dueNow).length;
@@ -1207,7 +1718,8 @@ function render(){
     <button class="more sign" data-action="guide">デモの使い方</button>
     <label class="profile"><span class="avatar">${esc(me().name.slice(0,1))}</span><select id="staff" aria-label="デモ社員切替" title="デモ社員切替">${state.users.filter(u=>u.status!=='停止中').map(u=>opt(u.id,u.id==='a1'?u.name:u.name+'　'+u.role,user)).join('')}</select></label>`;
   const scrollTop=$('#case-list')?.scrollTop||0;
-  $('#view').innerHTML=({home,bookings,inbox,jobs,chat:chatView,links,logs,staffAdmin})[page]();
+  $('#view').innerHTML=({home,bookings,inbox,jobs,chat:chatView,support:supportView,links,logs,staffAdmin})[page]();
+  if(page==='support')setupSupport();
   if(page==='bookings')restoreDeskScroll(scrollTop);
   document.title=pages[page]+' | renri アトリエ業務';
   if(page==='chat')$('#messages').scrollTop=$('#messages').scrollHeight;
@@ -1389,6 +1901,7 @@ document.addEventListener('click', e=>{
   if(d.issue)return change({action:d.issue,id:d.id},'社員の利用を停止しました');
   if(d.action==='refresh')return load();
   if(!state)return;
+  if(d.faq)return handleFaq(d);
   if(d.thread)return openThread(d.thread);
   if('mailBack' in d){orderId='';render();return;}
   if(d.mailEdit)return mailComposer(d.mailEdit,d.id);
@@ -1459,6 +1972,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='query'){
     keyword=e.target.value;
     if(page==='inbox')return mailSearch();
+    if(page==='support')return refreshFaqRows();
     if(page==='bookings')return searchCases();
     $('#results').innerHTML=logList(state.logs);
   }
@@ -1471,6 +1985,8 @@ document.addEventListener('submit',e=>{
   const form=e.target, values=Object.fromEntries(new FormData(form));
   const id=form.dataset.id, version=+form.dataset.version;
   switch(form.getAttribute('id')){
+    case 'faq-editor':
+    case 'faq-import':return submitFaq(form,values,e.submitter?.value);
     case 'delivery-form':return submitMailForm(form,values);
     case 'staff-form':return change({action:'registerStaff',...values},'社員を登録しました');
     case 'confirm-form':{
@@ -1529,6 +2045,7 @@ function confirmStaffAction(action,id){
      <div class="buttons"><button class="outline" data-action="close">キャンセル</button><button class="primary" data-issue="${action}" data-id="${id}">${stop?'利用を停止する':'再発行する'}</button></div>`);
 }
 function clean(){
+  clearSupport();
   generation++;modal.close();modal.replaceChildren();initDesk();
   state=null;user='';weekStart='';page='home';filter=keyword=orderId=postDate=lastUrl='';agenda='すべて';chat=[];lastLink=null;
   $('#top').replaceChildren();$('#menu').replaceChildren();$('#view').replaceChildren();$('#toast').hidden=true;

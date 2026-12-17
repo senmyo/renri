@@ -1,0 +1,226 @@
+.rnc-chat {
+  --rnc-ink: #36332d;
+  --rnc-gold: #88652f;
+  --rnc-line: #e9e4da;
+  --rnc-muted: #72695e;
+  --rnc-serif: "YuMincho", "Yu Mincho", "Hiragino Mincho ProN", "ヒラギノ明朝 ProN W3", serif;
+  container: rnc / size;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  color: var(--rnc-ink);
+  font: 14px/1.75 "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  letter-spacing: .025em;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.rnc-chat, .rnc-chat * { box-sizing: border-box }
+.rnc-chat button, .rnc-chat textarea {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+.rnc-chat button { touch-action: manipulation; cursor: pointer; transition: background-color .17s, color .17s }
+.rnc-chat button:disabled { cursor: default }
+.rnc-chat :focus-visible { outline: 2px solid var(--rnc-gold); outline-offset: 2px }
+.rnc-chat svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rnc-top, .rnc-scroll, .rnc-form { padding-inline: clamp(14px, 5.2cqw, 26px) }
+.rnc-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-block: 13px;
+  border-bottom: 1px solid var(--rnc-line);
+}
+.rnc-brand { display: block; width: 34px; height: 42px; object-fit: contain }
+.rnc-heading { font: 500 18px/1.45 var(--rnc-serif); letter-spacing: .06em }
+.rnc-chat .rnc-clear {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  gap: 5px;
+  min-height: 40px;
+  margin-left: auto;
+  color: var(--rnc-muted);
+  font-size: 12px;
+}
+.rnc-clear svg { width: 16px }
+.rnc-clear:not(:disabled):hover { color: var(--rnc-gold) }
+.rnc-clear:disabled { opacity: .6 }
+
+.rnc-scroll {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d6cdbd transparent;
+  background: #faf9f6;
+  padding-block: 20px;
+  overflow-wrap: anywhere;
+}
+.rnc-chat .rnc-scroll:focus-visible { outline-offset: -2px }
+.rnc-intro {
+  flex: none;
+  margin: auto;
+  width: min(100%, 420px);
+  text-align: center;
+}
+.rnc-intro > svg {
+  width: 66px;
+  height: 44px;
+  stroke-width: 1.1;
+  display: block;
+  margin: 0 auto 15px;
+  color: #a78246;
+}
+.rnc-greeting { font: 500 clamp(16px, 5.2cqw, 20px)/1.5 var(--rnc-serif); letter-spacing: .045em }
+.rnc-guide { font-size: 12px; color: var(--rnc-muted); margin-top: 8px; text-wrap: balance }
+.rnc-choices { display: grid; gap: 9px; margin: 24px auto 0 }
+.rnc-chat .rnc-suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  border: 1px solid #ddcfb8;
+  padding: 10px 15px;
+  color: #6e5126;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.rnc-suggestion svg { color: #a48248 }
+.rnc-chat .rnc-suggestion:hover { background: #f7f2e8; border-color: #bd9c65 }
+
+.rnc-log {
+  flex: none;
+  display: grid;
+  width: min(100%, 570px);
+  margin-inline: auto;
+  gap: 12px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+}
+.rnc-question, .rnc-answer, .rnc-error {
+  max-width: 93%;
+  width: fit-content;
+  padding: 12px 15px;
+  border-radius: 3px;
+}
+.rnc-question { margin-left: auto; background: #f1e9da; color: #52432c; border-top-right-radius: 0 }
+.rnc-answer { border: 1px solid var(--rnc-line); background: #fff; border-top-left-radius: 0 }
+.rnc-answer + .rnc-question, .rnc-error + .rnc-question { margin-top: 8px }
+.rnc-error { background: #fcf2ed; color: #8b4431 }
+.rnc-pending { font-size: 13px; color: var(--rnc-muted); padding-block: 7px }
+.rnc-chat .rnc-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rnc-line);
+  font-size: 13px;
+  color: var(--rnc-gold);
+  text-decoration: none;
+}
+.rnc-link:hover { text-decoration: underline; text-underline-offset: 3px }
+.rnc-link svg { width: 16px }
+
+.rnc-form {
+  margin: 0;
+  padding-block: 14px;
+  border-top: 1px solid var(--rnc-line);
+}
+.rnc-compose {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border: 1px solid #d9d2c6;
+  padding: 4px 4px 4px 13px;
+}
+.rnc-compose:focus-within { border-color: var(--rnc-gold); box-shadow: 0 0 0 1px var(--rnc-gold) }
+.rnc-chat .rnc-input {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  max-height: 5.1em;
+  font-size: 16px;
+  line-height: 1.6;
+  resize: none;
+  field-sizing: content;
+  outline: none;
+}
+.rnc-input::placeholder { color: #82796d; font-size: 14px }
+.rnc-chat .rnc-send {
+  display: grid;
+  place-items: center;
+  background: #9f7c42;
+  color: #fff;
+  width: 41px;
+  height: 41px;
+  flex: none;
+  align-self: end;
+  box-shadow: inset 0 0 0 1px #9f7c42, inset 0 0 0 3px #ffffff70;
+}
+.rnc-send svg { width: 21px; height: 21px }
+.rnc-send:not(:disabled):hover { background: #846432 }
+.rnc-send:disabled { background: #eae5db; color: #8d7b5c; box-shadow: none }
+.rnc-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 6px;
+  margin-top: 9px;
+  color: var(--rnc-muted);
+  font-size: 11px;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+.rnc-mode { grid-column: 1 / -1 }
+.rnc-count { grid-area: 1 / 2; font-variant-numeric: tabular-nums }
+
+@container rnc (max-height: 540px) {
+  .rnc-top { padding-block: 8px }
+  .rnc-scroll { padding-block: 14px }
+  .rnc-intro > svg { width: 51px; height: 34px; margin-bottom: 8px }
+  .rnc-choices { gap: 7px; margin-top: 15px }
+  .rnc-chat .rnc-suggestion { min-height: 42px; padding-block: 7px }
+  .rnc-form { padding-block: 9px }
+}
+@container rnc (max-width: 335px) {
+  .rnc-heading { font-size: 16px }
+  .rnc-scroll, .rnc-top, .rnc-form { padding-inline: 12px }
+  .rnc-greeting { letter-spacing: .015em }
+  .rnc-guide { font-size: 11px; margin-top: 5px }
+  .rnc-chat .rnc-suggestion { padding-inline: 10px; gap: 6px; font-size: 12px }
+  .rnc-question, .rnc-answer, .rnc-error { padding: 10px 12px; font-size: 13px }
+  .rnc-note { font-size: 10.5px }
+}
+
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#f5f2ec;color:#36332d;font:14px/1.7 "Yu Gothic",sans-serif}
+main{width:min(100%,520px);height:min(88vh,780px);height:min(88dvh,780px);background:white;box-shadow:0 8px 40px #4834140a;border:1px solid #e4ded2}
+p{padding:22px}
+a{color:#896830}
+@media(max-width:560px),(max-height:600px){
+ main{height:100vh;height:100dvh;border:0;padding-bottom:env(safe-area-inset-bottom)}
+}
