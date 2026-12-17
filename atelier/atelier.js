@@ -1,0 +1,1556 @@
+'use strict';
+const previewSeed = {"today":"2026-12-17","users":[{"id":"d1","name":"春野 美月","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d2","name":"木原","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d3","name":"夏目","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d4","name":"橘","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d5","name":"北原","role":"デザイナー","demo":true,"status":"利用中"},{"id":"w1","name":"若葉 岳","role":"職人","demo":true,"status":"利用中"},{"id":"w2","name":"河合","role":"職人","demo":true,"status":"利用中"},{"id":"w3","name":"新堂","role":"職人","demo":true,"status":"利用中"},{"id":"w4","name":"西野","role":"職人","demo":true,"status":"利用中"},{"id":"wd1","name":"三好","role":"職人兼デザイナー","demo":true,"status":"利用中"},{"id":"a1","name":"デモ管理者","role":"管理者","demo":true,"status":"利用中"}],"bookings":[{"id":"R-1010","contactId":"P-0009","service":"手作り制作","item":"結婚指輪","date":"2026-12-20","time":"10:00","received":"2026-12-16 21:16","status":"未確定","by":"","version":1,"customerId":null,"name":"青木 美咲","email":"p-0009@example.invalid","route":"手作り制作","memo":null,"survey":null,"production":null},{"id":"R-1009","contactId":"P-0008","service":"オーダー相談","item":"婚約指輪","date":"2026-12-22","time":"11:00","received":"2026-12-16 18:40","status":"未確定","by":"","version":1,"customerId":null,"name":"松本 健太","email":"p-0008@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1008","contactId":"P-0007","service":"手作り相談","item":"結婚指輪","date":"2026-12-19","time":"14:00","received":"2026-12-16 14:15","status":"未確定","by":"","version":1,"customerId":null,"name":"石川 結衣","email":"p-0007@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1007","contactId":"P-0001","service":"オーダー相談","item":"結婚指輪","date":"2026-12-21","time":"10:00","received":"2026-12-14 17:36","status":"日程調整中","by":"春野 美月","version":1,"customerId":"C-0001","name":"山口 千尋","email":"p-0001@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1006","contactId":"P-0006","service":"手作り相談","item":"結婚指輪","date":"2026-12-18","time":"11:00","received":"2026-12-12 14:22","status":"確定","by":"橘","version":1,"customerId":"C-0006","name":"吉田 渚","email":"p-0006@example.invalid","route":"相談","memo":{"note":""},"survey":null,"production":null},{"id":"R-1005","contactId":"P-0005","service":"手作り制作","item":"婚約指輪","date":"2026-12-17","time":"14:00","received":"2026-12-09 17:00","status":"確定","by":"木原","version":1,"customerId":"C-0005","name":"佐藤 悠","email":"p-0005@example.invalid","route":"手作り制作","memo":null,"survey":null,"production":null},{"id":"R-1004","contactId":"P-0004","service":"オーダー相談","item":"結婚指輪","date":"2026-12-17","time":"10:00","received":"2026-12-07 18:00","status":"確定","by":"春野 美月","version":1,"customerId":"C-0004","name":"伊藤 遥","email":"p-0004@example.invalid","route":"相談","memo":{"note":"おふたりでご来店予定。細身のデザインと、つや消しのサンプルをご用意。"},"survey":{"name":"伊藤 遥","email":"p-0004@example.invalid","partner":"伊藤 翔","phone":"000-0000-0000","request":"結婚指輪を2本。プラチナで、幅の違いを試着して決めたいです。"},"production":null},{"id":"R-1003","contactId":"P-0003","service":"オーダー相談","item":"結婚指輪","date":"2026-12-09","time":"15:00","received":"2026-11-29 18:20","status":"成約","by":"春野 美月","version":1,"customerId":"C-0003","name":"安藤 彩","email":"p-0003@example.invalid","route":"相談","memo":{"note":""},"survey":{"name":"安藤 彩","email":"p-0003@example.invalid","partner":"","phone":"","request":""},"production":{"material":"Pt950","size":"8号・16号","quantity":2,"spec":"甲丸、幅2.5mm。表面はつや消し。","orderedAt":"2026-12-09","orderedBy":"春野 美月","estimate":"12月21日ごろ"}},{"id":"R-1002","contactId":"P-0002","service":"手作り制作","item":"結婚指輪","date":"2026-12-05","time":"10:00","received":"2026-11-27 09:15","status":"成約","by":"夏目","version":1,"customerId":"C-0002","name":"林 直樹","email":"p-0002@example.invalid","route":"手作り制作","memo":null,"survey":{"name":"林 直樹","email":"p-0002@example.invalid","partner":"","phone":"","request":""},"production":{"material":"K18YG","size":"10号・15号","quantity":2,"spec":"内側に刻印。鎚目を残して仕上げ。","orderedAt":"2026-12-05","orderedBy":"夏目","estimate":"12月19日ごろ"}},{"id":"R-1001","contactId":"P-0001","service":"オーダー相談","item":"婚約指輪","date":"2026-11-27","time":"13:00","received":"2026-11-21 15:20","status":"成約","by":"木原","version":1,"customerId":"C-0001","name":"山口 千尋","email":"p-0001@example.invalid","route":"相談","memo":{"note":""},"survey":{"name":"山口 千尋","email":"p-0001@example.invalid","partner":"","phone":"","request":""},"production":{"material":"Pt950","size":"9号","quantity":1,"spec":"中央にダイヤモンドを1石。鏡面仕上げ。","orderedAt":"2026-11-27","orderedBy":"木原","estimate":"12月20日ごろ"}}],"jobs":[{"id":"J-0001","bookingId":"R-1001","title":"原型制作","worker":"w3","date":"2026-12-10","start":"10:00","end":"12:00","done":true,"version":1},{"id":"J-0002","bookingId":"R-1001","title":"石留め","worker":"w1","date":"2026-12-17","start":"10:00","end":"11:30","done":false,"version":1},{"id":"J-0004","bookingId":"R-1002","title":"刻印","worker":"w2","date":"2026-12-17","start":"13:00","end":"14:00","done":false,"version":1},{"id":"J-0006","bookingId":"R-1003","title":"原型制作","worker":"w3","date":"2026-12-17","start":"15:00","end":"17:00","done":false,"version":1},{"id":"J-0005","bookingId":"R-1002","title":"仕上げ・検品","worker":"w4","date":"2026-12-18","start":"10:00","end":"11:00","done":false,"version":1},{"id":"J-0003","bookingId":"R-1001","title":"仕上げ・検品","worker":"w2","date":"2026-12-19","start":"13:00","end":"14:00","done":false,"version":1},{"id":"J-0007","bookingId":"R-1003","title":"磨き","worker":"w1","date":"2026-12-20","start":"11:00","end":"12:00","done":false,"version":1}],"deliveries":[{"id":"R-1001","estimate":"12月20日ごろ","owner":"d2","status":"要返信","ready":"2026-12-20","date":"","time":"","host":"","version":1,"choices":[{"date":"2026-12-20","time":"14:00"},{"date":"2026-12-21","time":"11:00"},{"date":"2026-12-22","time":"15:00"}],"messages":[{"at":"2026-12-16 11:03","by":"木原","incoming":false,"body":"山口 千尋 様\n\nご注文の指輪は12月20日以降にお渡しできます。ご来店の希望日時を第3希望までお知らせいただけますか。\n\nrenri　木原"},{"at":"2026-12-17 11:03","by":"山口 千尋","incoming":true,"body":"ご連絡ありがとうございます。以下の日時で来店を希望します。\n\n第1希望　12月20日 14:00\n第2希望　12月21日 11:00\n第3希望　12月22日 15:00\n\nよろしくお願いいたします。"}]},{"id":"R-1002","estimate":"12月19日ごろ","owner":"d3","status":"返信待ち","ready":"2026-12-19","date":"","time":"","host":"","version":1,"choices":[],"messages":[{"at":"2026-12-16 11:03","by":"夏目","incoming":false,"body":"林 直樹 様\n\nご注文の指輪は12月19日以降にお渡しできます。ご来店の希望日時を第3希望までお知らせいただけますか。\n\nrenri　夏目"}]},{"id":"R-1003","estimate":"12月21日ごろ","owner":"d1","status":"連絡待ち","ready":"2026-12-21","date":"","time":"","host":"","version":1,"choices":[],"messages":[]}],"links":[],"logs":[{"at":"2026-12-16 21:16:00","by":"システム","target":"R-1010","text":"手作り制作のWeb申込を受信 ／ 問い合わせ"},{"at":"2026-12-16 18:40:00","by":"システム","target":"R-1009","text":"オーダー相談のWeb申込を受信 ／ 問い合わせ"},{"at":"2026-12-16 14:15:00","by":"システム","target":"R-1008","text":"手作り相談のWeb申込を受信 ／ 問い合わせ"},{"at":"2026-12-16 10:28:00","by":"春野 美月","target":"R-1007","text":"問い合わせ → 日程調整中"},{"at":"2026-12-14 17:36:00","by":"システム","target":"R-1007","text":"オーダー相談のWeb申込を受信 ／ 問い合わせ"},{"at":"2026-12-13 10:00:00","by":"橘","target":"R-1006","text":"問い合わせ → 予約確定 2026-12-18 11:00 ／ 顧客登録 C-0006"},{"at":"2026-12-12 14:22:00","by":"システム","target":"R-1006","text":"手作り相談のWeb申込を受信 ／ 問い合わせ"},{"at":"2026-12-10 10:00:00","by":"木原","target":"R-1005","text":"問い合わせ → 予約確定 2026-12-17 14:00 ／ 顧客登録 C-0005"},{"at":"2026-12-09 17:00:00","by":"システム","target":"R-1005","text":"手作り制作のWeb申込を受信 ／ 問い合わせ"},{"at":"2026-12-09 15:00:00","by":"春野 美月","target":"R-1003","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-12-08 10:00:00","by":"春野 美月","target":"R-1004","text":"問い合わせ → 予約確定 2026-12-17 10:00 ／ 顧客登録 C-0004"},{"at":"2026-12-07 18:00:00","by":"システム","target":"R-1004","text":"オーダー相談のWeb申込を受信 ／ 問い合わせ"},{"at":"2026-12-05 10:00:00","by":"夏目","target":"R-1002","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-11-30 10:00:00","by":"春野 美月","target":"R-1003","text":"問い合わせ → 予約確定 2026-12-09 15:00 ／ 顧客登録 C-0003"},{"at":"2026-11-29 18:20:00","by":"システム","target":"R-1003","text":"オーダー相談のWeb申込を受信 ／ 問い合わせ"},{"at":"2026-11-28 10:00:00","by":"夏目","target":"R-1002","text":"問い合わせ → 予約確定 2026-12-05 10:00 ／ 顧客登録 C-0002"},{"at":"2026-11-27 13:00:00","by":"木原","target":"R-1001","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-11-27 09:15:00","by":"システム","target":"R-1002","text":"手作り制作のWeb申込を受信 ／ 問い合わせ"},{"at":"2026-11-22 10:00:00","by":"木原","target":"R-1001","text":"問い合わせ → 予約確定 2026-11-27 13:00 ／ 顧客登録 C-0001"},{"at":"2026-11-21 15:20:00","by":"システム","target":"R-1001","text":"オーダー相談のWeb申込を受信 ／ 問い合わせ"}]};
+'use strict';
+// One local delivery conversation per order, keyed by reservation ID, never by name.
+const deliveryRows=()=>state.deliveries||[];
+const deliveryFor=id=>deliveryRows().find(x=>x.id===id);
+const dueNow=d=>d.status==='要返信'||d.status==='連絡待ち';
+const handovers=()=>deliveryRows().filter(d=>d.status==='納品予約確定'&&d.date===state.today);
+const servicePeople=()=>state.users.filter(u=>u.role!=='職人'&&u.status!=='停止中');
+const stageOrder=['要返信','連絡待ち','納期未確定','返信待ち','納品予約確定','納品完了'];
+const mailTag=s=>`<span class="badge ${{要返信:'adjust',連絡待ち:'new',返信待ち:'order',納品予約確定:'confirmed',納品完了:'confirmed'}[s]||''}">${s}</span>`;
+const mailLink=(id,label)=>`<button class="more" data-thread="${id}">${label} ${icon('arrow')}</button>`;
+function inboxSummary(){
+  const list=deliveryRows().filter(dueNow);
+  return `<section class="panel mail-summary">${panelTitle('納品のご連絡','inbox','共有メール')}
+    ${list.slice(0,3).map(d=>`<button class="row mail-task" data-thread="${d.id}"><span><strong>${esc(booking(d.id).name)} 様</strong>
+      <small>${esc(staffName(d.owner))} 担当</small></span><span>${d.status==='要返信'?'来店希望の確認':'お渡し可能日のご案内'}</span>${mailTag(d.status)}${icon('right')}</button>`).join('')||empty('返信・ご案内が必要な案件はありません')}</section>`;
+}
+function handoverRow(d){
+  return `<button class="row book" data-thread="${d.id}"><span><strong>${esc(booking(d.id).name)} 様</strong><small>${d.id}</small></span>
+    <span>納品<small>${esc(booking(d.id).item)}</small></span><span class="date">${md(d.date)} ${d.time}<small>担当　${esc(staffName(d.host))}</small></span>
+    ${mailTag('納品予約確定')} ${icon('right')}</button>`;
+}
+function inbox(){
+  const list=deliveryRows().filter(d=>{
+    const b=booking(d.id);
+    const ok=filter==='要対応'?dueNow(d):filter==='自分の担当'?d.owner===user:filter==='予約確定'?d.status==='納品予約確定':
+      !filter||filter==='すべて'||filter===d.status;
+    return ok&&match(b.name,d.id,b.email,staffName(d.owner));
+  }).sort((a,b)=>stageOrder.indexOf(a.status)-stageOrder.indexOf(b.status));
+  const current=list.find(d=>d.id===orderId)||list[0];
+  const filters=['すべて','要対応','返信待ち','予約確定','自分の担当'];
+  const item=d=>{
+    const b=booking(d.id);
+    const next= d.date?`${md(d.date)} ${d.time}　${staffName(d.host)}`:
+      d.status==='要返信'?`来店希望　${d.choices.length}件`:
+      d.status==='返信待ち'?'お客様からの返信待ち':
+      d.ready?`${md(d.ready)} からお渡し可`:d.estimate||'納期を確認';
+    return `<button class="thread-row" data-thread="${d.id}" aria-pressed="${current===d}">
+      <span><strong>${esc(b.name)} 様</strong>${mailTag(d.status)}</span>
+      <small>${esc(b.item)}　／　${esc(staffName(d.owner))}</small><small>${esc(next)}</small></button>`;
+  };
+  return title('SHARED INBOX','納品・共有メール',`<span class="inbox-from">${icon('mail')} renri 代表アドレス</span>`)+
+    `<div class="panel inbox-tools"><div class="toolbar">${options(filters,'filter',filter||'すべて')}${search('お名前・担当・ID')}</div></div>
+      <div class="panel mailbox ${current&&orderId===current.id?'thread-open':''}">
+      <div class="threads">${list.map(item).join('')||empty('該当する案件はありません')}</div>
+      <div class="mail-detail">${current?threadView(current):empty('検索条件を変更してください')}</div></div>
+      <p class="note">架空の予約とメールで試せます。代表アドレスや Google カレンダーへの接続、実際の送受信は行いません。</p>`;
+}
+function contactNotice(b){
+  const s=b.survey;
+  if(!s||(s.name===b.name&&(!s.email||s.email===b.email)))return '';
+  return `<p class="notice contact-notice">予約時と来店アンケートで氏名またはメールが異なります。この試作では予約時の宛先を使います。</p>`;
+}
+function threadView(d){
+  const b=booking(d.id),jobs=state.jobs.filter(j=>j.bookingId===d.id);
+  const history=d.messages.map(m=>`<article class="message ${m.incoming?'in':'out'}">
+    <div class="message-head"><span>${m.incoming?'受信　'+esc(b.name)+' 様':'送信　renri 代表　／　'+esc(m.by)}</span><time>${esc(m.at)}</time></div>
+    <p>${esc(m.body)}</p></article>`).join('');
+  const canEdit=['納期未確定','連絡待ち'].includes(d.status);
+  const done=jobs.filter(j=>j.done).length;
+  return `<button class="back-threads more" data-mail-back>← 案件一覧へ</button>
+    <div class="mail-top"><div><div class="eyebrow">${b.id}　/　${esc(b.item)}</div>
+    <h2>${esc(b.name)} 様　${mailTag(d.status)}</h2><small>${esc(b.email)}</small></div>
+    <button class="more" data-booking="${b.id}">受付の詳細 ${icon('right')}</button></div>
+    ${contactNotice(b)}
+    <div class="mail-facts"><div>連絡担当<strong>${esc(staffName(d.owner))}
+    ${d.status!=='納品完了'?`<button class="more" data-mail-edit="assignDelivery" data-id="${d.id}">変更</button>`:''}</strong></div>
+    <div>納期の目安<strong>${esc(d.estimate||'未入力')}</strong></div>
+    <div>お渡し可能日<strong>${d.ready?md(d.ready)+'〜':'未確定'}
+    ${d.ready&&canEdit?`<button class="more" data-mail-edit="setReady" data-id="${d.id}">変更</button>`:''}</strong></div></div>
+    ${jobs.length?mailNext(d,jobs.length-done):`<section class="mail-next"><span>制作工程が未登録です。</span><button class="primary" data-order="${d.id}">工程を登録 ${icon('arrow')}</button></section>`}
+    <div class="thread-heading"><h3>メール履歴　${d.messages.length}通</h3><small>制作工程　${done} / ${jobs.length} 完了</small></div>
+    <div class="correspondence">${history||empty('ご案内を送ると、ここに履歴が残ります')}</div>`;
+}
+function mailNext(d,left){
+  const edit=(a,label)=>`<button class="primary" data-mail-edit="${a}" data-id="${d.id}">${label}${icon('arrow')}</button>`;
+  const run=(a,label)=>`<button class="outline" data-mail-action="${a}" data-id="${d.id}" data-version="${d.version}">${label}</button>`;
+  let step,action;
+  switch(d.status){
+    case '納期未確定':
+      step='制作予定を確認し、お渡し可能日を決めます。';
+      action=edit('setReady','お渡し可能日を設定');break;
+    case '連絡待ち':
+      step='お渡しできる日を伝え、来店希望を伺います。';
+      action=edit('notifyDelivery','ご案内を作成');break;
+    case '返信待ち':
+      step='来店希望の返信を待っています。';
+      action=run('receiveDelivery','返信を受信する（デモ）');break;
+    case '要返信':
+      step='ご希望の日時と接客担当の予定を照合します。';
+      action=edit('confirmDelivery','希望日時を確認');break;
+    default:
+      step=`${jpDate(d.date)} ${d.time}　納品担当　${esc(staffName(d.host))}`;
+      action=d.status==='納品完了'?'お渡し済み':left?`<button class="more" data-for-order="${d.id}">制作中　残り${left}工程 ${icon('right')}</button>`:run('completeDelivery','お渡し完了を記録');
+  }
+  return `<section class="mail-next"><span>${step}</span>${action}</section>`;
+}
+function openThread(id){
+  if(!deliveryFor(id))return;
+  if(page!=='inbox'){filter=keyword='';}
+  modal.close();$('#toast').hidden=true;weekStart='';page='inbox';orderId=id;render();window.scrollTo(0,0);
+}
+function mailAction(action,id,version,fields={}){
+  const messages={
+    assignDelivery:'連絡担当を変更しました',setReady:'お渡し可能日を設定しました',
+    notifyDelivery:'ご案内を送信しました（デモ）',receiveDelivery:'来店希望を受け取りました（デモ）',
+    confirmDelivery:'納品予約を確定しました（デモ）',reaskDelivery:'再調整のお願いを記録しました（デモ）',
+    completeDelivery:'お渡し完了を記録しました'
+  };
+  return change({action,id,version,...fields},messages[action],()=>{
+    filter=keyword='';page='inbox';orderId=id;window.scrollTo(0,0);
+  });
+}
+function mailComposer(action,id){
+  const d=deliveryFor(id),b=booking(id);
+  const jobs=state.jobs.filter(j=>j.bookingId===id);
+  const last=jobs.map(j=>j.date).sort().at(-1)||state.today;
+  const start=last<state.today?state.today:shiftDate(last,1);
+  const intro=`<p class="note">差出人　renri 代表アドレス　／　操作　${esc(me().name)}<br>宛先　${esc(b.name)} 様　${esc(b.email)}</p>${contactNotice(b)}`;
+  const submit=label=>`<div class="buttons"><button type="button" data-action="close" class="outline">キャンセル</button><button type="submit" class="primary">${label}</button></div>`;
+  let heading,body;
+  if(action==='assignDelivery'){
+    heading='連絡担当の変更';
+    body=`<label>担当者<select name="owner" required>${servicePeople().map(u=>opt(u.id,u.name+'　'+u.role,d.owner)).join('')}</select></label>
+      <p class="note">代表アドレスは変わりません。担当の変更を履歴に記録し、これまでのメールを引き継ぎます。</p>${submit('担当を変更')}`;
+  }else if(action==='setReady'){
+    heading='お渡し可能日の設定';
+    body=`<p class="notice">最終工程の予定　${jpDate(last)}</p>
+      <label>お伝えした納期の目安<input name="estimate" maxlength="80" value="${esc(d.estimate)}" placeholder="例　1月中旬ごろ"></label>
+      <label>お渡し可能日<input type="date" name="ready" value="${d.ready||start}" required></label>
+      <p class="note">保存後、メールの内容を確認してからご案内します。</p>${submit('日付を保存')}`;
+  }else if(action==='confirmDelivery'){
+    heading='納品の来店日時を決める';
+    body=slotForm(d)+intro+`<div id="confirm-copy" class="preview"></div>
+    <div class="buttons"><button type="button" class="outline" data-mail-edit="reaskDelivery" data-id="${d.id}">別の候補日を伺う</button>
+    <button type="submit" class="primary">確定して送信（デモ）</button></div>`;
+  }else{
+    const request=action==='reaskDelivery';
+    heading=request?'別の候補日のお願い':'お渡し日のご案内';
+    const content=request?
+      'ご希望の日時をお知らせいただき、ありがとうございます。あいにく、ご希望の枠でのご案内が難しい状況です。恐れ入りますが、ほかにご都合のよい日時をお知らせいただけますでしょうか。':
+      `ご注文いただいた${b.item}は、${jpDate(d.ready)}からお渡しできる予定です。\nご来店のご希望日時を、可能でしたら第3希望までお知らせいただけますでしょうか。`;
+    body=intro+`<label>メール本文<textarea name="body" maxlength="4000" rows="9" required>${esc(b.name)} 様\n\n${esc(content)}\n\nお返事をお待ちしております。\nrenri　${me().id==='a1'?'横浜アトリエ':esc(me().name)}</textarea></label>
+      ${submit('代表アドレスから送信（デモ）')}`;
+  }
+  show(id+'　／　'+b.name+' 様',heading,`<form class="mail-form" id="delivery-form" data-action="${action}" data-id="${id}" data-version="${d.version}">${body}</form>`,action==='confirmDelivery');
+  if(action==='confirmDelivery')updateHost();
+}
+
+// Compare half-open slots. Customer-facing appointments are 60 minutes in this demo.
+const mailStamp=(date,time)=>Date.parse(date+'T'+time+':00Z');
+function staffConflict(person,date,time){
+  const start=mailStamp(date,time),hour=3600000;
+  const overlaps=(s,end=s+hour)=>s<start+hour && start<end;
+  if(state.bookings.some(b=>b.by===person.name&&!pending(b)&&overlaps(mailStamp(b.date,b.time))))return '接客';
+  if(deliveryRows().some(d=>d.date&&d.host===person.id&&overlaps(mailStamp(d.date,d.time))))return '納品';
+  if(state.jobs.some(j=>j.worker===person.id&&overlaps(mailStamp(j.date,j.start),mailStamp(j.date,j.end))))return '制作';
+  return '';
+}
+function availableAt(d,slot){
+  const beforeReady=slot.date<d.ready||state.jobs.some(j=>j.bookingId===d.id&&!j.done&&mailStamp(j.date,j.end)>mailStamp(slot.date,slot.time));
+  return beforeReady?[]:servicePeople().filter(p=>p.role!=='管理者'&&!staffConflict(p,slot.date,slot.time));
+}
+function slotForm(d){
+  const slots=d.choices.map(c=>availableAt(d,c));
+  const first=slots.findIndex(arr=>arr.length);
+  return `<div class="slot-options">${d.choices.map((c,i)=>{
+    const hosts=slots[i];
+    return `<label class="slot-choice"><input type="radio" name="choice" value="${i}" ${i===first?'checked':''} ${hosts.length?'':'disabled'}><span>第${i+1}希望</span>
+      <strong>${md(c.date)} ${c.time}</strong><small>${hosts.length?'対応可　'+hosts.map(p=>esc(p.name)).join('、'):'空きなし・工程を要確認'}</small></label>`;
+  }).join('')}</div>
+  <p class="note">接客は仮に60分とし、試作内の打ち合わせ・納品・制作の予定と照合しています。実際の勤務シフトや休業日は未反映です。</p>
+  <label>当日の接客担当<select name="host" required></select></label>`;
+}
+function updateHost(keep=false){
+  const f=$('#delivery-form');
+  const d=deliveryFor(f.dataset.id),s=d.choices[f.elements.choice.value];
+  const selector=f.elements.host;
+  const people=s?availableAt(d,s):[];
+  if(!keep)selector.innerHTML=people.map(p=>opt(p.id,p.name,p.id===d.owner)).join('');
+  $('[type=submit]',f).disabled=!people.length;
+  $('#confirm-copy').textContent=people.length?
+    `${booking(d.id).name} 様\n\nご希望の日時をお知らせいただき、ありがとうございます。\n${jpDate(s.date)} ${s.time} に横浜アトリエでのお渡しを承りました。当日は${staffName(selector.value)}がご案内いたします。\nご来店を心よりお待ちしております。\n\nrenri　${me().id==='a1'?'横浜アトリエ':me().name}`:
+    'ご希望の日時ではお渡しできません。別の候補日をお伺いしてください。';
+}
+function submitMailForm(form,values){
+  const {action,id,version}=form.dataset;
+  if(action==='confirmDelivery'){
+    const choice=deliveryFor(id).choices[values.choice];
+    if(!choice||!values.host)return;
+    values={date:choice.date,time:choice.time,host:values.host,body:$('#confirm-copy').textContent};
+  }
+  return mailAction(action,id,+version,values);
+}
+function mailSearch(){
+  orderId='';
+  const updated=document.createElement('div');
+  updated.innerHTML=inbox();
+  $('.mailbox').replaceWith($('.mailbox',updated));
+}
+
+'use strict';
+
+// Both routes share one reservation ID. The consultation sheets are views
+// of confirmed bookings, so a later contract cannot duplicate a listing.
+const recordSheets = {
+  list:{name:'予約確定リスト',columns:['予約者','相談内容','来店日時','接客担当','状況'],hint:'相談予約の確定時に自動で追加します。成約後も一覧に残ります。'},
+  memo:{name:'相談予約メモ',columns:['予約者','相談内容','来店日時','接客メモ',''],hint:'相談予約から転記した情報に、当日の準備や打ち合わせ内容を書き足せます。'},
+  survey:{name:'来店アンケート',columns:['お客様','予約内容','来店日時','ご希望','回答状況'],hint:'どちらの予約も対象です。回答を予約IDに紐づけ、成約時にお客様情報を参照します。'},
+  production:{name:'生産管理表',columns:['お客様','商品・本数','素材・サイズ','納期の目安','制作工程'],hint:'成約した注文を1予約につき1行で表示します。お客様情報は来店アンケートの回答が反映されます。'}
+};
+const sheetKey=()=>Object.hasOwn(recordSheets,desk.sheet)?desk.sheet:'list';
+const jobsFor=id=>state.jobs.filter(j=>j.bookingId===id);
+function sampleButtons(){
+  return `<div class="record-actions">
+    <button class="outline" data-action="ingest" data-route="相談">${icon('mail')}相談予約を試す</button>
+    <button class="outline" data-action="ingest" data-route="手作り制作">${icon('mail')}手作り制作予約を試す</button>
+  </div>`;
+}
+function records(){
+  const sheet=sheetKey();
+  return title('RESERVATIONS & CUSTOMERS','帳票一覧',`<button class="outline" data-sheet="close">← 予約・顧客に戻る</button>`)+`
+    <section class="panel record-panel">
+      <div class="toolbar">
+        <div class="options sheet-tabs">${Object.entries(recordSheets).map(([k,v])=>
+          `<button data-sheet="${k}" aria-pressed="${sheet===k}">${v.name} <span>${rowsFor(k).length}</span></button>`).join('')}</div>
+        ${search('お名前・予約ID')}
+      </div>
+      <div class="sheet-hint"><span class="badge">仮設定</span><span>${recordSheets[sheet].hint}</span></div>
+      <div id="results">${recordList()}</div>
+    </section>
+    <p class="note">帳票の項目とレイアウトは仮設定です。各行から該当する受付の情報を確認できます。</p>`;
+}
+function rowsFor(sheet){
+  return state.bookings.filter(b=>{
+    if(pending(b))return false;
+    if(sheet==='production')return b.status==='成約';
+    if(sheet==='survey')return true;
+    return b.route==='相談';
+  }).sort((a,b)=>{
+    if(sheet==='production')return (b.production?.orderedAt||'').localeCompare(a.production?.orderedAt||'')||b.id.localeCompare(a.id);
+    if(a.status!==b.status)return a.status==='確定'?-1:1;
+    return (a.date+a.time).localeCompare(b.date+b.time);
+  });
+}
+function recordList(){
+  const sheet=sheetKey();
+  const rows=rowsFor(sheet).filter(b=>match(b.id,b.name,b.survey?.name,b.survey?.partner,b.item,b.service,b.by));
+  if(!rows.length)return empty('該当する記録はありません');
+  return `<div class="record-grid record-head">${recordSheets[sheet].columns.map(c=>`<span>${c}</span>`).join('')}</div>`+
+    rows.map(b=>recordRow(sheet,b)).join('');
+}
+function recordRow(sheet,b){
+  const cell=(top,bottom='')=>`<span>${esc(top)}${bottom?`<small>${esc(bottom)}</small>`:''}</span>`;
+  const name=['survey','production'].includes(sheet)&&b.survey?b.survey.name:b.name;
+  const customer=`<span><strong>${esc(name)} 様</strong><small>${b.id}</small></span>`;
+  const common=customer+cell(b.service,b.item)+cell(md(b.date)+' '+b.time,'担当　'+(b.by||'未定'));
+  const summary=(text,fallback)=>`<span class="record-excerpt">${esc(text||fallback)}</span>`;
+  let contents;
+  if(sheet==='production'){
+    const p=b.production,jobs=jobsFor(b.id);
+    const done=jobs.filter(j=>j.done).length;
+    const progress=!b.survey?'アンケート要確認':jobs.length?done===jobs.length?'完了':done+' / '+jobs.length+' 完了':'工程未登録';
+    contents=customer+cell(b.item+'　'+p.quantity+'本',b.service)+cell(p.material||'素材未定',p.size||'サイズ未定')+
+      cell(p.estimate||'未定','成約 '+md(p.orderedAt))+
+      `<span class="badge ${!jobs.length||!b.survey?'new':done===jobs.length?'confirmed':'order'}">${progress}</span>`;
+  }else if(sheet==='survey'){
+    contents=common+summary(b.survey?.request,'—')+`<span class="badge ${b.survey?'confirmed':'new'}">${b.survey?'回答済み':'未回答'}</span>`;
+  }else if(sheet==='memo'){
+    contents=common+summary(b.memo?.note,'予約情報を転記済み')+`<span class="more">メモを開く</span>`;
+  }else{
+    contents=customer+cell(b.service,b.item)+`<span>${md(b.date)} ${b.time}<small class="compact-staff">担当　${esc(b.by||'未定')}</small></span>`+cell(b.by||'未定')+badge(b.status);
+  }
+  return `<button class="row record-grid sheet-${sheet}" data-${sheet==='list'?'booking':sheet}="${b.id}">${contents}${icon('right')}</button>`;
+}
+
+
+function visitSummary(b){
+  return `<div class="detail visit-summary">
+    <span>予約者</span><span>${esc(b.name)} 様　／　${esc(b.email)}</span>
+    <span>予約内容</span><span>${esc(b.service)}　／　${esc(b.item)}</span>
+    <span>来店日時</span><span>${jpDate(b.date)} ${b.time}　担当　${esc(b.by)}</span>
+  </div>`;
+}
+function showMemo(id){
+  const b=booking(id);
+  show('相談予約　/　'+id+'　・　仮帳票','相談予約メモ',
+    `<div class="preview"><div class="eyebrow">予約から自動記入</div>${visitSummary(b)}</div>
+    <form class="record-form" id="memo-form" data-id="${id}" data-version="${b.version}">
+      <label>接客メモ<textarea rows="5" maxlength="2000" name="note" placeholder="準備するサンプルや、打ち合わせで決まったこと">${esc(b.memo.note)}</textarea></label>
+      <div class="buttons"><button type="submit" class="outline" value="save">メモを保存</button>
+      <button type="submit" class="primary" value="next">保存して来店アンケートへ ${icon('arrow')}</button></div>
+    </form>`);
+}
+function showSurvey(id){
+  const b=booking(id), s=b.survey||{name:b.name,email:b.email};
+  const ordered=b.status==='成約';
+  const activeOrder=$('#contract-form');
+  const draft=activeOrder?.dataset.id===id?Object.fromEntries(new FormData(activeOrder)):null;
+  show(b.route+'予約　/　'+id+'　・　仮帳票','来店アンケート',
+    `${visitSummary(b)}
+    <div class="notice">${b.survey?ordered?'回答の変更は生産管理表にも反映されます。':'回答済みです。内容を確認してから成約登録へ進めます。':
+      '未回答です。予約時の氏名とメールを仮入力しています。来店時の回答に合わせて修正してください。'}</div>
+    <form class="record-form" id="survey-form" data-id="${id}" data-version="${b.version}">
+      <div class="record-pair">
+        <label>お名前（必須）<input name="name" required maxlength="80" value="${esc(s.name)}"></label>
+        <label>お連れ様のお名前<input name="partner" maxlength="80" value="${esc(s.partner)}"></label>
+        <label>メールアドレス<input name="email" type="email" maxlength="254" value="${esc(s.email)}"></label>
+        <label>電話番号<input name="phone" type="tel" maxlength="40" value="${esc(s.phone)}"></label>
+      </div>
+      <label>ご希望・ご相談内容<textarea rows="3" name="request" maxlength="2000" placeholder="ご希望の素材やデザインなど">${esc(s.request)}</textarea></label>
+      <small>この試作では架空のお客様情報でお試しください。</small>
+      <div class="buttons">
+        ${draft?'<button class="outline" type="button" data-action="back-to-contract">変更せず戻る</button>':'<button class="outline" type="submit" value="save">回答を保存</button>'}
+        <button class="primary" type="submit" value="next">保存して${ordered?'生産管理表へ':draft?'成約入力に戻る':'成約入力へ'} ${icon('arrow')}</button></div>
+    </form>`);
+  // Retain unsaved specifications only while reviewing this survey.
+  $('#survey-form').contractDraft=draft;
+}
+function surveyPreview(b){
+  const s=b.survey;
+  if(!s)return `<div class="notice">アンケート要確認　<button class="more" data-survey="${b.id}">回答を登録 ${icon('right')}</button></div>`;
+  return `<div class="preview">
+    <div class="record-subhead"><span class="eyebrow">来店アンケートから参照</span>
+      <button class="more" data-survey="${b.id}">回答を編集 ${icon('right')}</button></div>
+    <div class="detail visit-summary"><span>お客様</span><span>${esc(s.name)} 様${s.partner?'　／　'+esc(s.partner)+' 様':''}</span>
+      <span>連絡先</span><span>${esc([s.email,s.phone].filter(Boolean).join('　／　')||'未記入')}</span>
+      <span>ご希望</span><span class="record-text">${esc(s.request||'未記入')}</span></div>
+  </div>`;
+}
+function showContract(id,draft){
+  const b=booking(id);
+  show(b.service+'　/　'+id+'　・　仮帳票','成約登録　／　'+b.item,
+    `${surveyPreview(b)}
+    <form class="record-form" id="contract-form" data-id="${id}" data-version="${b.version}">
+      <div class="record-pair">
+        <label>本数<select name="quantity">${[1,2].map(n=>opt(n,n+'本',b.item==='結婚指輪'?2:1)).join('')}</select></label>
+        <label>素材<input maxlength="80" name="material" placeholder="例　Pt950"></label>
+        <label>サイズ<input maxlength="80" name="size" placeholder="例　9号・15号"></label>
+        <label>お伝えした納期の目安<input maxlength="80" name="estimate" placeholder="例　1月中旬ごろ"></label>
+      </div>
+      <label>制作仕様<textarea rows="3" maxlength="2000" name="spec" placeholder="形状、幅、石、仕上げなど（職人にも表示）"></textarea></label>
+      <small>成約を登録すると、生産管理表に自動記入します。工程と担当職人は後から決められます。</small>
+      <div class="buttons"><button class="outline" type="button" data-action="close">今回は見送る</button>
+        <button type="submit" class="primary">成約を登録 ${icon('arrow')}</button></div>
+    </form>`);
+  if(draft){
+    const form=$('#contract-form');
+    for(const [key,value] of Object.entries(draft))form.elements.namedItem(key).value=value;
+  }
+}
+
+function productionSummary(b){
+  const p=b.production;
+  if(!p)return '';
+  return `<div class="notice record-text">制作内容　${esc([p.quantity+'本',p.material,p.size].filter(Boolean).join('　／　'))}${p.spec?'<br>'+esc(p.spec):''}</div>`;
+}
+function planButton(id){
+  return jobsFor(id).length?
+    `<button class="primary" data-for-order="${id}">制作工程を見る ${icon('arrow')}</button>`:
+    `<button class="primary" data-order="${id}">工程を登録 ${icon('arrow')}</button>`;
+}
+function unplannedOrders(){
+  if(artisan())return '';
+  const waiting=rowsFor('production').filter(b=>(!orderId||orderId===b.id)&&!jobsFor(b.id).length);
+  if(!waiting.length)return '';
+  return `<div class="notice"><span class="badge new">工程未登録　${waiting.length}件</span>${waiting.map(b=>
+    `<button class="more awaiting-plan" data-production="${b.id}">${b.id}　${esc(b.survey?.name||b.name)} 様 ${icon('right')}</button>`).join('')}</div>`;
+}
+function showProduction(id){
+  const b=booking(id),p=b.production,d=deliveryFor(id);
+  show('生産管理表　/　'+id+'　・　仮帳票',b.item+'　／　'+b.service,
+    `${surveyPreview(b)}
+    <div class="detail">
+      <span>成約日</span><span>${jpDate(p.orderedAt)}　${esc(p.orderedBy)}</span>
+      <span>素材・本数</span><span>${esc(p.material||'素材未定')}　／　${p.quantity}本</span>
+      <span>サイズ</span><span>${esc(p.size||'未定')}</span>
+      <span>制作仕様</span><span class="record-text">${esc(p.spec||'未記入')}</span>
+      <span>納期の目安</span><span>${esc(p.estimate||'未定')}</span>
+    </div>
+    ${d?`<div class="notice">納品　${mailTag(d.status)}　${mailLink(id,'共有メールを開く')}</div>`:''}
+    <div class="buttons"><button class="outline" data-booking="${id}">受付の詳細</button>${planButton(id)}</div>`);
+}
+function saveRecord(form,id,version,values,step){
+  if(form==='memo-form'){
+    if(step==='next'&&booking(id).memo.note===values.note)return showSurvey(id);
+    return change({action:'saveMemo',id,version,note:values.note},'相談予約メモを保存しました',()=>{
+      if(step==='next')showSurvey(id);
+    });
+  }
+  if(form==='survey-form'){
+    const draft=$('#survey-form').contractDraft;
+    const next=()=>booking(id).status==='成約'?showProduction(id):showContract(id,draft);
+    const existing=booking(id).survey;
+    if(step==='next'&&existing&&Object.keys(values).every(k=>values[k]===existing[k]))return next();
+    return change({action:'saveSurvey',id,version,survey:values},'来店アンケートを保存しました',()=>{
+      if(step==='next')next();
+    });
+  }
+  return change({action:'contract',id,version,production:{...values,quantity:Number(values.quantity)}},
+    '生産管理表に記入しました',()=>{
+      if(desk.sheet||page!=='bookings')openCase(id);
+    });
+}
+
+'use strict';
+
+// One working selection across the intake, visit and production stages.
+// Customer identity is independent of the state of each request.
+let desk;
+const caseScopes=['受付一覧','確認待ち','本日の来店','納品予約','登録顧客'];
+const caseStatuses=['すべて','問い合わせ','日程調整中','予約確定','成約','納品済'];
+function initDesk(scope='',id='',sheet=''){
+  scope=({本日:'本日の来店',納品:'納品予約'})[scope]||scope;
+  desk={scope:caseScopes.includes(scope)?scope:'受付一覧',active:id||'',open:!!id,
+    sheet:Object.hasOwn(recordSheets,sheet)?sheet:'',savedSearch:'',scroll:0};
+}
+initDesk();
+function switchSheet(sheet){
+  if(page!=='bookings'){
+    navigate('bookings');
+  }
+  if(sheet==='close'){
+    desk.sheet='';
+    keyword=desk.savedSearch;
+  }else if(Object.hasOwn(recordSheets,sheet)){
+    if(!desk.sheet){
+      desk.savedSearch=keyword;
+      desk.scroll=$('#case-list')?.scrollTop||0;
+      keyword='';
+    }
+    desk.sheet=sheet;
+  }
+  render();
+  window.scrollTo(0,0);
+}
+const caseStatus=b=>deliveryFor(b.id)?.status==='納品完了'?'納品済':
+  b.status==='未確定'?'問い合わせ':b.status==='確定'?'予約確定':b.status;
+function caseBadge(b){
+  const status=caseStatus(b);
+  const tone={'問い合わせ':'new','日程調整中':'adjust','予約確定':'confirmed','成約':'order','納品済':'confirmed'};
+  return `<span class="badge ${tone[status]||''}">${esc(status)}</span>`;
+}
+const contactVisits=b=>state.bookings.filter(other=>other.contactId===b.contactId);
+const isHandover=b=>deliveryFor(b.id)?.status==='納品予約確定';
+const isHandoverToday=b=>isHandover(b)&&deliveryFor(b.id).date===state.today;
+function listScope(b){
+  switch(desk.scope){
+    case '登録顧客':return !!b.customerId;
+    case '本日の来店':return todayVisit(b)||isHandoverToday(b);
+    case '納品予約':return isHandover(b);
+    case '確認待ち':return pending(b);
+    default:return true;
+  }
+}
+function matchesCase(b){
+  return match(b.id,b.name,b.email,b.customerId,b.survey?.name,b.survey?.partner,b.survey?.email,b.survey?.phone,
+    b.service,b.item,b.by,b.memo?.note,b.survey?.request,deliveryFor(b.id)?.host&&staffName(deliveryFor(b.id).host));
+}
+function caseRows(){
+  let rows=state.bookings.filter(b=>listScope(b)&&matchesCase(b));
+  if(desk.scope==='本日の来店'||desk.scope==='納品予約'){
+    const when=b=>isHandover(b)?deliveryFor(b.id):b;
+    rows.sort((a,b)=>(when(a).date+when(a).time).localeCompare(when(b).date+when(b).time));
+  }
+  if(desk.scope==='登録顧客'){
+    const groups=new Map();
+    for(const b of rows){
+      if(!groups.has(b.customerId)||desk.active===b.id)groups.set(b.customerId,b);
+    }
+    rows=[...groups.values()];
+  }
+  return rows;
+}
+const caseMatch=b=>!filter||filter==='すべて'||caseStatus(b)===filter;
+function focusCase(id){
+  const b=booking(id);
+  if(!b)return;
+  desk.active=id;desk.open=true;
+  // Keep an item on screen after a change even if it left the current queue.
+  if(!listScope(b))desk.scope='受付一覧';
+  if(!caseMatch(b))filter='';
+  if(!matchesCase(b))keyword='';
+}
+function openCase(id){
+  if(artisan()||!booking(id))return;
+  if(page!=='bookings')return navigate('bookings','',id);
+  modal.close();
+  if(desk.sheet){desk.sheet='';keyword=desk.savedSearch;}
+  focusCase(id);
+  render();
+  if(matchMedia('(max-width: 760px)').matches)window.scrollTo(0,0);
+  else if($('.case-work').getBoundingClientRect().top<0)$('.case-work').scrollIntoView({block:'start'});
+}
+function backToList(){
+  desk.open=false;
+  render();
+  window.scrollTo(0,0);
+}
+function filterCases(status){
+  filter=status==='すべて'?'':status;
+  desk.active='';desk.open=false;desk.scroll=0;
+  render();
+}
+function setScope(value){
+  desk.scope=value;
+  filterCases('すべて');
+}
+function restoreDeskScroll(top){
+  const el=$('#case-list');
+  if(!el)return;
+  el.scrollTop=top||desk.scroll;
+  const current=$('[aria-current="true"]',el);
+  if(current&&el.clientHeight){
+    const bounds=el.getBoundingClientRect(),row=current.getBoundingClientRect();
+    if(row.top<bounds.top||row.bottom>bounds.bottom){
+      const previous=current.previousElementSibling;
+      const start=previous&&el.clientHeight>row.height*2?previous:current;
+      el.scrollTop+=start.getBoundingClientRect().top-bounds.top;
+    }
+  }
+  desk.scroll=el.scrollTop;
+}
+function searchCases(){
+  if(desk.sheet){$('#results').innerHTML=recordList();return;}
+  desk.active='';desk.open=false;desk.scroll=0;
+  const rows=caseRows();
+  $('#case-filters').innerHTML=caseFilters(rows);
+  $('#case-body').innerHTML=caseBody(rows);
+}
+function caseFilters(rows){
+  if(desk.scope==='登録顧客')return `<button class="people-back" data-action="all-intakes">← 受付一覧へ</button><span class="people-count">${icon('customers')} 登録顧客　${rows.length}名</span>`;
+  const choices=caseStatuses;
+  return choices.map(status=>{
+    const count=status==='すべて'?rows.length:rows.filter(b=>caseStatus(b)===status).length;
+    return `<button data-case-status="${status}" aria-pressed="${(filter||'すべて')===status}">${status}<span>${count}</span></button>`;
+  }).join('');
+}
+function bookings(){
+  if(desk.sheet)return records();
+  const rows=caseRows();
+  return title('RESERVATIONS & CUSTOMERS','予約・顧客管理',`<div class="case-actions">
+    <button class="more" data-sheet="list">${icon('records')}帳票一覧</button>${sampleButtons()}</div>`)+
+    `<section class="panel case-panel">
+      <div class="case-tools"><div id="case-filters" class="options">${caseFilters(rows)}</div>
+        ${search('お名前・メール・ID')}</div>
+      <div id="case-body">${caseBody(rows)}</div>
+    </section>`;
+}
+function caseBody(rows){
+  const list=rows.filter(caseMatch);
+  const current=list.find(b=>b.id===desk.active)||list[0];
+  if(current)desk.active=current.id;
+  const people=desk.scope==='登録顧客';
+  const unit=people?'名':'件';
+  const label=desk.scope==='受付一覧'?'すべての受付':desk.scope;
+  return `<div class="case-work ${current&&desk.open?'is-active':''}">
+    <div class="case-index">
+      <div class="case-list-head">
+        <select id="case-scope" aria-label="一覧の切り替え">${caseScopes.map(k=>opt(k,k==='登録顧客'?'登録顧客（人別）':k,desk.scope)).join('')}</select>
+        <span>${list.length}${unit}</span></div>
+      <div id="case-list" aria-label="${label}">${list.map(b=>caseRow(b,b===current)).join('')||empty('該当する記録がありません')}</div>
+      ${!current?'<button class="more clear-cases" data-action="clear-cases">検索と絞り込みを解除</button>':''}
+    </div>
+    <article class="case-detail">${current?caseDetail(current):empty('ほかの条件で検索してください')}</article>
+  </div>`;
+}
+function caseRow(b,active){
+  const handover=isHandover(b),when=handover?deliveryFor(b.id):b;
+  const visits=desk.scope==='登録顧客'?contactVisits(b).length:0;
+  const sub=visits?b.customerId+'　／　受付 '+visits+'件':b.service+'　／　'+b.item;
+  const date=(handover?'納品　':pending(b)?'希望　':'来店　')+md(when.date)+' '+when.time;
+  return `<button class="thread-row case-row" data-booking="${b.id}" aria-current="${active}">
+    <span><strong>${esc(b.name)} 様</strong>${caseBadge(b)}</span>
+    <small>${esc(sub)}</small><small>${date}</small>
+    ${b.survey&&b.survey.name!==b.name?`<small>回答者　${esc(b.survey.name)} 様</small>`:''}
+  </button>`;
+}
+
+
+function caseProgress(b,jobs,d){
+  const finished=d?.status==='納品完了';
+  const ready=jobs.length>0&&jobs.every(j=>j.done);
+  const stage=pending(b)?0:b.status==='確定'?1:ready?4:jobs.length?3:2;
+  return `<ol class="case-progress" aria-label="受付から納品まで">
+    ${['問い合わせ','予約確定','成約','制作','納品'].map((step,i)=>{
+      const past=i<stage||finished;
+      return `<li class="${past?'past':i===stage?'current':''}" ${i===stage?'aria-current="step"':''}>
+        <span>${past?icon('check'):i+1}</span>${step}</li>`;
+    }).join('')}</ol>`;
+}
+function caseNext(b,jobs,d){
+  const action=(hint,text,key)=>`<div class="case-next">
+      <div><small>次の対応</small><span>${esc(hint)}</span></div>
+      <button class="primary" data-${key}="${b.id}">${text} ${icon('arrow')}</button></div>`;
+  if(pending(b))return action(b.status==='日程調整中'?'候補日時を確認して予約を確定します。':'来店希望日時と担当者の予定を照合します。','日程を確認','check-date');
+  if(!b.survey)return action(b.status==='成約'?'アンケートの回答を確認してください。':'ご来店時にアンケートの回答を記録します。','アンケートを記入','survey');
+  if(b.status==='確定')return action('ご注文が決まったら、制作内容を登録します。','成約を登録','contract');
+  if(!jobs.length)return action('生産管理表に転記済みです。職人と日時を決めます。','工程を登録','order');
+  if(d?.status==='納品完了')return `<div class="record-banner">${icon('check')}お渡しが完了しました。</div>`;
+  const hints={'要返信':'お客様から来店希望が届いています。','連絡待ち':'お渡し可能日をご案内します。','返信待ち':'お客様からの来店希望を待っています。',
+    '納期未確定':'制作予定を確認してお渡し可能日を設定します。','納品予約確定':'納品のご来店　'+(d?.date?md(d.date)+' '+d.time:'')};
+  return action(hints[d?.status]||'納品の予定を確認します。',d?.status==='要返信'?'希望日時を確認':'納品の連絡へ','thread');
+}
+function caseDocs(b,jobs,d){
+  if(pending(b))return '';
+  const row=(title,summary,key,action)=>`<button class="case-doc" data-${key}="${b.id}">
+    <span>${title}</span><span>${esc(summary)}</span><span class="more">${action} ${icon('right')}</span></button>`;
+  const p=b.production;
+  return `<section class="case-docs">
+    <div class="case-subheading"><h3>接客記録</h3><small>${b.memo?'予約確定リスト・メモに転記済み':'手作り制作予約'}　／　仮帳票</small></div>
+    ${b.memo?row('相談予約メモ',b.memo.note||'来店日時・予約内容を転記済み','memo',b.memo.note?'編集':'追記'):''}
+    ${row('来店アンケート',b.survey?(b.survey.request||b.survey.name+' 様　回答済み'):'未回答','survey',b.survey?'確認':'記入')}
+    ${p?row('生産管理表',[b.item,p.quantity+'本',p.material,p.size].filter(Boolean).join('　'),'production','詳細'):''}
+    ${p?row('制作工程',jobs.length?jobs.filter(j=>j.done).length+' / '+jobs.length+' 完了':'未登録',jobs.length?'for-order':'order',jobs.length?'予定':'登録'):''}
+    ${d?row('納品連絡',[d.status,d.date?md(d.date)+' '+d.time:d.estimate].filter(Boolean).join('　'),'thread','メール'):''}
+  </section>`;
+}
+function caseHistory(b,jobs){
+  const targets=new Set([b.id,...jobs.map(j=>j.id)]);
+  const history=state.logs.filter(log=>targets.has(log.target));
+  if(!history.some(l=>l.target===b.id&&/受け付け|受信|問い合わせ受付/.test(l.text)&&l.at.slice(0,16)===b.received)){
+    history.push({at:b.received,by:'システム',text:b.service+'の問い合わせを受け付け'});
+  }
+  const entry=l=>{
+    // The former demo logged every first contact as a customer. Preserve
+    // the audit log verbatim, with the previous rule labelled on this page.
+    const legacy=/顧客台帳に/.test(l.text);
+    return `<li><span>${legacy?'旧試作の受付記録　':''}${esc(l.text)}</span><small>${esc(l.at.slice(0,16))}　${esc(l.by)}</small></li>`;
+  };
+  return `<section class="case-history"><div class="case-subheading"><h3>対応履歴</h3><small>受付番号　${b.id}</small></div>
+    <ol>${history.slice(0,3).map(entry).join('')}</ol>
+    ${history.length>3?`<details><summary>以前の履歴を表示（${history.length-3}件）</summary><ol>${history.slice(3).map(entry).join('')}</ol></details>`:''}
+  </section>`;
+}
+function caseDetail(b){
+  const jobs=jobsFor(b.id),d=deliveryFor(b.id),visits=contactVisits(b);
+  const prior=visits.filter(v=>v.id!==b.id);
+  const info=b.customerId?'顧客ID　'+b.customerId:'顧客登録前';
+  const survey=b.survey;
+  const changed=survey&&(survey.name!==b.name||(survey.email&&survey.email!==b.email));
+  return `<div class="case-mobile-tools"><button class="more back-cases" data-action="case-list">← 一覧に戻る</button>
+      <button class="more" data-action="mobile-sheets">${icon('records')}帳票一覧</button></div>
+    <div class="case-top"><div><div class="eyebrow">${b.id}　／　${esc(b.service)}</div>
+      <h2>${esc(b.name)} 様　${caseBadge(b)}</h2>
+      <small>${changed?'予約時　':''}${esc(b.email)}${survey?.phone&&!changed?`　<span class="case-phone">${esc(survey.phone)}</span>`:''}</small></div>
+      <div class="case-identity">${esc(info)}
+        <small>${b.customerId?'受付履歴　'+visits.length+'件':'予約確定時に登録'}</small></div></div>
+    ${changed?`<div class="survey-difference">アンケート回答者　${esc([survey.name+' 様',survey.email,survey.phone].filter(Boolean).join('　'))}</div>`:''}
+    ${prior.length?`<div class="return-visits"><span>ほかの受付</span>${prior.map(v=>`<button class="more" data-booking="${v.id}">${v.id}　${esc(v.service)}　${caseStatus(v)} ${icon('right')}</button>`).join('')}</div>`:''}
+    ${caseProgress(b,jobs,d)}
+    <div class="case-facts"><div>${pending(b)?'来店希望':'来店日時'}<strong>${md(b.date)} ${b.time}</strong></div>
+      <div>ご相談内容<strong>${esc(b.item)}</strong></div><div>接客担当<strong>${esc(b.by||'未定')}</strong></div></div>
+    ${caseNext(b,jobs,d)}
+    ${caseDocs(b,jobs,d)}
+    ${caseHistory(b,jobs)}`;
+}
+
+'use strict';
+
+// Work on the caller's private copy. A failed action discards the entire copy,
+// including any earlier steps in the same production plan and their history.
+function previewAction(db, actor, payload) {
+  const { action, id, date, time } = payload;
+  const { bookings, deliveries, jobs, users, links, today } = db;
+  const hour = 3600000;
+  const now = today + ' ' + new Date(Date.now() + 9 * hour).toISOString().slice(11, 19);
+  const log = (target, text) => db.logs.unshift({ at: now, by: actor.name, target, text });
+  const employee = key => users.find(u => u.id === key);
+  const stamp = (day, clock) => Date.parse(day + 'T' + clock + ':00Z');
+  const stage = s => s === '未確定' ? '問い合わせ' : s === '確定' ? '予約確定' : s;
+
+  function check(ok, message) {
+    if (!ok) throw new Error(message);
+  }
+  function nextId(rows, prefix, key = 'id', base = 0) {
+    const max = rows.reduce((n, row) => Math.max(n, Number(row[key]?.slice(2)) || 0), base);
+    return prefix + '-' + String(max + 1).padStart(4, '0');
+  }
+  function original(rows) {
+    check(typeof id === 'string', '対象を選択してください。');
+    const row = rows.find(item => item.id === id);
+    check(row, '対象のデータが見つかりません。');
+    check(row.version === payload.version, '他の操作で更新されました。再読み込みして内容をご確認ください。');
+    return row;
+  }
+  function validDate(value) {
+    const error = '日付を確認してください。';
+    check(typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value), error);
+    const day = new Date(stamp(value, '00:00'));
+    check(Number.isFinite(day.valueOf()) && day.toISOString().slice(0, 10) === value, error);
+  }
+  function validTime(value) {
+    check(typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value), '時刻を確認してください。');
+  }
+  function plusDays(day, n) {
+    const result = new Date(stamp(day, '00:00') + n * 24 * hour).toISOString();
+    check(!result.startsWith('+'), '候補日時を設定できる日付を指定してください。');
+    return result.slice(0, 10);
+  }
+  function field(value = '', label, limit = 80) {
+    check(typeof value === 'string' && value.length <= limit && !/[<>\p{Cc}]/u.test(value),
+      label + 'は' + limit + '文字以内で入力してください。');
+    return value.trim();
+  }
+  function paragraph(value = '', label) {
+    check(typeof value === 'string' && value.length <= 2000 && !/\p{Cc}/u.test(value.replace(/[\n\r\t]/g, '')),
+      label + 'は2,000文字以内で入力してください。');
+    return value.trim();
+  }
+  function surveyFields(input) {
+    const name = field(input?.name, 'お名前');
+    check(name, '来店アンケートにお名前を入力してください。');
+    const email = field(input.email, 'メールアドレス', 254);
+    check(!email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), 'メールアドレスをご確認ください。');
+    return { name, email, partner: field(input.partner, 'パートナーのお名前'),
+      phone: field(input.phone, '電話番号', 40), request: paragraph(input.request, 'ご要望') };
+  }
+  function customerStaff(key) {
+    const person = employee(key);
+    check(person && person.role !== '職人' && person.status !== '停止中', '接客可能な担当者を選択してください。');
+    return person;
+  }
+  // Shared calendar for visits, handovers and workshop tasks. Back-to-back
+  // appointments are allowed, including when the previous slot ends at midnight.
+  function checkSchedule(person, day, start, end, excludeJob) {
+    const from = stamp(day, start);
+    const until = end ? stamp(day, end) : from + hour;
+    const overlaps = (d, s, e) => {
+      const a = stamp(d, s);
+      return a < until && from < (e ? stamp(d, e) : a + hour);
+    };
+    const busy = bookings.some(b => b.by === person.name && ['確定', '成約'].includes(b.status) && overlaps(b.date, b.time))
+      || deliveries.some(d => d.date && d.host === person.id && overlaps(d.date, d.time))
+      || jobs.some(j => j.id !== excludeJob && j.worker === person.id && overlaps(j.date, j.start, j.end));
+    check(!busy, person.name + 'の予定が重なっています。担当者または日時を変更してください。');
+  }
+  function editableDelivery(bookingId) {
+    const delivery = deliveries.find(d => d.id === bookingId);
+    check(delivery && delivery.status !== '納品完了', '納品済みの工程は変更できません。');
+    return delivery;
+  }
+  function jobFields(input, delivery, excludeJob) {
+    check(typeof input?.title === 'string' && input.title.trim() && input.title.length <= 60
+      && !/[<>\p{Cc}]/u.test(input.title), '工程名を1〜60文字で入力してください。');
+    const { worker, date, start, end } = input;
+    const person = employee(worker);
+    check(['職人', '職人兼デザイナー'].includes(person?.role) && person.status !== '停止中', '担当可能な職人を指定してください。');
+    validDate(date);
+    validTime(start);
+    validTime(end);
+    check(start < end, '終了時刻は開始時刻より後にしてください。');
+    checkSchedule(person, date, start, end, excludeJob);
+    check(!delivery.date || date < delivery.date || (date === delivery.date && end <= delivery.time),
+      '確定した納品日時までに作業が終わるようにしてください。');
+    return { title: input.title.trim(), worker, date, start, end };
+  }
+  const describe = job => [job.title, employee(job.worker).name, job.date, job.start + '–' + job.end].join(' ');
+  function sortJobs() {
+    jobs.sort((a, b) => (a.date + a.start + a.id).localeCompare(b.date + b.start + b.id));
+  }
+  function planJobs(steps) {
+    const delivery = editableDelivery(id);
+    check(!jobs.some(j => j.bookingId === id), 'この案件はすでに工程登録済みです。');
+    check(Array.isArray(steps) && steps.length > 0 && steps.length <= 50, '工程を1〜50件登録してください。');
+    for (const input of steps) {
+      const fields = jobFields(input, delivery);
+      const jobId = nextId(jobs, 'J');
+      jobs.push({ id: jobId, bookingId: id, ...fields, done: false, version: 1 });
+      log(jobId, id + ' ／ 工程登録 ' + describe(fields));
+    }
+    sortJobs();
+    return '生産カレンダーに' + steps.length + '工程を登録（デモ）';
+  }
+
+  function outgoing(body) {
+    check(typeof body === 'string' && body.trim() && body.length <= 4000, 'メールの本文を1〜4,000文字で入力してください。');
+    return { at: now.slice(0, 16), by: actor.name, incoming: false, body: body.trim() };
+  }
+  function mockReply(thread, name) {
+    // Each previous reply offered three consecutive days. Recover the next
+    // available day from the history without adding a private server field.
+    let first = thread.ready;
+    for (const message of thread.messages) {
+      if (message.incoming) first = plusDays([first, message.at.slice(0, 10)].sort()[1], 3);
+    }
+    if (first < today) first = today;
+    thread.choices = ['14:00', '11:00', '15:00'].map((time, i) => ({ date: plusDays(first, i), time }));
+    const lines = thread.choices.map(({ date, time }, i) =>
+      '第' + (i + 1) + '希望　' + Number(date.slice(5, 7)) + '月' + Number(date.slice(-2)) + '日 ' + time);
+    thread.messages.push({ at: now.slice(0, 16), by: name, incoming: true,
+      body: 'ご連絡ありがとうございます。以下の日時で来店を希望します。\n\n' + lines.join('\n') + '\n\nよろしくお願いいたします。' });
+    thread.status = '要返信';
+  }
+  function deliveryAction() {
+    const thread = original(deliveries);
+    const { status } = thread;
+    const { owner, host, ready, body } = payload;
+    const booking = bookings.find(b => b.id === id);
+    const steps = jobs.filter(j => j.bookingId === id);
+    const pending = steps.filter(j => !j.done);
+    const allowed = (...states) => check(states.includes(status), '現在の納品状況ではこの操作はできません。');
+    const checkReady = day => check(pending.every(j => day >= j.date), 'お渡し可能日は未完了の最終工程日以降にしてください。');
+    let description;
+    switch (action) {
+      case 'assignDelivery': {
+        check(status !== '納品完了', '納品完了後は担当を変更できません。');
+        const next = customerStaff(owner);
+        description = 'メール担当変更 ／ ' + employee(thread.owner).name + ' → ' + next.name;
+        thread.owner = owner;
+        break;
+      }
+      case 'setReady':
+        allowed('納期未確定', '連絡待ち');
+        validDate(ready);
+        checkReady(ready);
+        thread.estimate = field(payload.estimate ?? thread.estimate, '納期の目安');
+        booking.production.estimate = thread.estimate;
+        description = 'お渡し可能日 ／ ' + (thread.ready || '未確定') + ' → ' + ready;
+        thread.ready = ready;
+        thread.status = '連絡待ち';
+        break;
+      case 'notifyDelivery':
+      case 'reaskDelivery':
+        if (action === 'notifyDelivery') {
+          allowed('連絡待ち');
+          checkReady(thread.ready);
+          description = 'お渡し可能日 ' + thread.ready + ' をご案内';
+        } else {
+          allowed('要返信');
+          thread.choices = [];
+          description = '納品日の再調整を依頼';
+        }
+        thread.messages.push(outgoing(body));
+        thread.status = '返信待ち';
+        description += ' ／ 代表メール送信（デモ）';
+        break;
+      case 'receiveDelivery':
+        allowed('返信待ち');
+        mockReply(thread, booking.name);
+        description = '代表メールでご来店希望を受信（デモ）';
+        break;
+      case 'confirmDelivery': {
+        allowed('要返信');
+        validDate(date);
+        validTime(time);
+        check(thread.choices.some(slot => slot.date === date && slot.time === time), 'ご希望の候補日時から選択してください。');
+        check(date >= thread.ready && pending.every(j => date > j.date || (date === j.date && time >= j.end)),
+          'お渡し可能日と未完了の最終工程をご確認ください。');
+        const person = customerStaff(host);
+        checkSchedule(person, date, time);
+        thread.messages.push(outgoing(body));
+        Object.assign(thread, { status: '納品予約確定', date, time, host });
+        description = date + ' ' + time + ' 担当 ' + person.name + ' ／ 代表メール送信（デモ）';
+        break;
+      }
+      case 'completeDelivery':
+        allowed('納品予約確定');
+        check(steps.length, '先に制作工程を登録してください。');
+        check(!pending.length, '未完了の制作工程があります。作業状況を確認してください。');
+        thread.status = '納品完了';
+        description = 'お渡しを記録';
+        break;
+    }
+    thread.version++;
+    log(id, (status === thread.status ? '' : status + ' → ' + thread.status + ' ／ ') + description);
+  }
+
+  function postLink(input) {
+    validDate(date);
+    check(typeof input === 'string' && input.length <= 2048, 'リンク先URLを確認してください。');
+    let url;
+    try {
+      url = new URL(input);
+    } catch {
+      throw new Error('リンク先URLを確認してください。');
+    }
+    check(['https://renri.jp', 'https://www.renri.jp'].includes(url.origin)
+      && url.protocol === 'https:' && !url.username && !url.password,
+      'https://renri.jp/ または https://www.renri.jp/ のURLを指定してください。');
+    const clickId = /^(?:gclid|gclsrc|gbraid|wbraid|dclid|fbclid|msclkid|ttclid|twclid|yclid|srsltid|gad_source|gad_campaignid|_gl|igshid|igsh)$/i;
+    for (const key of [...url.searchParams.keys()]) {
+      if (/^utm_/i.test(key) || clickId.test(key)) url.searchParams.delete(key);
+    }
+    let suffix = '';
+    for (let n = links.filter(link => link.date === date).length + 1; n > 0; n = Math.floor((n - 1) / 26)) {
+      suffix = String.fromCharCode(97 + (n - 1) % 26) + suffix;
+    }
+    const campaign = 'post_' + date.replaceAll('-', '') + '_' + suffix;
+    url.searchParams.set('utm_source', 'ig');
+    url.searchParams.set('utm_medium', 'social');
+    url.searchParams.set('utm_campaign', campaign);
+    const createdLink = { id: nextId(links, 'L'), date, url: url.href, campaign, by: actor.name };
+    links.unshift(createdLink);
+    log(createdLink.id, 'Instagram投稿URLを発行 ／ ' + campaign);
+    return { createdLink };
+  }
+
+  const craftsman = actor.role === '職人';
+  check(!craftsman || action === 'toggleJob', 'この操作の権限がありません。');
+  switch (action) {
+    case 'ingest': {
+      const { route = '相談' } = payload;
+      check(['相談', '手作り制作'].includes(route), '相談または手作り制作を選んでください。');
+      const number = new Set(bookings.filter(b => b.name.startsWith('サンプル ')).map(b => b.contactId)).size + 1;
+      const contactId = nextId(bookings, 'P', 'contactId');
+      const createdBookingId = nextId(bookings, 'R', 'id', 1000);
+      const service = route === '相談' ? 'オーダー相談' : '手作り制作';
+      bookings.unshift({
+        id: createdBookingId, contactId, customerId: null, name: 'サンプル ' + String(number).padStart(2, '0'),
+        email: contactId.toLowerCase() + '@example.invalid', route, service, item: '結婚指輪',
+        date: plusDays(today, 5 + number), time: '13:00', received: now.slice(0, 16),
+        status: '未確定', by: '', version: 1, memo: null, survey: null, production: null,
+      });
+      log(createdBookingId, service + 'のWeb申込を模擬受信 ／ 問い合わせ');
+      return { createdBookingId };
+    }
+    case 'adjust':
+    case 'confirm': {
+      const b = original(bookings);
+      check(['未確定', '日程調整中'].includes(b.status), 'この予約はすでに確定済みです。');
+      validDate(date);
+      validTime(time);
+      const status = action === 'confirm' ? '確定' : '日程調整中';
+      let text = stage(b.status) + ' ' + b.date + ' ' + b.time + ' → ' + stage(status) + ' ' + date + ' ' + time;
+      if (action === 'confirm') {
+        checkSchedule(actor, date, time);
+        // A repeat visit keeps the original customer ID, even if the survey
+        // gives a different name or address than the original inquiry.
+        const visits = bookings.filter(other => other.contactId === b.contactId);
+        const existing = visits.find(other => other.customerId)?.customerId;
+        const customerId = existing || nextId(bookings, 'C', 'customerId');
+        for (const visit of visits) visit.customerId = customerId;
+        text += (existing ? ' ／ 既存顧客 ' : ' ／ 顧客登録 ') + customerId + ' ／ 確定メール送信（デモ）';
+        if (b.route === '相談') {
+          b.memo = { note: '' };
+          text += ' ／ 予約確定リスト・相談予約メモに自動記入';
+        }
+      }
+      Object.assign(b, { date, time, status, by: actor.name });
+      b.version++;
+      log(id, text);
+      break;
+    }
+    case 'saveMemo':
+    case 'saveSurvey': {
+      const b = original(bookings);
+      check(['確定', '成約'].includes(b.status), '先に予約を確定してください。');
+      if (action === 'saveMemo') {
+        check(b.route === '相談', '相談予約のみメモを編集できます。');
+        b.memo = { note: paragraph(payload.note, '相談予約メモ') };
+        log(id, '相談予約メモを更新');
+      } else {
+        const previous = b.survey;
+        b.survey = surveyFields(payload.survey);
+        const labels = { name: '氏名', email: 'メール', partner: 'パートナー', phone: '電話', request: 'ご要望' };
+        const changes = Object.keys(labels).filter(key => previous?.[key] !== b.survey[key]).map(key => labels[key]);
+        log(id, '来店アンケートを' + (previous ? '更新' : '登録')
+          + (previous && changes.length ? '（' + changes.join('・') + '）' : '')
+          + (b.status === '成約' ? ' ／ 生産管理表に反映' : ''));
+      }
+      b.version++;
+      break;
+    }
+    case 'contract':
+    case 'order': {
+      const b = original(bookings);
+      check(b.status === '確定', '確定済みの予約からのみ成約できます。');
+      const legacy = action === 'order';
+      check(legacy || b.survey, '成約前に来店アンケートを登録してください。');
+      const input = legacy ? { quantity: b.item === '結婚指輪' ? 2 : 1, estimate: payload.estimate } : payload.production;
+      check([1, 2].includes(input?.quantity), '本数は1本または2本を指定してください。');
+      const estimate = field(input.estimate, '納期の目安');
+      b.production = { material: field(input.material, '素材'), size: field(input.size, 'サイズ'),
+        quantity: input.quantity, spec: paragraph(input.spec, '制作仕様'), orderedAt: today, orderedBy: actor.name, estimate };
+      b.status = '成約';
+      b.version++;
+      const owner = users.find(person => person.name === b.by)?.id ?? 'a1';
+      deliveries.push({ id, estimate, owner, status: '納期未確定', ready: '', date: '', time: '',
+        host: '', version: 1, choices: [], messages: [] });
+      const result = b.survey ? '来店アンケートを参照して生産管理表に自動記入' : '生産管理表に登録（アンケート要確認）';
+      const calendar = legacy ? ' ／ ' + planJobs(payload.jobs) : '';
+      log(id, '予約確定 → 成約 ／ ' + result + calendar);
+      break;
+    }
+    case 'planJobs': {
+      const b = original(bookings);
+      check(b.status === '成約', '先に成約を登録してください。');
+      log(id, planJobs(payload.jobs));
+      b.version++;
+      break;
+    }
+    case 'editJob':
+    case 'toggleJob': {
+      const job = original(jobs);
+      check(!craftsman || job.worker === actor.id, '担当工程のみ操作できます。');
+      const delivery = editableDelivery(job.bookingId);
+      if (action === 'editJob') {
+        const fields = jobFields(payload, delivery, id);
+        log(id, describe(job) + ' → ' + describe(fields));
+        Object.assign(job, fields);
+        sortJobs();
+      } else {
+        log(id, job.title + (job.done ? ' ／ 完了 → 未完了' : ' ／ 未完了 → 完了'));
+        job.done = !job.done;
+      }
+      job.version++;
+      break;
+    }
+    case 'assignDelivery':
+    case 'setReady':
+    case 'notifyDelivery':
+    case 'receiveDelivery':
+    case 'reaskDelivery':
+    case 'confirmDelivery':
+    case 'completeDelivery':
+      deliveryAction();
+      break;
+    case 'link':
+      return postLink(payload.url);
+    default:
+      throw new Error('操作を確認してください。');
+  }
+  return {};
+}
+
+// Browser-only walkthrough. Keep every change in this page's memory.
+function startPreview(initial) {
+  const dayNumber = value => Date.parse(value+'T00:00:00Z') / 86400000;
+  const today = new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  const offset = dayNumber(today)-dayNumber(initial.today);
+  const adjust = day => new Date((dayNumber(day)+offset)*86400000).toISOString().slice(0,10);
+  const seedYear=Number(initial.today.slice(0,4));
+  const changeDay = (label,m,d) => {
+    const tail=String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const day=[seedYear-1,seedYear,seedYear+1].map(y=>y+'-'+tail)
+      .sort((a,b)=>Math.abs(dayNumber(a)-dayNumber(initial.today))-Math.abs(dayNumber(b)-dayNumber(initial.today)))[0];
+    const shifted=adjust(day);
+    return Number(shifted.slice(5,7))+'月'+Number(shifted.slice(8))+'日';
+  };
+  return JSON.parse(JSON.stringify(initial).replace(/\d{4}-\d{2}-\d{2}/g,adjust).replace(/(\d{1,2})月(\d{1,2})日/g,changeDay));
+}
+let previewData=startPreview(previewSeed);
+function previewStaff(db,actor,payload){
+  if(actor.role!=='管理者')throw new Error('社員の登録・変更は管理者が行います。');
+  const {action,id,role}=payload;
+  let target;
+  if(action==='registerStaff'){
+    const name=payload.name.trim();
+    if(!name||name.length>40||/[<>]/.test(name))throw new Error('見本の氏名を40文字以内で入力してください。');
+    if(db.users.some(u=>u.name===name))throw new Error('同じ氏名が登録済みです。別の見本名をお試しください。');
+    target={id:'RN'+String(db.users.length).padStart(4,'0'),name,role,status:'利用中',demo:false};
+    db.users.push(target);
+  }else{
+    target=db.users.find(u=>!u.demo&&u.id===id&&u.id!==actor.id&&u.status!=='停止中');
+    if(!target)throw new Error('この社員は変更できません。');
+    if(action==='disableStaff')target.status='停止中';
+  }
+  const text={registerStaff:'社員を登録',disableStaff:'社員の利用を停止',resetStaff:'仮パスワードを再発行'}[action];
+  const at=new Date(Date.now()+9*3600000).toISOString().slice(0,19).replace('T',' ');
+  db.logs.unshift({at,by:actor.name,target:target.id,text:text+'（デモ）'});
+  if(action==='disableStaff')return {};
+  return {credential:{...target,code:'DEMO-'+String(db.logs.length).padStart(4,'0')}};
+}
+async function api(payload){
+  const db=structuredClone(previewData);
+  const actor=db.users.find(u=>u.id===user&&u.status!=='停止中');
+  if(!actor)throw new Error('デモを再読み込みしてください。');
+  let extra={};
+  if(payload){
+    extra=['registerStaff','disableStaff','resetStaff'].includes(payload.action)?
+      previewStaff(db,actor,payload):previewAction(db,actor,payload);
+    previewData=db;
+  }
+  const view=structuredClone(db);
+  if(actor.role==='職人'){
+    view.bookings=view.bookings.filter(b=>b.status==='成約').map(b=>{
+      const {material,size,quantity,spec}=b.production;
+      return {...b,name:'',email:'',customerId:'',contactId:'',memo:null,survey:null,production:{material,size,quantity,spec}};
+    });
+    view.deliveries=[];view.logs=[];view.links=[];
+  }
+  return {...view,...extra};
+}
+function showPreviewHelp(){
+  show('ATELIER DESK　／　体験版','デモの使い方',`
+    <p>お客様とスタッフはすべて架空の例です。個人情報は入力せず、見本のままお試しください。</p>
+    <div class="preview walkthrough"><p>1　「予約・顧客」から「相談予約を試す」を選びます。</p>
+      <p>2　「日程を確認」で予約を確定します。ここで顧客IDを発行し、相談メモを作成します。</p>
+      <p>3　アンケートを保存すると成約登録へ進めます。制作の担当者と日時は後から決められます。</p></div>
+    <p class="note">右上で担当者を切り替えられます。メールやGoogleへの送信、外部AIとの通信はありません。操作内容はこのタブだけに反映され、再読み込みで初期状態に戻ります。</p>
+    <div class="buttons"><button class="outline" data-action="close">閉じる</button><button class="primary" data-go="bookings">予約・顧客を開く ${icon('arrow')}</button></div>`);
+}
+function showCredential(c){
+  show('社員管理　／　デモ',c.name+' さんの登録情報',`
+    <p>社員IDと仮パスワードの発行例です。実際のログインには使用できません。</p>
+    <div class="detail"><span>役割</span><span>${esc(c.role)}</span>
+      <span>社員ID</span><span>${esc(c.id)}</span>
+      <span>仮パスワード</span><span>${esc(c.code)} （見本）</span></div>
+    <div class="buttons"><button class="outline" data-action="close">閉じる</button>
+      <button class="primary" data-simulate="${esc(c.id)}">この社員で試す ${icon('right')}</button></div>`);
+}
+function switchUser(id){
+  if(!previewData.users.some(u=>u.id===id&&u.status!=='停止中'))return;
+  clean(); user=id; load();
+}
+
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iconPaths = {
+  staffAdmin:'M12 3l8 3v6c0 4-4 8-8 10-4-2-8-6-8-10V6z M8 12l3 3 5-6',
+  home:'M3 10 12 3l9 7v10H3z M9 20v-7h6v7',
+  bookings:'M3 5h18v16H3z M7 3v5m10-5v5M3 11h18 M7 15h2m3 0h2m3 0h1',
+  records:'M8 5H4v16h16V5h-4 M8 3h8v4H8z M8 12h8 M8 16h6',
+  customers:'M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M2 20c0-8 14-8 14 0 M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6',
+  jobs:'M6 4h12l4 6-10 11L2 10z M2 10h20 M12 4l-4 6 4 11 4-11z',
+  chat:'M21 11v6a2 2 0 0 1-2 2H9l-6 3V7a2 2 0 0 1 2-2h6 M17 2q0 5-5 5 5 0 5 5 0-5 5-5-5 0-5-5Z M7 14h7',
+  links:'M10 13a5 5 0 0 0 7 .5l4-4a5 5 0 0 0-7-7L12 5 M14 11a5 5 0 0 0-7-.5l-4 4a5 5 0 0 0 7 7l2-2.5',
+  logs:'M3 11a9 9 0 1 1 2 7 M3 5v6h5 M12 7v5l4 2',
+  right:'M9 5l7 7-7 7', arrow:'M3 12h18m-7-7 7 7-7 7',
+  refresh:'M20 10A8 8 0 0 0 5 8L3 11 M3 5v6h6 M4 14a8 8 0 0 0 15 2l2-3m0 6v-6h-6',
+  close:'M5 5l14 14M19 5 5 19',plus:'M4 12h16M12 4v16', check:'M4 12l5 5L20 6',
+  inbox:'M2 5h20v14H2z M2 6l10 8L22 6',
+  mail:'M2 5h20v14H2z M2 6l10 8L22 6',copy:'M8 8h13v13H8zM4 16H3V3h13v1',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6'
+};
+const icon = key => `<svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPaths[key]}"/></svg>`;
+const pages = {home:'ホーム',bookings:'予約・顧客',inbox:'共有メール',jobs:'生産管理',chat:'制作相談AI',links:'Instagram URL',logs:'変更履歴',staffAdmin:'社員管理'};
+const modal = $('#modal');
+const initialView=new URLSearchParams(location.search);
+let state, user = 'a1', page=initialView.get('view')==='inbox'?'inbox':['bookings','records','customers'].includes(initialView.get('view'))?'bookings':'home', filter='', keyword='', orderId='', agenda='すべて';
+if(page==='bookings')initDesk(initialView.get('view')==='customers'?'登録顧客':'',initialView.get('id'),initialView.get('sheet'));
+let weekStart='';
+let busy=false, generation=0, timer, chat=[], lastUrl='', postDate='', lastLink=null;
+const me=()=>state.users.find(x=>x.id===user);
+const artisan=()=>me().role==='職人';
+const staffName=id=>state.users.find(x=>x.id===id)?.name || '未定';
+const workers=()=>state.users.filter(x=>['職人','職人兼デザイナー'].includes(x.role)&&x.status!=='停止中');
+const booking=id=>state.bookings.find(b=>b.id===id);
+const pending=b=>['未確定','日程調整中'].includes(b.status);
+const todayVisit=b=>b.status==='確定' && b.date===state.today;
+const dayOf=s=>'日月火水木金土'[new Date(s+'T00:00Z').getUTCDay()];
+const md=s=>`${+s.slice(5,7)}/${+s.slice(-2)}（${dayOf(s)}）`;
+const jpDate=s=>`${s.slice(0,4)}年${+s.slice(5,7)}月${+s.slice(-2)}日（${dayOf(s)}）`;
+const shiftDate=(s,n)=>new Date(Date.parse(s+'T00:00Z')+n*86400000).toISOString().slice(0,10);
+const empty=s=>`<div class="empty">${esc(s)}</div>`;
+const badge=s=>`<span class="badge ${{未確定:'new',日程調整中:'adjust',確定:'confirmed',成約:'order',完了:'confirmed'}[s]||''}">${esc(s)}</span>`;
+const opt=(v,label,selected)=>`<option value="${esc(v)}" ${v===selected?'selected':''}>${esc(label)}</option>`;
+const search=hint=>`<label class="search">${icon('search')}<input id="query" aria-label="${hint}" type="search" placeholder="${hint}" value="${esc(keyword)}"></label>`;
+const match=(...fields)=>fields.join(' ').toLowerCase().replace(/\s/g,'').includes(keyword.toLowerCase().replace(/\s/g,''));
+const title=(en,ja,action='')=>`<div class="title"><div><div class="eyebrow">${en}</div><h1>${ja}</h1></div>${action}</div>`;
+const panelTitle=(name,to,label='すべて見る')=>`<div class="panel-head"><h2>${name}</h2>${to?`<button class="more" data-go="${to}">${label} ${icon('arrow')}</button>`:''}</div>`;
+const options=(items,key,selected)=>`<div class="options">${items.map(v=>`<button data-${key}="${v}" aria-pressed="${selected===v}">${v}</button>`).join('')}</div>`;
+function toast(msg){
+  clearTimeout(timer);
+  $('#toast').textContent=msg; $('#toast').hidden=false;
+  timer=setTimeout(()=>$('#toast').hidden=true,3300);
+}
+async function load(quiet=false){
+  if(busy||modal.open||!user)return;
+  const g=++generation;
+  try{
+    const data=await api();
+    if(g!==generation || modal.open || (quiet && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)))return;
+    if(!quiet || JSON.stringify(state)!==JSON.stringify(data)){state=data;render();}
+  }catch(e){
+    if(g!==generation)return;
+    if(!state)$('#view').innerHTML=empty(e.message)+'<button data-action="refresh" class="outline">再読み込み</button>';
+    else if(!quiet)toast(e.message);
+  }
+}
+async function change(payload,msg,next){
+  if(busy)return;
+  busy=true; generation++;
+  if($('#staff'))$('#staff').disabled=true;
+  const error=modal.open?$('#dialog-error'):null;
+  if(error)error.textContent='';
+  try{
+    const data=await api(payload);
+    const {credential,createdLink,createdBookingId,...safeState}=data;
+    state=safeState;
+    if(modal.open)modal.close();
+    if(next)next(data);
+    if(page==='bookings'&&payload.id&&booking(payload.id)&&!desk.sheet)focusCase(payload.id);
+    render();
+    if(credential)showCredential(credential);else if(!modal.open)toast(msg);
+  }catch(e){if(error && modal.open)error.textContent=e.message;else toast(e.message);}
+  finally{busy=false; if($('#staff'))$('#staff').disabled=false;}
+}
+function navigate(to,f='',id=''){
+  $('#toast').hidden=true;weekStart='';modal.close();page=to;filter=f;keyword='';orderId=id;agenda='すべて';
+  if(to==='bookings'){initDesk(f,id);filter='';}
+  render();window.scrollTo(0,0);
+}
+function render(){
+  const entries=Object.keys(pages).filter(k=>k==='staffAdmin'?me().role==='管理者':!artisan()||['jobs','chat'].includes(k));
+  const shortNames={home:'ホーム',bookings:'予約・顧客',inbox:'メール',jobs:'生産',chat:'AI相談',links:'URL',logs:'履歴',staffAdmin:'社員'};
+  if(!entries.includes(page))page='jobs';
+  const count=state.bookings.filter(pending).length;
+  const mailCount=deliveryRows().filter(dueNow).length;
+  $('#menu').innerHTML=entries.map(k=>`<button data-go="${k}" aria-label="${pages[k]}" class="${k===page?'selected':''}" ${k===page?'aria-current="page"':''}>${icon(k)}<span>${pages[k]}</span><span class="short">${shortNames[k]}</span>${k==='bookings'&&count?`<b>${count}</b>`:k==='inbox'&&mailCount?`<b>${mailCount}</b>`:''}</button>`).join('');
+  $('#top').innerHTML=`<div class="crumb">横浜アトリエ<span>/</span>${pages[page]}</div>
+    <span class="trial">体験版 <span>・ 見本データのみ</span></span>
+    <button class="more sign" data-action="guide">デモの使い方</button>
+    <label class="profile"><span class="avatar">${esc(me().name.slice(0,1))}</span><select id="staff" aria-label="デモ社員切替" title="デモ社員切替">${state.users.filter(u=>u.status!=='停止中').map(u=>opt(u.id,u.id==='a1'?u.name:u.name+'　'+u.role,user)).join('')}</select></label>`;
+  const scrollTop=$('#case-list')?.scrollTop||0;
+  $('#view').innerHTML=({home,bookings,inbox,jobs,chat:chatView,links,logs,staffAdmin})[page]();
+  if(page==='bookings')restoreDeskScroll(scrollTop);
+  document.title=pages[page]+' | renri アトリエ業務';
+  if(page==='chat')$('#messages').scrollTop=$('#messages').scrollHeight;
+}
+function home(){
+  const waiting=state.bookings.filter(pending);
+  const visits=state.bookings.filter(todayVisit);
+  const tasks=state.jobs.filter(j=>j.date===state.today);
+  const stats=[['確認待ちの受付',waiting.length,'bookings','確認待ち','件'],['本日のご来店',visits.length+handovers().length,'bookings','本日','組'],['本日の制作',tasks.length,'jobs','本日','工程']];
+  const events=[...visits.map(b=>({t:b.time,id:b.id,kind:'来店',title:b.name+' 様',detail:b.service+'　／　'+(b.by||'未定')})),
+    ...handovers().map(d=>({t:d.time,id:d.id,kind:'来店',delivery:true,title:booking(d.id).name+' 様',detail:'納品　／　'+staffName(d.host)})),
+    ...tasks.map(j=>({t:j.start,id:j.id,kind:'制作',title:j.title,detail:j.bookingId+'　／　'+staffName(j.worker),done:j.done}))].filter(e=>agenda==='すべて'||e.kind===agenda).sort((a,b)=>a.t.localeCompare(b.t));
+  return `<section class="hero"><div class="hero-photo"></div><div class="hero-content"><div class="eyebrow">TODAY &nbsp; / &nbsp; ${jpDate(state.today)}</div><h1>本日の業務</h1>
+    <div class="stats">${stats.map(([label,n,k,f,unit])=>`<button data-go="${k}" data-initial="${f}"><span>${label}</span><strong>${n}</strong>${unit} ${icon('right')}</button>`).join('')}</div></div></section>
+    <div class="dashboard"><div class="left-col"><section class="panel">
+    ${panelTitle('確認待ちの受付','bookings','受付一覧')}
+    <div class="rows">${waiting.slice(0,5).map(b=>bookRow(b,true)).join('')||empty('確認待ちの受付はありません')}</div>
+    ${waiting.length>5?`<button class="more bottom" data-go="bookings" data-initial="確認待ち">残り${waiting.length-5}件を見る ${icon('arrow')}</button>`:''}
+    </section>${inboxSummary()}<section class="panel activity">${panelTitle('最近の変更','logs','変更履歴')}${logList(state.logs.slice(0,3),true)}</section></div>
+    <section class="panel plan">${panelTitle('本日の予定')}${options(['すべて','来店','制作'],'agenda',agenda)}
+    <div class="events">${events.map(e=>`<button data-${e.delivery?'thread':e.kind==='来店'?'booking':'job'}="${e.id}" class="event ${e.kind==='来店'?'visit':'make'}"><time>${e.t}</time><span class="dot"></span><span><span class="kind">${e.kind}</span>${esc(e.title)}<small>${esc(e.detail)}${e.done?'　✓ 完了':''}</small></span>${icon('right')}</button>`).join('')||empty('本日の予定はありません')}</div>
+    </section></div>`;
+}
+function bookRow(b,short=false){
+  return `<button class="row book ${short?'compact':''}" data-booking="${b.id}">
+    <span><strong>${esc(b.name)} 様</strong><small>${short?esc(b.service):b.id}</small></span>
+    ${short?'':`<span>${esc(b.service)}<small>${esc(b.item)}</small></span>`}
+    <span class="date">${md(b.date)} ${b.time}<small>${short?esc(b.item):'担当　'+esc(b.by||'未定')}</small></span>
+    ${caseBadge(b)} ${icon('right')}</button>`;
+}
+function logs(){return title('ACTIVITY','変更履歴')+`<section class="panel"><div class="toolbar">操作日時・担当者・変更内容${search('社員名・ID・内容')}</div><div id="results">${logList(state.logs)}</div></section>`;}
+function logList(list,short=false){
+  return list.filter(l=>short||match(l.by,l.target,l.text,l.at)).map(l=>`<div class="log"><time>${esc(l.at.slice(short?5:0,short?16:19))}</time><span>${esc(l.by)}</span><span><b>${esc(l.target)}</b>　${esc(l.text)}</span></div>`).join('')||empty('該当する履歴はありません');
+}
+
+function show(label,heading,body,wide=false){
+  $('#toast').hidden=true;
+  modal.className=wide?'wide':'';
+  modal.innerHTML=`<div class="modal-head"><div><div class="eyebrow">${esc(label)}</div><h2 id="modal-title">${esc(heading)}</h2></div><button class="icon" aria-label="閉じる" data-action="close">${icon('close')}</button></div>
+    <div class="modal-content">${body}</div><div id="dialog-error" role="alert"></div>`;
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;
+}
+function showConfirmation(id){
+  const b=booking(id);
+  if(!pending(b))return openCase(id);
+  const summary=`<p>${caseBadge(b)}　${esc(b.service)}　／　${esc(b.item)}</p>
+    <div class="detail"><span>受付日時</span><span>${b.received}</span>
+    <span>宛先</span><span>${esc(b.email)}</span>
+    <span>顧客登録</span><span>${b.customerId?'登録済み　'+esc(b.customerId):'初回の予約確定時に顧客IDを発行します'}</span></div>`;
+  const body=`<form autocomplete="off" id="confirm-form" data-id="${b.id}" data-version="${b.version}">
+      <div class="date-fields"><label>来店日<input required type="date" name="date" value="${b.date}"></label>
+        <label>時間<input required type="time" name="time" value="${b.time}"></label></div>
+      <p id="slot" class="note"></p>
+      <div class="preview"><div class="eyebrow">確定メールのプレビュー</div>
+        <p>【renri】ご来店予約の確定</p>
+        ${esc(b.name)} 様<br>ご予約いただき、ありがとうございます。<br>以下の内容でご予約を承りました。<p><strong id="meeting"></strong><br>横浜アトリエ　／　${esc(b.service)}（${esc(b.item)}）</p>
+        ご来店を心よりお待ちしております。<br>renri　${esc(me().name)}</div>
+      <p class="note">${b.route==='相談'?'確定すると予約確定リストと相談予約メモに自動記入します。':'手作り制作は確定後、来店アンケートへ進みます。'}<br>送信はデモです。実際のメールは届きません。</p>
+      <div class="buttons"><button class="outline" type="submit" value="adjust">日程調整中にする</button>
+      <button class="primary" type="submit" value="confirm">${icon('mail')}予約を確定して送信</button></div></form>`;
+  show('予約日時の確認　/　'+id,b.name+' 様',summary+body);
+  updateSlot();
+}
+function updateSlot(){
+  const f=$('#confirm-form'); if(!f)return;
+  const date=f.elements.date.value, time=f.elements.time.value;
+  const overlap=date&&time&&staffConflict(me(),date,time);
+  $('#slot').textContent=overlap?me().name+'の'+overlap+'予定と重なっています。日時を変更してください。':'試作内で担当者の予定を60分枠で照合します。実際の空き枠は未連携です。';
+  $('[value="confirm"]',f).disabled=!!overlap;
+  $('#meeting').textContent=date&&time?jpDate(date)+' '+time:'日時を指定してください';
+}
+function jobs(){
+  if(weekStart)return weeklyView();
+  const d=deliveryFor(orderId);
+  return title('PRODUCTION','生産管理',`<div class="record-actions">${artisan()?'':'<button class="outline" data-sheet="production">生産管理表</button>'}<button class="outline" data-week="open">${icon('bookings')}週間カレンダー</button></div>`)+`<section class="panel">
+    ${unplannedOrders()}
+    ${d?`<div class="notice">納品　${mailTag(d.status)}　${mailLink(d.id,'共有メールを開く')}　<button class="more" data-booking="${d.id}">受付の詳細 ${icon('right')}</button></div>`:''}
+    <div class="toolbar">${options(['すべて','本日','未完了','完了'],'filter',filter||'すべて')}
+    <select id="worker" aria-label="担当職人で絞り込み">${opt('','すべての職人',keyword)}${workers().map(u=>opt(u.id,u.name,keyword)).join('')}</select></div>
+    ${orderId?`<div class="notice">${orderId} の工程　<button class="more" data-go="jobs">絞り込みを解除 ${icon('close')}</button></div>`:''}
+    <div class="rows production">${jobList()}</div></section>
+    <p class="note">工程を選ぶと、担当者や時間、完了状況を確認できます。Google カレンダーは未連携です。</p>`;
+}
+function jobList(){
+  const list=state.jobs.filter(j=>(!keyword||j.worker===keyword)&&(!orderId||orderId===j.bookingId)&&
+    (filter==='本日'?j.date===state.today:filter==='完了'?j.done:filter==='未完了'?!j.done:true));
+  return list.map((j,i)=>`${i===0||list[i-1].date!==j.date?`<div class="day">${jpDate(j.date)}${j.date===state.today?'　・ 本日':''}</div>`:''}${jobRow(j)}`).join('')||empty('該当する工程はありません');
+}
+function jobRow(j){
+  return `<button class="row job" data-job="${j.id}"><span class="time">${j.start} – ${j.end}<small>${md(j.date)}</small></span>
+    <span><strong>${esc(j.title)}</strong><small>${j.bookingId}　${esc(booking(j.bookingId).item)}</small></span>
+    <span>${esc(staffName(j.worker))}</span>${badge(j.done?'完了':'未完了')}${icon('right')}</button>`;
+}
+function fields(j,removable){
+  return `<div class="fields"><label>工程名<input type="text" name="title" value="${esc(j.title)}" placeholder="工程名" maxlength="60" required></label>
+    <label>担当職人<select name="worker" required>${workers().some(u=>u.id===j.worker)?'':'<option value="" selected>引継ぎ先を選択</option>'}${workers().map(u=>opt(u.id,u.name,j.worker)).join('')}</select></label>
+    <label>作業日<input name="date" type="date" required value="${j.date}"></label>
+    <label>開始<input name="start" type="time" required value="${j.start}"></label>
+    <label>終了<input name="end" type="time" required value="${j.end}"></label>
+    ${removable?`<button class="icon" type="button" data-action="remove-step" aria-label="この工程を外す">${icon('close')}</button>`:''}</div>`;
+}
+function showOrder(id){
+  const b=booking(id);
+  const base=b.date>state.today?b.date:state.today;
+  const stages=[['原型制作','w1',1,'13:00','15:00'],['石留め','w2',4,'11:00','12:00'],['仕上げ・検品','w3',6,'14:00','15:00']];
+  show('工程登録　/　'+id,(b.survey?.name||b.name)+' 様　'+b.item,`${productionSummary(b)}
+    <details class="plan-calendar"><summary>担当職人の予定を確認する</summary>
+      <div class="toolbar"><span class="note">登録済みの制作予定（試作）</span><div class="week-nav">
+        <button class="more" data-plan-week="-7">← 前の7日</button>
+        <button class="outline" data-plan-week="start">最初の工程から</button>
+        <button class="more" data-plan-week="7">次の7日 →</button>
+      </div></div>
+      <div id="plan-week" data-start="${shiftDate(base,1)}">${weeklyTable(shiftDate(base,1),true)}</div>
+    </details>
+    <form autocomplete="off" id="order-form" data-id="${id}" data-version="${b.version}"><div id="steps">${stages.map(([title,worker,offset,start,end])=>fields({title,worker,date:shiftDate(base,offset),start,end},true)).join('')}</div>
+    <button class="more add" type="button" data-action="add-step">${icon('plus')}工程を追加</button>
+    <div class="preview">試作版では「生産管理」に工程ごとの予定を登録します。<br>同じ職人の作業時間が重なる場合は、すべての工程を保存前に止めます。</div>
+    <div class="buttons"><button class="outline" type="button" data-production="${id}">戻る</button><button class="primary" type="submit">工程を登録 ${icon('arrow')}</button></div></form>`,true);
+}
+function showJob(id){
+  const j=state.jobs.find(x=>x.id===id);
+  const d=deliveryFor(j.bookingId);
+  const locked=d?.status==='納品完了';
+  const canChange=!locked&&(!artisan()||j.worker===user);
+  show('生産管理　/　'+id,j.title,`<p>${badge(j.done?'完了':'未完了')}　${j.bookingId}　／　${esc(booking(j.bookingId).item)}</p>
+    ${productionSummary(booking(j.bookingId))}
+    <div class="preview">${jpDate(j.date)}　${j.start} – ${j.end}　／　担当　${esc(staffName(j.worker))}</div>
+    <div class="buttons"><button data-for-order="${j.bookingId}" class="outline">ほかの工程を見る</button>
+    ${canChange?`<button class="primary" data-toggle="${id}" data-version="${j.version}">${icon('check')}${j.done?'未完了に戻す':'完了にする'}</button>`:''}</div>
+    ${d?`<p class="note">納品　${mailTag(d.status)}　${mailLink(d.id,'共有メールを開く')}　<button class="more" data-booking="${d.id}">受付の詳細 ${icon('right')}</button></p>`:''}
+    ${artisan()||locked?'':`<details><summary>工程名・担当・日時を変更</summary><form autocomplete="off" id="edit-form" data-id="${id}" data-version="${j.version}">${fields(j,false)}<div class="buttons"><button class="primary" type="submit">変更を保存</button></div></form></details>`}`,!artisan());
+}
+const readJob=row=>Object.fromEntries($$('input,select',row).map(el=>[el.name,el.value]));
+function links(){
+  const url=lastUrl||'https://renri.jp/';
+  return title('INSTAGRAM','投稿用URLの作成')+`<section class="panel content">
+    <form autocomplete="off" class="link-form" id="link-form"><label>リンク先URL<input type="url" name="url" id="dest" required value="${esc(url)}" maxlength="2048"></label>
+    <label>投稿日<input name="date" id="post-date" type="date" value="${postDate||state.today}" required></label>
+    <button class="primary" type="submit">${icon('links')}URLを発行</button></form>
+    <p class="note">renri.jp の通常投稿用です。既存のUTMと広告の識別子を外し、投稿日ごとに a、b、c… の順で発行します。</p>
+    ${lastLink?`<div class="preview latest"><span>${esc(lastLink.url)}</span><button class="outline" data-copy="${lastLink.id}">${icon('copy')}コピー</button></div>`:
+    `<div class="preview">計測項目　　utm_source=ig　／　utm_medium=social　／　utm_campaign=post_年月日_連番</div>`}
+    </section><section class="panel">${panelTitle('発行履歴')}
+    ${state.links.map(l=>`<div class="link-row"><span>${jpDate(l.date)}　${esc(l.by)}<small>${esc(l.url)}</small></span><button class="more" data-copy="${l.id}">${icon('copy')}コピー</button></div>`).join('')||empty('発行したURLはここから再コピーできます')}</section>`;
+}
+const cases=[
+  {id:'01',q:'内側に手書きの刻印を入れたい',pattern:/刻印|手書き|文字/,name:'手書き刻印のご相談',answer:'ご希望の文字と原稿をお預かりし、内側の石や既存の刻印の位置も記録します。例では原稿と希望位置を一緒に渡しました。入る文字数や加工可否は職人に確認してください。'},
+  {id:'02',q:'つや消しの違いをどう説明する？',pattern:/マット|鏡面|つや|艶|ヘアライン/,name:'仕上げの比較',answer:'この例では、同じ素材の鏡面とつや消しの見本を隣に並べて、光の映り方を比べていただきました。お気に入りの見本番号と、加工する面を接客メモに残します。'},
+  {id:'03',q:'持ち込みの石の相談で確認することは？',pattern:/持ち込み|持込|宝石|ダイヤ|石留め/,name:'お持ち込みの石',answer:'この例では、石が枠に付いた状態か、鑑定書があるか、ご希望のデザインを伺いました。現物を見ずに加工可否をお約束せず、職人に確認してください。'}
+];
+function chatView(){
+  return title('ATELIER NOTES','制作相談AI')+`<section class="panel content chat"><div class="notice">回答例のデモです。架空の事例をキーワードで検索します。個人情報は入力しないでください。</div>
+    <div id="messages" role="log">${!chat.length?`<div class="welcome">${icon('chat')}<h2>どんなご相談ですか？</h2><p>質問例を選ぶか、下の欄に入力してください。</p></div>`:''}
+    ${chat.map(({q,ref})=>`<div class="ask">${esc(q)}</div><div class="answer">${ref?`${ref.answer}<small>参照　サンプル事例 ${ref.id}　／　${ref.name}</small>`:'一致するサンプル事例がありません。素材・形状・希望する加工をまとめて、職人にご相談ください。'}</div>`).join('')}</div>
+    <div class="suggest">${cases.map(c=>`<button class="outline" data-suggest="${c.id}">${c.q}</button>`).join('')}</div>
+    <form autocomplete="off" id="chat-form"><input id="ask" name="question" type="text" placeholder="制作について質問する" aria-label="相談内容" required maxlength="300" autocomplete="off">
+    <button class="primary" type="submit">相談する ${icon('arrow')}</button></form></section>`;
+}
+
+function ask(q){
+  q=q.trim(); if(!q)return;
+  chat.push({q,ref:cases.find(c=>c.pattern.test(q))});
+  render();$('#ask').focus();
+}
+async function copy(id){
+  const url=state.links.find(l=>l.id===id).url;
+  try{await navigator.clipboard.writeText(url); toast('URLをコピーしました');}
+  catch{show('Instagram','URLを選択してコピー',`<textarea readonly rows="5">${esc(url)}</textarea>`);$('textarea',modal).select();}
+}
+document.addEventListener('click', e=>{
+  const button=e.target.closest('button');
+  if(!button||busy)return;
+  const d=button.dataset;
+  if(d.simulate)return switchUser(d.simulate);
+  if(d.action==='guide')return showPreviewHelp();
+  if(d.action==='registerStaff')return showStaffForm();
+  if(d.action==='resetStaff'||d.action==='disableStaff')return confirmStaffAction(d.action,d.id);
+  if(d.issue)return change({action:d.issue,id:d.id},'社員の利用を停止しました');
+  if(d.action==='refresh')return load();
+  if(!state)return;
+  if(d.thread)return openThread(d.thread);
+  if('mailBack' in d){orderId='';render();return;}
+  if(d.mailEdit)return mailComposer(d.mailEdit,d.id);
+  if(d.mailAction)return mailAction(d.mailAction,d.id,+d.version);
+  if(d.go)return navigate(d.go,d.initial);
+  if(d.booking)return openCase(d.booking);
+  if(d.checkDate)return showConfirmation(d.checkDate);
+  if(d.sheet)return switchSheet(d.sheet);
+  if(d.caseStatus)return filterCases(d.caseStatus);
+  if(d.action==='case-list')return backToList();
+  if(d.action==='mobile-sheets')return switchSheet('list');
+  if(d.action==='all-intakes')return setScope('受付一覧');
+  if(d.action==='clear-cases')return navigate('bookings');
+  if(d.order)return showOrder(d.order);
+  if(d.memo)return showMemo(d.memo);
+  if(d.survey)return showSurvey(d.survey);
+  if(d.contract)return showContract(d.contract);
+  if(d.production)return showProduction(d.production);
+  if(d.planWeek){
+    const el=$('#plan-week');
+    const start=d.planWeek==='start'?($('#steps [name=date]').value||state.today):shiftDate(el.dataset.start,+d.planWeek);
+    el.dataset.start=start;
+    el.innerHTML=weeklyTable(start,true);
+    return;
+  }
+  if(d.week){
+    if(d.week==='open')weekStart=(orderId&&state.jobs.find(j=>j.bookingId===orderId)?.date)||state.today;
+    else if(d.week==='close')weekStart='';
+    else if(d.week==='today')weekStart=state.today;
+    else weekStart=shiftDate(weekStart,+d.week);
+    return render();
+  }
+  if(d.job)return showJob(d.job);
+  if(d.forOrder)return navigate('jobs','',d.forOrder);
+  if(d.toggle)return change({action:'toggleJob',id:d.toggle,version:+d.version},'工程の状態を更新しました');
+  if(d.copy)return copy(d.copy);
+  if(d.suggest)return ask(cases.find(c=>c.id===d.suggest).q);
+  if(d.filter){filter=d.filter;if(page==='inbox')orderId='';return render();}
+  if(d.agenda){agenda=d.agenda;return render();}
+  switch(d.action){
+    case 'close':return modal.close();
+    case 'back-to-contract':{
+      const survey=$('#survey-form');
+      return showContract(survey.dataset.id,survey.contractDraft);
+    }
+    case 'ingest':return change({action:'ingest',route:d.route},'問い合わせとして受け付けました',data=>{
+      page='bookings';keyword=filter=orderId=weekStart='';
+      initDesk('',data.createdBookingId);
+      window.scrollTo(0,0);
+    });
+    case 'remove-step':
+      if($$('#steps .fields').length===1){$('#dialog-error').textContent='工程は1件以上必要です。';return;}
+      button.closest('.fields').remove();$('#dialog-error').textContent='';return;
+    case 'add-step':{
+      const previous=readJob($('#steps .fields:last-child'));
+      $('#steps').insertAdjacentHTML('beforeend',fields({...previous,date:shiftDate(previous.date||state.today,1),title:''},true));
+      $('#steps .fields:last-child input').focus();return;
+    }
+  }
+});
+document.addEventListener('change',e=>{
+  if(e.target.closest('#delivery-form')?.dataset.action==='confirmDelivery')return updateHost(e.target.name==='host');
+  if(e.target.id==='staff')return switchUser(e.target.value);
+  if(e.target.id==='case-scope')return setScope(e.target.value);
+  if(e.target.id==='worker'){keyword=e.target.value;render();}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='query'){
+    keyword=e.target.value;
+    if(page==='inbox')return mailSearch();
+    if(page==='bookings')return searchCases();
+    $('#results').innerHTML=logList(state.logs);
+  }
+  if(e.target.id==='dest')lastUrl=e.target.value;
+  if(e.target.id==='post-date')postDate=e.target.value;
+  if(e.target.closest('#confirm-form'))updateSlot();
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault(); if(busy)return;
+  const form=e.target, values=Object.fromEntries(new FormData(form));
+  const id=form.dataset.id, version=+form.dataset.version;
+  switch(form.getAttribute('id')){
+    case 'delivery-form':return submitMailForm(form,values);
+    case 'staff-form':return change({action:'registerStaff',...values},'社員を登録しました');
+    case 'confirm-form':{
+      const action=e.submitter?.value||'adjust';
+      const isNew=!booking(id).customerId;
+      const result=isNew?'顧客登録・予約確定が完了しました':'予約を確定しました';
+      return change({action,id,version,...values},action==='confirm'?result+'（送信はデモ）':'日程調整中として保存しました');
+    }
+    case 'memo-form':
+    case 'survey-form':
+    case 'contract-form':return saveRecord(form.id,id,version,values,e.submitter?.value);
+    case 'order-form':return change({action:'planJobs',id,version,jobs:$$('#steps .fields').map(readJob)},'試作版の生産管理に工程を登録しました',()=>{
+      if(page==='bookings'&&!desk.sheet)return;
+      page='jobs';orderId=id;filter=keyword=weekStart='';window.scrollTo(0,0);
+    });
+    case 'edit-form':return change({action:'editJob',id,version,...values},'制作予定を更新しました');
+    case 'link-form':return change({action:'link',...values},'投稿用URLを発行しました',data=>{lastLink=data.createdLink;});
+    case 'chat-form':return ask(values.question);
+  }
+});
+modal.addEventListener('close',()=>{if(!modal.open)modal.replaceChildren();});
+load();
+
+function staffAdmin(){
+  const demo=state.users.filter(u=>u.demo&&u.id!=='a1');
+  const added=state.users.filter(u=>!u.demo).reverse();
+  const workerCount=demo.filter(u=>u.role==='職人').length;
+  const rows=arr=>arr.map(u=>`<div class="employee">
+    <span><strong>${esc(u.name)}</strong><small>${u.demo?'体験用':esc(u.id)}</small></span>
+    <span>${esc(u.role)}</span>
+    ${u.demo?'<span class="badge">デモ</span>':badge(u.status)}
+    <div class="employee-buttons">${u.demo?`<button class="more" data-simulate="${u.id}">この画面を試す ${icon('right')}</button>`:
+       u.status!=='停止中'&&u.id!==user?`<button class="more" data-action="resetStaff" data-id="${u.id}">仮パスワード再発行</button><button class="more stop" data-action="disableStaff" data-id="${u.id}">利用停止</button>`:''}</div>
+    </div>`).join('');
+  return title('STAFF','社員管理',`<button class="primary" data-action="registerStaff">${icon('plus')}社員を登録</button>`)+
+   `<section class="panel">${panelTitle('試作で登録した社員')}
+     ${added.length?rows(added):'<p class="note">架空の氏名で社員を登録すると、社員IDと初回用の仮パスワードを発行できます。</p>'}
+    </section><section class="panel">${panelTitle('デモスタッフ'+demo.length+'名')}
+    <p class="note">デザイナー専任 ${demo.filter(u=>u.role==='デザイナー').length}名　／　職人専任 ${workerCount}名　／　兼務 ${demo.filter(u=>u.role==='職人兼デザイナー').length}名<br>
+    架空の氏名と役割を使った操作例です。実際の社員アカウントは未発行です。デモ管理者は別枠です。</p>
+    ${rows(demo)}</section>`;
+}
+function showStaffForm(){
+  show('社員管理','社員を登録',`<form autocomplete="off" id="staff-form" class="identity">
+    <p class="notice">試作専用です。実在の社員情報は入力しないでください。</p>
+    <label>氏名<input name="name" placeholder="例　試作 はな" autocomplete="off" required maxlength="40"></label>
+    <label>役割<select name="role">${['デザイナー','職人','職人兼デザイナー','管理者'].map(r=>opt(r,r,'デザイナー')).join('')}</select></label>
+    <p class="note">デザイナーは予約と顧客対応、職人は制作予定の確認と担当工程の完了を行えます。兼務者は両方、管理者は社員の登録・利用停止も行えます。</p>
+    <div class="buttons"><button type="button" class="outline" data-action="close">キャンセル</button>
+    <button class="primary" type="submit">社員IDと仮パスワードを発行</button></div></form>`);
+}
+function confirmStaffAction(action,id){
+  const u=state.users.find(x=>x.id===id),stop=action==='disableStaff';
+  show('社員管理　/　'+id,u.name+' さんの'+(stop?'利用停止':'仮パスワード再発行'),
+    `<p>${stop?'この社員に切り替えられなくなります。変更履歴と担当済みの工程は残ります。未完了の工程は別の職人に引き継いでください。':'見本用の仮パスワードを再発行します。'}</p>
+     <div class="buttons"><button class="outline" data-action="close">キャンセル</button><button class="primary" data-issue="${action}" data-id="${id}">${stop?'利用を停止する':'再発行する'}</button></div>`);
+}
+function clean(){
+  generation++;modal.close();modal.replaceChildren();initDesk();
+  state=null;user='';weekStart='';page='home';filter=keyword=orderId=postDate=lastUrl='';agenda='すべて';chat=[];lastLink=null;
+  $('#top').replaceChildren();$('#menu').replaceChildren();$('#view').replaceChildren();$('#toast').hidden=true;
+  window.scrollTo(0,0);
+}
+function weeklyTable(start,readOnly=false){
+  const days=Array.from({length:7},(_,i)=>shiftDate(start,i));
+  const list=state.jobs.filter(j=>days.includes(j.date));
+  const people=state.users.filter(u=>workers().includes(u)||list.some(j=>j.worker===u.id));
+  const cell=(who,day)=>list.filter(j=>j.worker===who&&j.date===day).map(j=>`<${readOnly?'div':`button data-job="${j.id}"`} class="shift ${j.done?'done':''}">
+    <span>${j.start}–${j.end}</span>${esc(j.title)}${j.done?' ✓':''}<small>${j.bookingId}</small></${readOnly?'div':'button'}>`).join('');
+  return `<div class="calendar-wrap"><table class="calendar">
+    <thead><tr><th>担当職人</th>${days.map(d=>`<th class="${d===state.today?'now':''}">${md(d)}</th>`).join('')}</tr></thead>
+    <tbody>${people.map(u=>`<tr><th>${esc(u.name)}${u.status==='停止中'?'<small>停止中</small>':''}</th>${days.map(d=>`<td class="${d===state.today?'now':''}">${cell(u.id,d)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>`;
+}
+function weeklyView(){
+  return title('PRODUCTION','生産管理',`<button class="outline" data-week="close">工程一覧に戻る</button>`)+`
+    <section class="panel"><div class="toolbar"><h2>全員の制作予定</h2>
+    <div class="week-nav"><button class="more" data-week="-7">← 前の7日</button>
+    <button class="outline" data-week="today">今日から</button>
+    <button class="more" data-week="7">次の7日 →</button></div></div>
+    ${weeklyTable(weekStart)}</section>
+    <p class="note">横にスクロールして7日分の予定を確認できます。試作の予定のみを表示しています。</p>`;
+}
