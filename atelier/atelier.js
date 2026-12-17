@@ -12,7 +12,7 @@ const mailTag=s=>`<span class="badge ${{要返信:'adjust',連絡待ち:'new',�
 const mailLink=(id,label)=>`<button class="more" data-thread="${id}">${label} ${icon('arrow')}</button>`;
 function inboxSummary(){
   const list=deliveryRows().filter(dueNow);
-  return `<section class="panel mail-summary">${panelTitle('納品のご連絡','inbox','共有メール')}
+  return `<section class="panel mail-summary">${panelTitle(pages.inbox,'inbox','一覧を見る')}
     ${list.slice(0,3).map(d=>`<button class="row mail-task" data-thread="${d.id}"><span><strong>${esc(booking(d.id).name)} 様</strong>
       <small>${esc(staffName(d.owner))} 担当</small></span><span>${d.status==='要返信'?'来店希望の確認':'お渡し可能日のご案内'}</span>${mailTag(d.status)}${icon('right')}</button>`).join('')||empty('返信・ご案内が必要な案件はありません')}</section>`;
 }
@@ -40,7 +40,7 @@ function inbox(){
       <span><strong>${esc(b.name)} 様</strong>${mailTag(d.status)}</span>
       <small>${esc(b.item)}　／　${esc(staffName(d.owner))}</small><small>${esc(next)}</small></button>`;
   };
-  return title('SHARED INBOX','納品・共有メール',`<span class="inbox-from">${icon('mail')} renri 代表アドレス</span>`)+
+  return title('PICKUP ARRANGEMENTS',pages.inbox,`<span class="inbox-from">${icon('mail')} renri 代表アドレス</span>`)+
     `<div class="panel inbox-tools"><div class="toolbar">${options(filters,'filter',filter||'すべて')}${search('お名前・担当・ID')}</div></div>
       <div class="panel mailbox ${current&&orderId===current.id?'thread-open':''}">
       <div class="threads">${list.map(item).join('')||empty('該当する案件はありません')}</div>
@@ -379,7 +379,7 @@ function showProduction(id){
       <span>制作仕様</span><span class="record-text">${esc(p.spec||'未記入')}</span>
       <span>納期の目安</span><span>${esc(p.estimate||'未定')}</span>
     </div>
-    ${d?`<div class="notice">納品　${mailTag(d.status)}　${mailLink(id,'共有メールを開く')}</div>`:''}
+    ${d?`<div class="notice">納品　${mailTag(d.status)}　${mailLink(id,'納品連絡を開く')}</div>`:''}
     <div class="buttons"><button class="outline" data-booking="${id}">受付の詳細</button>${planButton(id)}</div>`);
 }
 function saveRecord(form,id,version,values,step){
@@ -601,7 +601,7 @@ function caseNext(b,jobs,d){
   if(d?.status==='納品完了')return `<div class="record-banner">${icon('check')}お渡しが完了しました。</div>`;
   const hints={'要返信':'お客様から来店希望が届いています。','連絡待ち':'お渡し可能日をご案内します。','返信待ち':'お客様からの来店希望を待っています。',
     '納期未確定':'制作予定を確認してお渡し可能日を設定します。','納品予約確定':'納品のご来店　'+(d?.date?md(d.date)+' '+d.time:'')};
-  return action(hints[d?.status]||'納品の予定を確認します。',d?.status==='要返信'?'希望日時を確認':'納品の連絡へ','thread');
+  return action(hints[d?.status]||'納品の予定を確認します。',d?.status==='要返信'?'希望日時を確認':'納品連絡へ','thread');
 }
 function caseDocs(b,jobs,d){
   if(pending(b))return '';
@@ -614,7 +614,7 @@ function caseDocs(b,jobs,d){
     ${row('来店アンケート',b.survey?(b.survey.request||b.survey.name+' 様　回答済み'):'未回答','survey',b.survey?'確認':'記入')}
     ${p?row('生産管理表',[b.item,p.quantity+'本',p.material,p.size].filter(Boolean).join('　'),'production','詳細'):''}
     ${p?row('制作工程',jobs.length?jobs.filter(j=>j.done).length+' / '+jobs.length+' 完了':'未登録',jobs.length?'for-order':'order',jobs.length?'予定':'登録'):''}
-    ${d?row('納品連絡',[d.status,d.date?md(d.date)+' '+d.time:d.estimate].filter(Boolean).join('　'),'thread','メール'):''}
+    ${d?row('納品連絡',[d.status,d.date?md(d.date)+' '+d.time:d.estimate].filter(Boolean).join('　'),'thread','開く'):''}
   </section>`;
 }
 function caseHistory(b,jobs){
@@ -1128,7 +1128,7 @@ const iconPaths = {
   search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6'
 };
 const icon = key => `<svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPaths[key]}"/></svg>`;
-const pages = {home:'ホーム',bookings:'予約・顧客',inbox:'共有メール',jobs:'生産管理',chat:'制作相談AI',links:'Instagram URL',logs:'変更履歴',staffAdmin:'社員管理'};
+const pages = {home:'ホーム',bookings:'予約・顧客',inbox:'納品連絡',jobs:'生産管理',chat:'制作相談AI',links:'Instagram URL',logs:'変更履歴',staffAdmin:'社員管理'};
 const modal = $('#modal');
 const initialView=new URLSearchParams(location.search);
 let state, user = 'a1', page=initialView.get('view')==='inbox'?'inbox':['bookings','records','customers'].includes(initialView.get('view'))?'bookings':'home', filter='', keyword='', orderId='', agenda='すべて';
@@ -1197,7 +1197,7 @@ function navigate(to,f='',id=''){
 }
 function render(){
   const entries=Object.keys(pages).filter(k=>k==='staffAdmin'?me().role==='管理者':!artisan()||['jobs','chat'].includes(k));
-  const shortNames={home:'ホーム',bookings:'予約・顧客',inbox:'メール',jobs:'生産',chat:'AI相談',links:'URL',logs:'履歴',staffAdmin:'社員'};
+  const shortNames={home:'ホーム',bookings:'予約・顧客',inbox:pages.inbox,jobs:'生産',chat:'AI相談',links:'URL',logs:'履歴',staffAdmin:'社員'};
   if(!entries.includes(page))page='jobs';
   const count=state.bookings.filter(pending).length;
   const mailCount=deliveryRows().filter(dueNow).length;
@@ -1285,7 +1285,7 @@ function jobs(){
   const d=deliveryFor(orderId);
   return title('PRODUCTION','生産管理',`<div class="record-actions">${artisan()?'':'<button class="outline" data-sheet="production">生産管理表</button>'}<button class="outline" data-week="open">${icon('bookings')}週間カレンダー</button></div>`)+`<section class="panel">
     ${unplannedOrders()}
-    ${d?`<div class="notice">納品　${mailTag(d.status)}　${mailLink(d.id,'共有メールを開く')}　<button class="more" data-booking="${d.id}">受付の詳細 ${icon('right')}</button></div>`:''}
+    ${d?`<div class="notice">納品　${mailTag(d.status)}　${mailLink(d.id,'納品連絡を開く')}　<button class="more" data-booking="${d.id}">受付の詳細 ${icon('right')}</button></div>`:''}
     <div class="toolbar">${options(['すべて','本日','未完了','完了'],'filter',filter||'すべて')}
     <select id="worker" aria-label="担当職人で絞り込み">${opt('','すべての職人',keyword)}${workers().map(u=>opt(u.id,u.name,keyword)).join('')}</select></div>
     ${orderId?`<div class="notice">${orderId} の工程　<button class="more" data-go="jobs">絞り込みを解除 ${icon('close')}</button></div>`:''}
@@ -1338,7 +1338,7 @@ function showJob(id){
     <div class="preview">${jpDate(j.date)}　${j.start} – ${j.end}　／　担当　${esc(staffName(j.worker))}</div>
     <div class="buttons"><button data-for-order="${j.bookingId}" class="outline">ほかの工程を見る</button>
     ${canChange?`<button class="primary" data-toggle="${id}" data-version="${j.version}">${icon('check')}${j.done?'未完了に戻す':'完了にする'}</button>`:''}</div>
-    ${d?`<p class="note">納品　${mailTag(d.status)}　${mailLink(d.id,'共有メールを開く')}　<button class="more" data-booking="${d.id}">受付の詳細 ${icon('right')}</button></p>`:''}
+    ${d?`<p class="note">納品　${mailTag(d.status)}　${mailLink(d.id,'納品連絡を開く')}　<button class="more" data-booking="${d.id}">受付の詳細 ${icon('right')}</button></p>`:''}
     ${artisan()||locked?'':`<details><summary>工程名・担当・日時を変更</summary><form autocomplete="off" id="edit-form" data-id="${id}" data-version="${j.version}">${fields(j,false)}<div class="buttons"><button class="primary" type="submit">変更を保存</button></div></form></details>`}`,!artisan());
 }
 const readJob=row=>Object.fromEntries($$('input,select',row).map(el=>[el.name,el.value]));
