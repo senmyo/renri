@@ -1,5 +1,5 @@
 'use strict';
-const previewSeed = {"today":"2026-12-17","users":[{"id":"d1","name":"春野 美月","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d2","name":"木原","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d3","name":"夏目","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d4","name":"橘","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d5","name":"北原","role":"デザイナー","demo":true,"status":"利用中"},{"id":"w1","name":"若葉 岳","role":"職人","demo":true,"status":"利用中"},{"id":"w2","name":"河合","role":"職人","demo":true,"status":"利用中"},{"id":"w3","name":"新堂","role":"職人","demo":true,"status":"利用中"},{"id":"w4","name":"西野","role":"職人","demo":true,"status":"利用中"},{"id":"wd1","name":"三好","role":"職人兼デザイナー","demo":true,"status":"利用中"},{"id":"a1","name":"デモ管理者","role":"管理者","demo":true,"status":"利用中"}],"bookings":[{"id":"R-1010","contactId":"P-0009","service":"手作り制作","item":"結婚指輪","date":"2026-12-20","time":"10:00","received":"2026-12-16 21:16","status":"未確定","by":"","version":1,"customerId":null,"name":"青木 美咲","email":"p-0009@example.invalid","route":"手作り制作","memo":null,"survey":null,"production":null},{"id":"R-1009","contactId":"P-0008","service":"オーダー相談","item":"婚約指輪","date":"2026-12-22","time":"11:00","received":"2026-12-16 18:40","status":"未確定","by":"","version":1,"customerId":null,"name":"松本 健太","email":"p-0008@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1008","contactId":"P-0007","service":"手作り相談","item":"結婚指輪","date":"2026-12-19","time":"14:00","received":"2026-12-16 14:15","status":"未確定","by":"","version":1,"customerId":null,"name":"石川 結衣","email":"p-0007@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1007","contactId":"P-0001","service":"オーダー相談","item":"結婚指輪","date":"2026-12-21","time":"10:00","received":"2026-12-14 17:36","status":"日程調整中","by":"春野 美月","version":1,"customerId":"C-0001","name":"山口 千尋","email":"p-0001@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1006","contactId":"P-0006","service":"手作り相談","item":"結婚指輪","date":"2026-12-18","time":"11:00","received":"2026-12-12 14:22","status":"確定","by":"橘","version":1,"customerId":"C-0006","name":"吉田 渚","email":"p-0006@example.invalid","route":"相談","memo":{"note":""},"survey":null,"production":null},{"id":"R-1005","contactId":"P-0005","service":"手作り制作","item":"婚約指輪","date":"2026-12-17","time":"14:00","received":"2026-12-09 17:00","status":"確定","by":"木原","version":1,"customerId":"C-0005","name":"佐藤 悠","email":"p-0005@example.invalid","route":"手作り制作","memo":null,"survey":null,"production":null},{"id":"R-1004","contactId":"P-0004","service":"オーダー相談","item":"結婚指輪","date":"2026-12-17","time":"10:00","received":"2026-12-07 18:00","status":"確定","by":"春野 美月","version":1,"customerId":"C-0004","name":"伊藤 遥","email":"p-0004@example.invalid","route":"相談","memo":{"note":"おふたりでご来店予定。細身のデザインと、つや消しのサンプルをご用意。"},"survey":{"name":"伊藤 遥","email":"p-0004@example.invalid","partner":"伊藤 翔","phone":"000-0000-0000","request":"結婚指輪を2本。プラチナで、幅の違いを試着して決めたいです。"},"production":null},{"id":"R-1003","contactId":"P-0003","service":"オーダー相談","item":"結婚指輪","date":"2026-12-09","time":"15:00","received":"2026-11-29 18:20","status":"成約","by":"春野 美月","version":1,"customerId":"C-0003","name":"安藤 彩","email":"p-0003@example.invalid","route":"相談","memo":{"note":""},"survey":{"name":"安藤 彩","email":"p-0003@example.invalid","partner":"","phone":"","request":""},"production":{"material":"Pt950","size":"8号・16号","quantity":2,"spec":"甲丸、幅2.5mm。表面はつや消し。","orderedAt":"2026-12-09","orderedBy":"春野 美月","estimate":"12月21日ごろ"}},{"id":"R-1002","contactId":"P-0002","service":"手作り制作","item":"結婚指輪","date":"2026-12-05","time":"10:00","received":"2026-11-27 09:15","status":"成約","by":"夏目","version":1,"customerId":"C-0002","name":"林 直樹","email":"p-0002@example.invalid","route":"手作り制作","memo":null,"survey":{"name":"林 直樹","email":"p-0002@example.invalid","partner":"","phone":"","request":""},"production":{"material":"K18YG","size":"10号・15号","quantity":2,"spec":"内側に刻印。鎚目を残して仕上げ。","orderedAt":"2026-12-05","orderedBy":"夏目","estimate":"12月19日ごろ"}},{"id":"R-1001","contactId":"P-0001","service":"オーダー相談","item":"婚約指輪","date":"2026-11-27","time":"13:00","received":"2026-11-21 15:20","status":"成約","by":"木原","version":1,"customerId":"C-0001","name":"山口 千尋","email":"p-0001@example.invalid","route":"相談","memo":{"note":""},"survey":{"name":"山口 千尋","email":"p-0001@example.invalid","partner":"","phone":"","request":""},"production":{"material":"Pt950","size":"9号","quantity":1,"spec":"中央にダイヤモンドを1石。鏡面仕上げ。","orderedAt":"2026-11-27","orderedBy":"木原","estimate":"12月20日ごろ"}}],"support":{"version":1,"sequence":6,"items":[{"id":"QA-001","live":{"category":"ご予約","question":"どの予約を選べばいいですか？","answer":"手作り結婚指輪の制作がお決まりでしたら「手作り制作」をお選びください。まず相談したい方や、婚約指輪・オーダーメイドをご検討の方は「相談・打ち合わせ」からお申し込みください。","keywords":"予約,来店方法,申し込み,打ち合わせ","destination":"booking"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-002","live":{"category":"手作り","question":"手作りとオーダーの違いは？","answer":"手作りは、職人がそばでサポートしながらお客様ご自身で指輪を形にします。オーダーメイドは、デザイナーと一緒に考えたデザインをもとに職人が制作します。","keywords":"違い,ちがい,どちら,比較,迷って","destination":"consultation"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-003","live":{"category":"手作り","question":"初めてでも指輪を作れますか？","answer":"はい。職人がそばで一つずつ手順をご案内します。手作業に慣れていない方も、安心して指輪作りをお楽しみください。","keywords":"初めて,はじめて,初心者,不器用,未経験,初めてでも","destination":"handmade"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-004","live":{"category":"費用・納期","question":"見積もりはいつ確認できますか？","answer":"ご希望の素材やデザイン、加工内容を伺い、制作に入る前にお見積もりをご案内します。具体的な金額はスタッフにご相談ください。","keywords":"見積,料金,価格,費用,金額,いくら,予算,値段","destination":"consultation"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-005","live":{"category":"婚約指輪","question":"一人で婚約指輪の相談に行けますか？","answer":"おひとりでもご相談いただけます。お相手の雰囲気や普段の装いを伺いながら、指輪をご提案します。","keywords":"一人で婚約,ひとりで婚約,婚約指輪の相談,プロポーズの相談","destination":"consultation"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-006","live":null,"draft":{"category":"手作り","question":"制作中に写真を撮れますか？","answer":"ご自身のカメラやスマートフォンで、指輪を作る様子を撮影していただけます。","keywords":"写真,撮影,カメラ","destination":"none"},"at":"2026-12-17 09:00","by":"デモ管理者"}]},"jobs":[{"id":"J-0001","bookingId":"R-1001","title":"原型制作","worker":"w3","date":"2026-12-10","start":"10:00","end":"12:00","done":true,"version":1},{"id":"J-0002","bookingId":"R-1001","title":"石留め","worker":"w1","date":"2026-12-17","start":"10:00","end":"11:30","done":false,"version":1},{"id":"J-0004","bookingId":"R-1002","title":"刻印","worker":"w2","date":"2026-12-17","start":"13:00","end":"14:00","done":false,"version":1},{"id":"J-0006","bookingId":"R-1003","title":"原型制作","worker":"w3","date":"2026-12-17","start":"15:00","end":"17:00","done":false,"version":1},{"id":"J-0005","bookingId":"R-1002","title":"仕上げ・検品","worker":"w4","date":"2026-12-18","start":"10:00","end":"11:00","done":false,"version":1},{"id":"J-0003","bookingId":"R-1001","title":"仕上げ・検品","worker":"w2","date":"2026-12-19","start":"13:00","end":"14:00","done":false,"version":1},{"id":"J-0007","bookingId":"R-1003","title":"磨き","worker":"w1","date":"2026-12-20","start":"11:00","end":"12:00","done":false,"version":1}],"deliveries":[{"id":"R-1001","estimate":"12月20日ごろ","owner":"d2","status":"要返信","ready":"2026-12-20","date":"","time":"","host":"","version":1,"choices":[{"date":"2026-12-20","time":"14:00"},{"date":"2026-12-21","time":"11:00"},{"date":"2026-12-22","time":"15:00"}],"messages":[{"at":"2026-12-16 11:03","by":"木原","incoming":false,"body":"山口 千尋 様\n\nご注文の指輪は12月20日以降にお渡しできます。ご来店の希望日時を第3希望までお知らせいただけますか。\n\nrenri　木原"},{"at":"2026-12-17 11:03","by":"山口 千尋","incoming":true,"body":"ご連絡ありがとうございます。以下の日時で来店を希望します。\n\n第1希望　12月20日 14:00\n第2希望　12月21日 11:00\n第3希望　12月22日 15:00\n\nよろしくお願いいたします。"}]},{"id":"R-1002","estimate":"12月19日ごろ","owner":"d3","status":"返信待ち","ready":"2026-12-19","date":"","time":"","host":"","version":1,"choices":[],"messages":[{"at":"2026-12-16 11:03","by":"夏目","incoming":false,"body":"林 直樹 様\n\nご注文の指輪は12月19日以降にお渡しできます。ご来店の希望日時を第3希望までお知らせいただけますか。\n\nrenri　夏目"}]},{"id":"R-1003","estimate":"12月21日ごろ","owner":"d1","status":"連絡待ち","ready":"2026-12-21","date":"","time":"","host":"","version":1,"choices":[],"messages":[]}],"links":[],"logs":[{"at":"2026-12-16 21:16:00","by":"システム","target":"R-1010","text":"Webフォームから手作り制作の予約申込みを受信"},{"at":"2026-12-16 18:40:00","by":"システム","target":"R-1009","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-12-16 14:15:00","by":"システム","target":"R-1008","text":"Webフォームから手作り相談の予約申込みを受信"},{"at":"2026-12-16 10:28:00","by":"春野 美月","target":"R-1007","text":"予約申込み → 日程調整中"},{"at":"2026-12-14 17:36:00","by":"システム","target":"R-1007","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-12-13 10:00:00","by":"橘","target":"R-1006","text":"予約申込み → 予約確定 2026-12-18 11:00 ／ 顧客登録 C-0006"},{"at":"2026-12-12 14:22:00","by":"システム","target":"R-1006","text":"Webフォームから手作り相談の予約申込みを受信"},{"at":"2026-12-10 10:00:00","by":"木原","target":"R-1005","text":"予約申込み → 予約確定 2026-12-17 14:00 ／ 顧客登録 C-0005"},{"at":"2026-12-09 17:00:00","by":"システム","target":"R-1005","text":"Webフォームから手作り制作の予約申込みを受信"},{"at":"2026-12-09 15:00:00","by":"春野 美月","target":"R-1003","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-12-08 10:00:00","by":"春野 美月","target":"R-1004","text":"予約申込み → 予約確定 2026-12-17 10:00 ／ 顧客登録 C-0004"},{"at":"2026-12-07 18:00:00","by":"システム","target":"R-1004","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-12-05 10:00:00","by":"夏目","target":"R-1002","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-11-30 10:00:00","by":"春野 美月","target":"R-1003","text":"予約申込み → 予約確定 2026-12-09 15:00 ／ 顧客登録 C-0003"},{"at":"2026-11-29 18:20:00","by":"システム","target":"R-1003","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-11-28 10:00:00","by":"夏目","target":"R-1002","text":"予約申込み → 予約確定 2026-12-05 10:00 ／ 顧客登録 C-0002"},{"at":"2026-11-27 13:00:00","by":"木原","target":"R-1001","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-11-27 09:15:00","by":"システム","target":"R-1002","text":"Webフォームから手作り制作の予約申込みを受信"},{"at":"2026-11-22 10:00:00","by":"木原","target":"R-1001","text":"予約申込み → 予約確定 2026-11-27 13:00 ／ 顧客登録 C-0001"},{"at":"2026-11-21 15:20:00","by":"システム","target":"R-1001","text":"Webフォームからオーダー相談の予約申込みを受信"}]};
+const previewSeed = {"today":"2026-12-17","users":[{"id":"d1","name":"春野 美月","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d2","name":"木原","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d3","name":"夏目","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d4","name":"橘","role":"デザイナー","demo":true,"status":"利用中"},{"id":"d5","name":"北原","role":"デザイナー","demo":true,"status":"利用中"},{"id":"w1","name":"若葉 岳","role":"職人","demo":true,"status":"利用中"},{"id":"w2","name":"河合","role":"職人","demo":true,"status":"利用中"},{"id":"w3","name":"新堂","role":"職人","demo":true,"status":"利用中"},{"id":"w4","name":"西野","role":"職人","demo":true,"status":"利用中"},{"id":"wd1","name":"三好","role":"職人兼デザイナー","demo":true,"status":"利用中"},{"id":"a1","name":"デモ管理者","role":"管理者","demo":true,"status":"利用中"}],"bookings":[{"id":"R-1010","contactId":"P-0009","service":"手作り制作","item":"結婚指輪","date":"2026-12-20","time":"10:00","received":"2026-12-16 21:16","status":"未確定","by":"","version":1,"customerId":null,"name":"青木 美咲","email":"p-0009@example.invalid","route":"手作り制作","memo":null,"survey":null,"production":null},{"id":"R-1009","contactId":"P-0008","service":"オーダー相談","item":"婚約指輪","date":"2026-12-22","time":"11:00","received":"2026-12-16 18:40","status":"未確定","by":"","version":1,"customerId":null,"name":"松本 健太","email":"p-0008@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1008","contactId":"P-0007","service":"手作り相談","item":"結婚指輪","date":"2026-12-19","time":"14:00","received":"2026-12-16 14:15","status":"未確定","by":"","version":1,"customerId":null,"name":"石川 結衣","email":"p-0007@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1007","contactId":"P-0001","service":"オーダー相談","item":"結婚指輪","date":"2026-12-21","time":"10:00","received":"2026-12-14 17:36","status":"日程調整中","by":"春野 美月","version":1,"customerId":"C-0001","name":"山口 千尋","email":"p-0001@example.invalid","route":"相談","memo":null,"survey":null,"production":null},{"id":"R-1006","contactId":"P-0006","service":"手作り相談","item":"結婚指輪","date":"2026-12-18","time":"11:00","received":"2026-12-12 14:22","status":"確定","by":"橘","version":1,"customerId":"C-0006","name":"吉田 渚","email":"p-0006@example.invalid","route":"相談","memo":{"note":""},"survey":null,"production":null},{"id":"R-1005","contactId":"P-0005","service":"手作り制作","item":"婚約指輪","date":"2026-12-17","time":"14:00","received":"2026-12-09 17:00","status":"確定","by":"木原","version":1,"customerId":"C-0005","name":"佐藤 悠","email":"p-0005@example.invalid","route":"手作り制作","memo":null,"survey":null,"production":null},{"id":"R-1004","contactId":"P-0004","service":"オーダー相談","item":"結婚指輪","date":"2026-12-17","time":"10:00","received":"2026-12-07 18:00","status":"確定","by":"春野 美月","version":1,"customerId":"C-0004","name":"伊藤 遥","email":"p-0004@example.invalid","route":"相談","memo":{"note":"おふたりでご来店予定。細身のデザインと、つや消しのサンプルをご用意。"},"survey":{"name":"伊藤 遥","email":"p-0004@example.invalid","partner":"伊藤 翔","phone":"000-0000-0000","request":"結婚指輪を2本。プラチナで、幅の違いを試着して決めたいです。"},"production":null},{"id":"R-1003","contactId":"P-0003","service":"オーダー相談","item":"結婚指輪","date":"2026-12-09","time":"15:00","received":"2026-11-29 18:20","status":"成約","by":"春野 美月","version":1,"customerId":"C-0003","name":"安藤 彩","email":"p-0003@example.invalid","route":"相談","memo":{"note":""},"survey":{"name":"安藤 彩","email":"p-0003@example.invalid","partner":"","phone":"","request":""},"production":{"material":"Pt950","size":"8号・16号","quantity":2,"spec":"甲丸、幅2.5mm。表面はつや消し。","orderedAt":"2026-12-09","orderedBy":"春野 美月","estimate":"12月21日ごろ"}},{"id":"R-1002","contactId":"P-0002","service":"手作り制作","item":"結婚指輪","date":"2026-12-05","time":"10:00","received":"2026-11-27 09:15","status":"成約","by":"夏目","version":1,"customerId":"C-0002","name":"林 直樹","email":"p-0002@example.invalid","route":"手作り制作","memo":null,"survey":{"name":"林 直樹","email":"p-0002@example.invalid","partner":"","phone":"","request":""},"production":{"material":"K18YG","size":"10号・15号","quantity":2,"spec":"内側に刻印。鎚目を残して仕上げ。","orderedAt":"2026-12-05","orderedBy":"夏目","estimate":"12月19日ごろ"}},{"id":"R-1001","contactId":"P-0001","service":"オーダー相談","item":"婚約指輪","date":"2026-11-27","time":"13:00","received":"2026-11-21 15:20","status":"成約","by":"木原","version":1,"customerId":"C-0001","name":"山口 千尋","email":"p-0001@example.invalid","route":"相談","memo":{"note":""},"survey":{"name":"山口 千尋","email":"p-0001@example.invalid","partner":"","phone":"","request":""},"production":{"material":"Pt950","size":"9号","quantity":1,"spec":"中央にダイヤモンドを1石。鏡面仕上げ。","orderedAt":"2026-11-27","orderedBy":"木原","estimate":"12月20日ごろ"}}],"sharedEvents":[{"date":"2026-12-17","start":"11:00","end":"12:00","title":"打合せ","memo":"担当：北原"},{"date":"2026-12-18","start":"15:00","end":"16:00","title":"外出","memo":"夏目"},{"date":"2026-12-19","start":"10:00","end":"11:00","title":"相談","memo":"担当：北原"},{"date":"2026-12-19","start":"13:00","end":"14:00","title":"打合せ","memo":"担当：夏目"},{"date":"2026-12-19","start":"16:00","end":"17:00","title":"納品","memo":"担当：木原"},{"date":"2026-12-20","start":"10:00","end":"11:00","title":"相談","memo":"担当：橘"},{"date":"2026-12-20","start":"14:00","end":"15:00","title":"納品","memo":"担当：北原"},{"date":"2026-12-20","start":"16:00","end":"17:00","title":"外出","memo":"夏目"},{"date":"2026-12-21","start":"11:00","end":"12:00","title":"打合せ","memo":"担当：夏目"},{"date":"2026-12-21","start":"15:00","end":"16:00","title":"相談","memo":"担当：北原"},{"date":"2026-12-22","start":"11:00","end":"12:00","title":"外出","memo":"橘"},{"date":"2026-12-22","start":"15:00","end":"16:00","title":"相談","memo":"担当：夏目"},{"date":"2026-12-23","start":"11:00","end":"12:00","title":"納品","memo":"担当：木原"},{"date":"2026-12-23","start":"15:00","end":"16:00","title":"相談","memo":"担当：橘"},{"date":"2026-12-24","start":"10:00","end":"11:00","title":"相談","memo":"担当：北原"},{"date":"2026-12-24","start":"16:00","end":"17:00","title":"納品","memo":"担当：夏目"},{"date":"2026-12-25","start":"12:00","end":"13:00","title":"打合せ","memo":"担当：春野 美月"},{"date":"2026-12-25","start":"17:00","end":"18:00","title":"外出","memo":"橘"}],"support":{"version":1,"sequence":6,"items":[{"id":"QA-001","live":{"category":"ご予約","question":"どの予約を選べばいいですか？","answer":"手作り結婚指輪の制作がお決まりでしたら「手作り制作」をお選びください。まず相談したい方や、婚約指輪・オーダーメイドをご検討の方は「相談・打ち合わせ」からお申し込みください。","keywords":"予約,来店方法,申し込み,打ち合わせ","destination":"booking"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-002","live":{"category":"手作り","question":"手作りとオーダーの違いは？","answer":"手作りは、職人がそばでサポートしながらお客様ご自身で指輪を形にします。オーダーメイドは、デザイナーと一緒に考えたデザインをもとに職人が制作します。","keywords":"違い,ちがい,どちら,比較,迷って","destination":"consultation"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-003","live":{"category":"手作り","question":"初めてでも指輪を作れますか？","answer":"はい。職人がそばで一つずつ手順をご案内します。手作業に慣れていない方も、安心して指輪作りをお楽しみください。","keywords":"初めて,はじめて,初心者,不器用,未経験,初めてでも","destination":"handmade"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-004","live":{"category":"費用・納期","question":"見積もりはいつ確認できますか？","answer":"ご希望の素材やデザイン、加工内容を伺い、制作に入る前にお見積もりをご案内します。具体的な金額はスタッフにご相談ください。","keywords":"見積,料金,価格,費用,金額,いくら,予算,値段","destination":"consultation"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-005","live":{"category":"婚約指輪","question":"一人で婚約指輪の相談に行けますか？","answer":"おひとりでもご相談いただけます。お相手の雰囲気や普段の装いを伺いながら、指輪をご提案します。","keywords":"一人で婚約,ひとりで婚約,婚約指輪の相談,プロポーズの相談","destination":"consultation"},"draft":null,"at":"2026-12-17 09:00","by":"デモ管理者"},{"id":"QA-006","live":null,"draft":{"category":"手作り","question":"制作中に写真を撮れますか？","answer":"ご自身のカメラやスマートフォンで、指輪を作る様子を撮影していただけます。","keywords":"写真,撮影,カメラ","destination":"none"},"at":"2026-12-17 09:00","by":"デモ管理者"}]},"jobs":[{"id":"J-0001","bookingId":"R-1001","title":"原型制作","worker":"w3","date":"2026-12-10","start":"10:00","end":"12:00","done":true,"version":1},{"id":"J-0002","bookingId":"R-1001","title":"石留め","worker":"w1","date":"2026-12-17","start":"10:00","end":"11:30","done":false,"version":1},{"id":"J-0004","bookingId":"R-1002","title":"刻印","worker":"w2","date":"2026-12-17","start":"13:00","end":"14:00","done":false,"version":1},{"id":"J-0006","bookingId":"R-1003","title":"原型制作","worker":"w3","date":"2026-12-17","start":"15:00","end":"17:00","done":false,"version":1},{"id":"J-0005","bookingId":"R-1002","title":"仕上げ・検品","worker":"w4","date":"2026-12-18","start":"10:00","end":"11:00","done":false,"version":1},{"id":"J-0003","bookingId":"R-1001","title":"仕上げ・検品","worker":"w2","date":"2026-12-19","start":"13:00","end":"14:00","done":false,"version":1},{"id":"J-0007","bookingId":"R-1003","title":"磨き","worker":"w1","date":"2026-12-20","start":"11:00","end":"12:00","done":false,"version":1}],"deliveries":[{"id":"R-1001","estimate":"12月20日ごろ","owner":"d2","status":"要返信","ready":"2026-12-20","date":"","time":"","host":"","version":1,"choices":[{"date":"2026-12-20","time":"14:00"},{"date":"2026-12-21","time":"11:00"},{"date":"2026-12-22","time":"15:00"}],"messages":[{"at":"2026-12-16 11:03","by":"木原","incoming":false,"body":"山口 千尋 様\n\nご注文の指輪は12月20日以降にお渡しできます。ご来店の希望日時を第3希望までお知らせいただけますか。\n\nrenri　木原"},{"at":"2026-12-17 11:03","by":"山口 千尋","incoming":true,"body":"ご連絡ありがとうございます。以下の日時で来店を希望します。\n\n第1希望　12月20日 14:00\n第2希望　12月21日 11:00\n第3希望　12月22日 15:00\n\nよろしくお願いいたします。"}]},{"id":"R-1002","estimate":"12月19日ごろ","owner":"d3","status":"返信待ち","ready":"2026-12-19","date":"","time":"","host":"","version":1,"choices":[],"messages":[{"at":"2026-12-16 11:03","by":"夏目","incoming":false,"body":"林 直樹 様\n\nご注文の指輪は12月19日以降にお渡しできます。ご来店の希望日時を第3希望までお知らせいただけますか。\n\nrenri　夏目"}]},{"id":"R-1003","estimate":"12月21日ごろ","owner":"d1","status":"連絡待ち","ready":"2026-12-21","date":"","time":"","host":"","version":1,"choices":[],"messages":[]}],"links":[],"logs":[{"at":"2026-12-16 21:16:00","by":"システム","target":"R-1010","text":"Webフォームから手作り制作の予約申込みを受信"},{"at":"2026-12-16 18:40:00","by":"システム","target":"R-1009","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-12-16 14:15:00","by":"システム","target":"R-1008","text":"Webフォームから手作り相談の予約申込みを受信"},{"at":"2026-12-16 10:28:00","by":"春野 美月","target":"R-1007","text":"予約申込み → 日程調整中"},{"at":"2026-12-14 17:36:00","by":"システム","target":"R-1007","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-12-13 10:00:00","by":"橘","target":"R-1006","text":"予約申込み → 予約確定 2026-12-18 11:00 ／ 顧客登録 C-0006"},{"at":"2026-12-12 14:22:00","by":"システム","target":"R-1006","text":"Webフォームから手作り相談の予約申込みを受信"},{"at":"2026-12-10 10:00:00","by":"木原","target":"R-1005","text":"予約申込み → 予約確定 2026-12-17 14:00 ／ 顧客登録 C-0005"},{"at":"2026-12-09 17:00:00","by":"システム","target":"R-1005","text":"Webフォームから手作り制作の予約申込みを受信"},{"at":"2026-12-09 15:00:00","by":"春野 美月","target":"R-1003","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-12-08 10:00:00","by":"春野 美月","target":"R-1004","text":"予約申込み → 予約確定 2026-12-17 10:00 ／ 顧客登録 C-0004"},{"at":"2026-12-07 18:00:00","by":"システム","target":"R-1004","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-12-05 10:00:00","by":"夏目","target":"R-1002","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-11-30 10:00:00","by":"春野 美月","target":"R-1003","text":"予約申込み → 予約確定 2026-12-09 15:00 ／ 顧客登録 C-0003"},{"at":"2026-11-29 18:20:00","by":"システム","target":"R-1003","text":"Webフォームからオーダー相談の予約申込みを受信"},{"at":"2026-11-28 10:00:00","by":"夏目","target":"R-1002","text":"予約申込み → 予約確定 2026-12-05 10:00 ／ 顧客登録 C-0002"},{"at":"2026-11-27 13:00:00","by":"木原","target":"R-1001","text":"予約確定 → 成約 ／ 生産管理表に登録"},{"at":"2026-11-27 09:15:00","by":"システム","target":"R-1002","text":"Webフォームから手作り制作の予約申込みを受信"},{"at":"2026-11-22 10:00:00","by":"木原","target":"R-1001","text":"予約申込み → 予約確定 2026-11-27 13:00 ／ 顧客登録 C-0001"},{"at":"2026-11-21 15:20:00","by":"システム","target":"R-1001","text":"Webフォームからオーダー相談の予約申込みを受信"}]};
 // Same validation for the local database, the browser walkthrough and the
 // separate customer service. Release files never contain drafts or staff data.
 const faqCategories=['ご予約','手作り','オーダーメイド','婚約指輪','費用・納期','ご来店','アフターケア','その他'];
@@ -503,6 +503,248 @@ function handleFaq(d){
 }
 
 'use strict';
+
+// One business calendar. The assignee is a whole name on its own line,
+// optionally prefixed with 担当：. Never use a substring to identify staff.
+const sharedEvents = (() => {
+  const memo = name => '担当：' + name;
+  const normalize = value => value.normalize('NFKC').replace(/\s/gu, '').toLowerCase();
+  function person(note, users) {
+    if (typeof note !== 'string' || !note.trim()) return null;
+    let found = null;
+    for (const raw of note.split(/[\r\n]+/)) {
+      const line = normalize(raw);
+      if (!line) continue;
+      const name = line.replace(/^担当者?:/, '');
+      const matches = users.filter(user => normalize(user.name) === name);
+      if (!matches.length && name === line) continue;
+      if (matches.length !== 1 || (found && found !== matches[0])) return null;
+      found = matches[0];
+    }
+    return found;
+  }
+
+  const stamp = (day, time) => Date.parse(day + 'T' + time + ':00Z');
+  function conflict(events, users, host, date, time, end) {
+    const from = stamp(date, time);
+    const until = end ? stamp(date, end) : from + 3600000;
+    return events.some(event => from < stamp(event.date, event.end) && until > stamp(event.date, event.start)
+      && person(event.memo, users)?.id === host.id);
+  }
+  return { memo, person, conflict, normalize };
+})();
+
+if (typeof module !== 'undefined') module.exports = sharedEvents;
+
+'use strict';
+// One calendar for the atelier. A staff name in the event memo identifies
+// who is occupied. Reception notes never become calendar descriptions.
+const visitStamp=(date,time)=>Date.parse(date+'T'+time+':00Z');
+const visitHour=3600000;
+function atelierEvents(){
+  const fromMemo=e=>({...e,person:sharedEvents.person(e.memo,state.users),
+    from:visitStamp(e.date,e.start),until:visitStamp(e.date,e.end)});
+  const list=(state.sharedEvents||[]).map(fromMemo);
+  function add(date,start,title,person,end='',ref=''){
+    const from=visitStamp(date,start);
+    const until=end?visitStamp(date,end):from+visitHour;
+    list.push({date,start,end:end||new Date(until).toISOString().slice(11,16),title,ref,
+      memo:sharedEvents.memo(person?.name||'未定'),person,from,until});
+  }
+  for(const b of state.bookings){
+    if(!pending(b))add(b.date,b.time,b.service==='手作り制作'?'手作り':'相談',state.users.find(u=>u.name===b.by),'',b.id);
+  }
+  for(const d of deliveryRows()){
+    if(d.date)add(d.date,d.time,'納品',state.users.find(u=>u.id===d.host),'',d.id);
+  }
+  for(const j of state.jobs)add(j.date,j.start,'制作',state.users.find(u=>u.id===j.worker),j.end,j.title);
+  return list.sort((a,b)=>a.from-b.from);
+}
+
+function openVisitCalendar(b,delivery=null){
+  const people=state.users.filter(u=>u.status==='利用中'&&['デザイナー','職人兼デザイナー'].includes(u.role));
+  const events=atelierEvents();
+  const adjusting=b.status==='日程調整中';
+  const requests=delivery?delivery.choices:[{date:b.date,time:b.time}];
+  const same=(a,c)=>a?.date===c.date&&a?.time===c.time;
+  const at=({date,time})=>visitStamp(date,time);
+  const collisions=s=>{
+    const from=at(s);
+    return events.filter(e=>e.from<from+visitHour&&from<e.until);
+  };
+  const ready=s=>!delivery||(s.date>=delivery.ready&&!state.jobs.some(j=>j.bookingId===b.id&&!j.done&&visitStamp(j.date,j.end)>at(s)));
+  const onDuty=(person,rows)=>!rows.some(e=>e.person?.id===person.id);
+  const available=s=>{
+    const rows=collisions(s);
+    return ready(s)?people.filter(p=>onDuty(p,rows)):[];
+  };
+  const first=delivery?requests.find(c=>available(c).length):requests[0];
+  const initial=first||requests[0];
+  const preferred=delivery?delivery.owner:people.find(p=>p.name===b.by)?.id||user;
+  const compact=matchMedia('(max-width: 665px)');
+  const dayCount=()=>compact.matches?3:7;
+  const startFor=date=>{
+    if(compact.matches&&delivery&&requests.every(c=>c.date>=requests[0].date&&c.date<shiftDate(requests[0].date,3)))return requests[0].date;
+    return date>=state.today&&date<shiftDate(state.today,dayCount())?state.today:shiftDate(date,compact.matches?-1:-2);
+  };
+  let start=startFor(initial.date);
+  const choices=delivery?`<div class="visit-choices">${requests.map((c,i)=>{
+    const n=available(c).length;
+    return `<label><input required type="radio" name="choice" value="${i}" ${c===first?'checked':''} ${n?'':'disabled'}>
+        <span>第${i+1}希望</span><strong>${md(c.date)} ${c.time}</strong><small>${n?n+'名対応可':ready(c)?'空きなし':'工程を確認'}</small></label>`;
+  }).join('')}</div>`:`<button type="button" class="visit-wish" data-return-wish>
+      <span>${adjusting?'調整中の候補':'お客様の希望'}</span><strong>${md(b.date)} ${b.time}</strong>${icon('refresh')}</button>
+    <div class="visit-inputs"><label>来店日<input name="date" type="date" required value="${b.date}"></label>
+      <label>開始時間<input name="time" type="time" required value="${b.time}"></label></div>`;
+  const actions=delivery?`<button type="button" class="outline" data-mail-edit="reaskDelivery" data-id="${b.id}">別の候補日を伺う</button>
+    <button type="submit" class="primary">${icon('mail')}確定して送信（デモ）</button>`:
+    `<button class="outline" type="submit" value="adjust">日程調整中にする</button>
+    <button class="primary" type="submit" value="confirm">${icon('mail')}予約を確定して送信</button>`;
+  const body=`<form class="visit-form" id="${delivery?'delivery-form':'confirm-form'}" data-id="${b.id}" data-version="${(delivery||b).version}" ${delivery?'data-action="confirmDelivery"':''}>
+    <div class="visit-layout">
+      <section class="visit-schedule">
+        <div class="visit-top"><h3>${icon('bookings')} renri 共有カレンダー</h3><span class="badge">見本</span></div>
+        <div class="visit-nav">
+          <button type="button" data-period="-1" aria-label="前の期間">${icon('right')}</button>
+          <strong id="visit-range"></strong>
+          <button type="button" data-period="1" aria-label="次の期間">${icon('right')}</button>
+          <button type="button" data-period="0">今日</button>
+          <label>担当で絞る<select id="visit-filter" aria-label="接客担当で絞り込み"><option value="">全員の予定</option>
+            ${people.map(p=>opt(p.id,p.name,'')).join('')}</select></label>
+        </div>
+        <div class="visit-grid"></div>
+        <div class="visit-legend"><span>相談・手作り</span><span>納品</span><span>制作</span><span>その他</span></div>
+        <p class="visit-hint">${delivery?'お客様の希望日時から選べます。':'枠を選ぶと来店日時に反映します。'} 予定のメモから担当者名を読み取ります。<br>担当で絞ると、当日の接客担当も切り替わります。</p>
+      </section>
+      <section class="visit-side">
+        <h3>${delivery?'お客様の来店希望':'ご予約内容'}</h3>
+        ${choices}
+        <label class="visit-host">当日の接客担当<select name="host" required></select></label>
+        <div class="visit-selection" aria-live="polite">
+          <strong id="meeting"></strong><div id="visit-memo"></div><div id="slot"></div>
+        </div>
+        <details class="visit-copy" open><summary>確定メールのプレビュー</summary>
+          <small>宛先　${esc(b.email)}<br>差出人　renri 代表　／　操作　${esc(me().name)}</small>
+          <p id="confirm-copy"></p>
+        </details>
+        ${delivery?contactNotice(b):`<div class="visit-hint">受付　${esc(b.received)}　／　${b.customerId?'登録済み':'初回の確定時に顧客登録'}<br>${b.route==='相談'?'確定時に予約確定リストと相談予約メモを作成します。':'手作り制作は確定後、来店アンケートへ進みます。'}</div>`}
+      </section>
+    </div>
+    <div class="visit-footer"><span>接客は仮に60分です。Googleカレンダーへの書き込みやメール送信は行いません。</span>
+      <div class="buttons">${actions}</div></div>
+  </form>`;
+  show((delivery?'納品の来店日時':'予約日時の確認')+'　／　'+b.id+'　／　'+b.item,
+    b.name+' 様　'+(delivery?'お渡し':b.service),body,true);
+  modal.classList.add('visit-dialog');
+  const form=$('.visit-form',modal),el=form.elements;
+  const grid=$('.visit-grid',form),limit=$('#visit-filter',form);
+  const current=()=>delivery?requests[el.choice.value]:
+    el.date.value.length===10&&el.time.value.length===5?{date:el.date.value,time:el.time.value}:null;
+  function eventTag(e,slot){
+    const kind={'相談':'visit','手作り':'visit','納品':'pickup','制作':'work'}[e.title]||'other';
+    const name=e.person?.name||'担当未確認';
+    const info=[e.start+'–'+e.end,e.title,e.memo,e.ref].filter(Boolean).join('　');
+    const interval=e.start!==slot.time||e.until-e.from!==visitHour?
+      `<time>${esc(e.start)}–${esc(e.end)}</time>`:'';
+    return `<span class="visit-event ve-${kind}" title="${esc(info)}">${interval}${esc(e.title)} <span>${esc(name)}</span></span>`;
+  }
+  function draw(){
+    const days=Array.from({length:dayCount()},(_,i)=>shiftDate(start,i));
+    const last=days.at(-1),s=current();
+    const label=d=>+d.slice(5,7)+'/'+ +d.slice(8);
+    $('#visit-range',form).textContent=start.slice(0,4)+'年 '+label(start)+' – '+(start.slice(0,4)!==last.slice(0,4)?last.slice(0,4)+'年 ':'')+label(last);
+    const times=new Set(Array.from({length:9},(_,i)=>(10+i)+':00'));
+    for(const c of [s,...requests])if(c&&days.includes(c.date))times.add(c.time);
+    for(const e of events)if(days.includes(e.date)&&!times.has(e.start))times.add(e.start);
+    const cell=(date,time)=>{
+      const slot={date,time};
+      const request=requests.findIndex(c=>same(c,slot)),wanted=request>=0;
+      const selected=same(s,slot);
+      const rows=collisions(slot);
+      const shown=rows.filter(e=>!limit.value||!e.person||e.person.id===limit.value);
+      const free=ready(slot)?people.filter(p=>onDuty(p,rows)):[];
+      const allowed=free.filter(p=>!limit.value||p.id===limit.value);
+      const selectable=(!delivery||wanted)&&allowed.length>0;
+      const text=wanted?(delivery?'第'+(request+1)+'希望':adjusting?'候補日時':'希望日時'):selected?'選択中':'';
+      const badge=text?`<span class="visit-pick">${selected?'✓ ':''}${text}</span>`:'';
+      const className='visit-slot'+(wanted?' is-wish':'')+(selected&&selectable?' is-picked':'');
+      const hint=md(date)+' '+time+' '+text+'　'+(ready(slot)?allowed.length+'名対応可':'お渡し前')+'　'+shown.map(e=>e.start+'–'+e.end+' '+e.title+' '+e.memo).join('、');
+      return `<td><button type="button" class="${className}" data-visit-date="${date}" data-visit-time="${time}" aria-label="${esc(hint)}" title="${esc(hint)}" aria-pressed="${selected}" ${selectable?'':'disabled'}>
+        ${badge}${shown.map(e=>eventTag(e,slot)).join('')}${!text&&!shown.length&&selectable?'<span class="visit-plus">＋</span>':''}</button></td>`;
+    };
+    grid.innerHTML=`<table aria-label="renri 共有カレンダー"><thead><tr><th scope="col">時間</th>${days.map(date=>`<th scope="col" class="${date===s?.date?'chosen-day':''}">${label(date)}<span>${dayOf(date)}${date===state.today?'・今日':''}</span></th>`).join('')}</tr></thead>
+      <tbody>${[...times].sort().map(time=>`<tr><th scope="row">${time}</th>${days.map(date=>cell(date,time)).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  function update(reveal=true){
+    const s=current(),rows=s?collisions(s):[];
+    const free=s?available(s):[];
+    const filterPerson=people.find(p=>p.id===limit.value);
+    const previous=limit.value||el.host.value||preferred;
+    const host=free.find(p=>p.id===previous)||(!filterPerson&&(free.find(p=>p.id===preferred)||free[0]));
+    el.host.innerHTML=(!host?'<option value="">'+(free.length?'別の担当を選択':'対応できるスタッフがいません')+'</option>':'')+
+      people.map(p=>{
+        const event=rows.find(e=>e.person?.id===p.id);
+        return `<option value="${esc(p.id)}" ${host===p?'selected':''} ${free.includes(p)?'':'disabled'}>${esc(p.name)}${event?'　（'+esc(event.title)+'）':''}</option>`;
+      }).join('');
+    if(delivery)$$('[name=choice]',form).forEach((input,i)=>{
+      const allowed=available(requests[i]);
+      const disabled=!allowed.some(p=>!filterPerson||p===filterPerson);
+      input.disabled=disabled;
+      $('small',input.parentElement).textContent=!ready(requests[i])?'工程を確認':disabled?'空きなし':filterPerson?'対応可':allowed.length+'名対応可';
+    });
+    const canConfirm=!!host&&!!s;
+    $('button.primary',form).disabled=!canConfirm;
+    if(!delivery)$('[value=adjust]',form).disabled=!host;
+    const meeting=s?jpDate(s.date)+' '+s.time:'';
+    $('#meeting',form).textContent=meeting||'日時を確認してください';
+    $('#visit-memo',form).textContent=host?'共有カレンダーのメモ　'+sharedEvents.memo(host.name):'';
+    const prior=people.find(p=>p.id===previous);
+    const changed=host&&prior&&host!==prior;
+    $('#slot',form).textContent=!host?(filterPerson?filterPerson.name+'はこの枠に対応できません。日時か担当を変更してください。':'対応できる日時と担当者を選んでください。'):
+      (changed?prior.name+'は予定あり。担当を変更しました。 ':'')+
+      (rows.some(e=>!e.person)?'担当が不明な予定があります。ご確認ください。':free.length+'名対応可　／　'+host.name+'は空いています');
+    $('.visit-selection',form).classList.toggle('has-warning',!!changed||!host||rows.some(e=>!e.person));
+    const sign=me().id==='a1'?'横浜アトリエ':me().name;
+    $('#confirm-copy',form).textContent=!canConfirm?'日時と担当者が決まると、ここに文面が表示されます。':delivery?
+      `${b.name} 様\n\nご希望の日時をお知らせいただき、ありがとうございます。\n${meeting} に横浜アトリエでのお渡しを承りました。当日は${host.name}がご案内いたします。\nご来店を心よりお待ちしております。\n\nrenri　${sign}`:
+      `【renri】ご来店予約の確定\n\n${b.name} 様\nご予約いただき、ありがとうございます。\n以下の内容でご予約を承りました。\n\n${meeting}\n横浜アトリエ　／　${b.service}（${b.item}）\n担当　${host.name}\n\nご来店を心よりお待ちしております。\nrenri　${sign}`;
+    $('#confirm-copy',form).scrollTop=0;
+    if(reveal&&s&&(s.date<start||s.date>=shiftDate(start,dayCount())))start=startFor(s.date);
+    draw();
+  }
+  form.addEventListener('click',e=>{
+    if(e.target.name==='choice')return update();
+    const button=e.target.closest('button');
+    if(!button||button.disabled||busy)return;
+    const data=button.dataset;
+    if('period' in data){
+      start=+data.period?shiftDate(start,dayCount()*+data.period):state.today;
+      return draw();
+    }
+    if('returnWish' in data||data.visitDate){
+      const date=data.visitDate||b.date,time=data.visitTime||b.time;
+      if(delivery)el.choice.value=requests.findIndex(c=>same(c,{date,time}));
+      else{el.date.value=date;el.time.value=time;}
+      update();
+      if(data.visitDate)grid.querySelector('.is-picked')?.focus({preventScroll:true});
+    }
+  });
+  form.addEventListener('input',e=>{
+    if(e.target.name==='date'||e.target.name==='time')update();
+  });
+  form.addEventListener('change',e=>{
+    if(e.target===limit)return update();
+    if(e.target.name==='host'&&limit.value)limit.value=e.target.value;
+    if(e.target.name==='host')update();
+  });
+  compact.onchange=()=>{
+    if(form.isConnected){start=startFor((current()||initial).date);draw();}
+  };
+  modal.addEventListener('close',()=>{compact.onchange=null;},{once:true});
+  update();
+}
+
+'use strict';
 // One local delivery conversation per order, keyed by reservation ID, never by name.
 const deliveryRows=()=>state.deliveries||[];
 const deliveryFor=id=>deliveryRows().find(x=>x.id===id);
@@ -633,10 +875,7 @@ function mailComposer(action,id){
       <label>お渡し可能日<input type="date" name="ready" value="${d.ready||start}" required></label>
       <p class="note">保存後、メールの内容を確認してからご案内します。</p>${submit('日付を保存')}`;
   }else if(action==='confirmDelivery'){
-    heading='納品の来店日時を決める';
-    body=slotForm(d)+intro+`<div id="confirm-copy" class="preview"></div>
-    <div class="buttons"><button type="button" class="outline" data-mail-edit="reaskDelivery" data-id="${d.id}">別の候補日を伺う</button>
-    <button type="submit" class="primary">確定して送信（デモ）</button></div>`;
+    return openVisitCalendar(b,d);
   }else{
     const request=action==='reaskDelivery';
     heading=request?'別の候補日のお願い':'お渡し日のご案内';
@@ -646,45 +885,7 @@ function mailComposer(action,id){
     body=intro+`<label>メール本文<textarea name="body" maxlength="4000" rows="9" required>${esc(b.name)} 様\n\n${esc(content)}\n\nお返事をお待ちしております。\nrenri　${me().id==='a1'?'横浜アトリエ':esc(me().name)}</textarea></label>
       ${submit('代表アドレスから送信（デモ）')}`;
   }
-  show(id+'　／　'+b.name+' 様',heading,`<form class="mail-form" id="delivery-form" data-action="${action}" data-id="${id}" data-version="${d.version}">${body}</form>`,action==='confirmDelivery');
-  if(action==='confirmDelivery')updateHost();
-}
-
-// Compare half-open slots. Customer-facing appointments are 60 minutes in this demo.
-const mailStamp=(date,time)=>Date.parse(date+'T'+time+':00Z');
-function staffConflict(person,date,time){
-  const start=mailStamp(date,time),hour=3600000;
-  const overlaps=(s,end=s+hour)=>s<start+hour && start<end;
-  if(state.bookings.some(b=>b.by===person.name&&!pending(b)&&overlaps(mailStamp(b.date,b.time))))return '接客';
-  if(deliveryRows().some(d=>d.date&&d.host===person.id&&overlaps(mailStamp(d.date,d.time))))return '納品';
-  if(state.jobs.some(j=>j.worker===person.id&&overlaps(mailStamp(j.date,j.start),mailStamp(j.date,j.end))))return '制作';
-  return '';
-}
-function availableAt(d,slot){
-  const beforeReady=slot.date<d.ready||state.jobs.some(j=>j.bookingId===d.id&&!j.done&&mailStamp(j.date,j.end)>mailStamp(slot.date,slot.time));
-  return beforeReady?[]:servicePeople().filter(p=>p.role!=='管理者'&&!staffConflict(p,slot.date,slot.time));
-}
-function slotForm(d){
-  const slots=d.choices.map(c=>availableAt(d,c));
-  const first=slots.findIndex(arr=>arr.length);
-  return `<div class="slot-options">${d.choices.map((c,i)=>{
-    const hosts=slots[i];
-    return `<label class="slot-choice"><input type="radio" name="choice" value="${i}" ${i===first?'checked':''} ${hosts.length?'':'disabled'}><span>第${i+1}希望</span>
-      <strong>${md(c.date)} ${c.time}</strong><small>${hosts.length?'対応可　'+hosts.map(p=>esc(p.name)).join('、'):'空きなし・工程を要確認'}</small></label>`;
-  }).join('')}</div>
-  <p class="note">接客は仮に60分とし、試作内の打ち合わせ・納品・制作の予定と照合しています。実際の勤務シフトや休業日は未反映です。</p>
-  <label>当日の接客担当<select name="host" required></select></label>`;
-}
-function updateHost(keep=false){
-  const f=$('#delivery-form');
-  const d=deliveryFor(f.dataset.id),s=d.choices[f.elements.choice.value];
-  const selector=f.elements.host;
-  const people=s?availableAt(d,s):[];
-  if(!keep)selector.innerHTML=people.map(p=>opt(p.id,p.name,p.id===d.owner)).join('');
-  $('[type=submit]',f).disabled=!people.length;
-  $('#confirm-copy').textContent=people.length?
-    `${booking(d.id).name} 様\n\nご希望の日時をお知らせいただき、ありがとうございます。\n${jpDate(s.date)} ${s.time} に横浜アトリエでのお渡しを承りました。当日は${staffName(selector.value)}がご案内いたします。\nご来店を心よりお待ちしております。\n\nrenri　${me().id==='a1'?'横浜アトリエ':me().name}`:
-    'ご希望の日時ではお渡しできません。別の候補日をお伺いしてください。';
+  show(id+'　／　'+b.name+' 様',heading,`<form class="mail-form" id="delivery-form" data-action="${action}" data-id="${id}" data-version="${d.version}">${body}</form>`);
 }
 function submitMailForm(form,values){
   const {action,id,version}=form.dataset;
@@ -1227,6 +1428,8 @@ function previewAction(db, actor, payload) {
   // Shared calendar for visits, handovers and workshop tasks. Back-to-back
   // appointments are allowed, including when the previous slot ends at midnight.
   function checkSchedule(person, day, start, end, excludeJob) {
+    check(!sharedEvents.conflict(db.sharedEvents, users, person, day, start, end),
+      person.name + 'の共有カレンダーの予定が重なっています。担当者または日時を変更してください。');
     const from = stamp(day, start);
     const until = end ? stamp(day, end) : from + hour;
     const overlaps = (d, s, e) => {
@@ -1424,10 +1627,16 @@ function previewAction(db, actor, payload) {
       check(['未確定', '日程調整中'].includes(b.status), 'この予約はすでに確定済みです。');
       validDate(date);
       validTime(time);
+      const host = payload.host === undefined ? actor : employee(payload.host);
+      if (payload.host !== undefined) {
+        check(host?.status === '利用中' && ['デザイナー', '職人兼デザイナー'].includes(host.role),
+          '接客可能な担当者を選択してください。');
+      }
       const status = action === 'confirm' ? '確定' : '日程調整中';
-      let text = stage(b.status) + ' ' + b.date + ' ' + b.time + ' → ' + stage(status) + ' ' + date + ' ' + time;
+      let text = stage(b.status) + ' ' + b.date + ' ' + b.time + ' → ' + stage(status) + ' ' + date + ' ' + time
+        + ' ／ 接客担当 ' + host.name;
       if (action === 'confirm') {
-        checkSchedule(actor, date, time);
+        checkSchedule(host, date, time);
         // A repeat visit keeps the original customer ID, even if the survey
         // gives a different name or address than the original inquiry.
         const visits = bookings.filter(other => other.contactId === b.contactId);
@@ -1440,7 +1649,7 @@ function previewAction(db, actor, payload) {
           text += ' ／ 予約確定リスト・相談予約メモに自動記入';
         }
       }
-      Object.assign(b, { date, time, status, by: actor.name });
+      Object.assign(b, { date, time, status, by: host.name });
       b.version++;
       log(id, text);
       break;
@@ -1549,9 +1758,10 @@ function previewStaff(db,actor,payload){
   const {action,id,role}=payload;
   let target;
   if(action==='registerStaff'){
-    const name=payload.name.trim();
-    if(!name||name.length>40||/[<>]/.test(name))throw new Error('見本の氏名を40文字以内で入力してください。');
-    if(db.users.some(u=>u.name===name))throw new Error('同じ氏名が登録済みです。別の見本名をお試しください。');
+    const name=payload.name.normalize('NFKC').trim();
+    if(!name||[...name].length>40||/[<>\p{Cc}\p{Cf}]/u.test(name))throw new Error('見本の氏名を40文字以内で入力してください。');
+    const key=sharedEvents.normalize(name);
+    if(key==='システム'||db.users.some(u=>sharedEvents.normalize(u.name)===key))throw new Error('同じ氏名が登録済みです。別の見本名をお試しください。');
     target={id:'RN'+String(db.users.length).padStart(4,'0'),name,role,status:'利用中',demo:false};
     db.users.push(target);
   }else{
@@ -1588,7 +1798,7 @@ async function api(payload){
       const {material,size,quantity,spec}=b.production;
       return {...b,name:'',email:'',customerId:'',contactId:'',memo:null,survey:null,production:{material,size,quantity,spec}};
     });
-    view.deliveries=[];view.logs=[];view.links=[];
+    view.sharedEvents=[];view.deliveries=[];view.logs=[];view.links=[];
   }
   return {...view,...extra};
 }
@@ -1643,6 +1853,8 @@ const pages = {home:'ホーム',bookings:'予約・顧客',inbox:'納品連絡',
 const modal = $('#modal');
 const initialView=new URLSearchParams(location.search);
 let state, user = 'a1', page=initialView.get('view')==='support'?'support':initialView.get('view')==='inbox'?'inbox':['bookings','records','customers'].includes(initialView.get('view'))?'bookings':'home', filter='', keyword='', orderId='', agenda='すべて';
+if(page==='inbox')orderId=initialView.get('id')||'';
+let calendarRequested=initialView.get('calendar')==='1';
 if(page==='bookings')initDesk(initialView.get('view')==='customers'?'登録顧客':'',initialView.get('id'),initialView.get('sheet'));
 let weekStart='';
 let busy=false, generation=0, timer, chat=[], lastUrl='', postDate='', lastLink=null;
@@ -1719,6 +1931,13 @@ function render(){
     <label class="profile"><span class="avatar">${esc(me().name.slice(0,1))}</span><select id="staff" aria-label="デモ社員切替" title="デモ社員切替">${state.users.filter(u=>u.status!=='停止中').map(u=>opt(u.id,u.id==='a1'?u.name:u.name+'　'+u.role,user)).join('')}</select></label>`;
   const scrollTop=$('#case-list')?.scrollTop||0;
   $('#view').innerHTML=({home,bookings,inbox,jobs,chat:chatView,support:supportView,links,logs,staffAdmin})[page]();
+  if(calendarRequested){
+    calendarRequested=false;
+    const id=initialView.get('id');
+    const b=booking(id);
+    if(b&&page==='bookings'&&pending(b))showConfirmation(id);
+    if(b&&page==='inbox'&&deliveryFor(id)?.status==='要返信')mailComposer('confirmDelivery',id);
+  }
   if(page==='support')setupSupport();
   if(page==='bookings')restoreDeskScroll(scrollTop);
   document.title=pages[page]+' | renri アトリエ業務';
@@ -1766,31 +1985,7 @@ function show(label,heading,body,wide=false){
 function showConfirmation(id){
   const b=booking(id);
   if(!pending(b))return openCase(id);
-  const summary=`<p>${caseBadge(b)}　${esc(b.service)}　／　${esc(b.item)}</p>
-    <div class="detail"><span>受付日時</span><span>${b.received}</span>
-    <span>宛先</span><span>${esc(b.email)}</span>
-    <span>顧客登録</span><span>${b.customerId?'登録済み　'+esc(b.customerId):'初回の予約確定時に顧客IDを発行します'}</span></div>`;
-  const body=`<form autocomplete="off" id="confirm-form" data-id="${b.id}" data-version="${b.version}">
-      <div class="date-fields"><label>来店日<input required type="date" name="date" value="${b.date}"></label>
-        <label>時間<input required type="time" name="time" value="${b.time}"></label></div>
-      <p id="slot" class="note"></p>
-      <div class="preview"><div class="eyebrow">確定メールのプレビュー</div>
-        <p>【renri】ご来店予約の確定</p>
-        ${esc(b.name)} 様<br>ご予約いただき、ありがとうございます。<br>以下の内容でご予約を承りました。<p><strong id="meeting"></strong><br>横浜アトリエ　／　${esc(b.service)}（${esc(b.item)}）</p>
-        ご来店を心よりお待ちしております。<br>renri　${esc(me().name)}</div>
-      <p class="note">${b.route==='相談'?'確定すると予約確定リストと相談予約メモに自動記入します。':'手作り制作は確定後、来店アンケートへ進みます。'}<br>送信はデモです。実際のメールは届きません。</p>
-      <div class="buttons"><button class="outline" type="submit" value="adjust">日程調整中にする</button>
-      <button class="primary" type="submit" value="confirm">${icon('mail')}予約を確定して送信</button></div></form>`;
-  show('予約日時の確認　/　'+id,b.name+' 様',summary+body);
-  updateSlot();
-}
-function updateSlot(){
-  const f=$('#confirm-form'); if(!f)return;
-  const date=f.elements.date.value, time=f.elements.time.value;
-  const overlap=date&&time&&staffConflict(me(),date,time);
-  $('#slot').textContent=overlap?me().name+'の'+overlap+'予定と重なっています。日時を変更してください。':'試作内で担当者の予定を60分枠で照合します。実際の空き枠は未連携です。';
-  $('[value="confirm"]',f).disabled=!!overlap;
-  $('#meeting').textContent=date&&time?jpDate(date)+' '+time:'日時を指定してください';
+  openVisitCalendar(b);
 }
 function jobs(){
   if(weekStart)return weeklyView();
@@ -1963,7 +2158,6 @@ document.addEventListener('click', e=>{
   }
 });
 document.addEventListener('change',e=>{
-  if(e.target.closest('#delivery-form')?.dataset.action==='confirmDelivery')return updateHost(e.target.name==='host');
   if(e.target.id==='staff')return switchUser(e.target.value);
   if(e.target.id==='case-scope')return setScope(e.target.value);
   if(e.target.id==='worker'){keyword=e.target.value;render();}
@@ -1978,7 +2172,6 @@ document.addEventListener('input',e=>{
   }
   if(e.target.id==='dest')lastUrl=e.target.value;
   if(e.target.id==='post-date')postDate=e.target.value;
-  if(e.target.closest('#confirm-form'))updateSlot();
 });
 document.addEventListener('submit',e=>{
   e.preventDefault(); if(busy)return;
